@@ -1,0 +1,129 @@
+# litePanel addons
+
+The official addon registry for [litePanel](https://github.com/toscani-tenekeu/litepanel).
+
+litePanel installs only what is strictly needed. Everything else, like web servers, PHP, databases, mail or security tools, comes from here as an addon. Admins install them from **Addons → Catalog** in the panel.
+
+## Addons
+
+| Addon | What it does | Systems |
+|---|---|---|
+| [Fail2ban](addons/fail2ban) | Bans IPs that keep failing to sign in over SSH or to litePanel | Ubuntu, Debian, AlmaLinux, Rocky |
+
+## How the registry is trusted
+
+- `index.json` lists every addon with the SHA-256 of its archive. `index.json.sig` is an Ed25519 signature of that file.
+- litePanel downloads both over HTTPS and checks the signature against keys built into the litePanel binary. It then checks the archive's SHA-256 before unpacking it. A failed check means nothing is installed.
+- Archives can't contain links, absolute paths or `..`, and every script path must stay inside the addon folder.
+- Installed addons live in `/var/lib/litepanel-addons`, which only root can write.
+
+Addon scripts run as **root**, so only install addons you trust.
+
+## Writing an addon
+
+An addon is a folder with an `addon.toml` and shell scripts.
+
+```
+my-addon/
+  addon.toml
+  install.sh
+  uninstall.sh
+  configure.sh        # optional, runs when settings are saved
+  hooks/domain-added.sh
+  actions/status.sh
+```
+
+### `addon.toml`
+
+```toml
+id = "my-addon"                 # lowercase letters, digits, dashes
+name = "My addon"
+version = "1.0.0"               # x.y.z
+description = "One sentence about what it does."
+author = "You"
+homepage = "https://..."
+category = "Security"
+core = ">=0.2.0"                # litePanel versions it works with
+families = ["debian", "rhel"]   # leave out to allow both
+services = ["my-daemon.service"]  # shown with their state in the panel
+permissions = [                 # shown to the admin before install
+  "Installs the my-daemon package",
+  "Writes /etc/my-daemon/litepanel.conf",
+]
+
+[scripts]
+install = "install.sh"          # also runs on update, with LP_UPGRADE=1
+uninstall = "uninstall.sh"
+configure = "configure.sh"
+enable = "enable.sh"
+disable = "disable.sh"
+
+[hooks]
+"domain.added" = "hooks/domain-added.sh"
+
+[[settings]]
+key = "port"                    # becomes LP_SETTING_PORT
+label = "Port"
+type = "number"                 # text, password, number, bool, select
+default = 8080
+min = 1024
+max = 65535
+help = "Shown under the field."
+
+[[actions]]
+id = "status"
+label = "Show status"
+script = "actions/status.sh"
+confirm = ""                    # text of a confirmation dialog, if any
+danger = false
+```
+
+### What scripts receive
+
+Scripts run as root with `/bin/bash`, a clean environment and the addon folder as the working directory.
+
+| Variable | |
+|---|---|
+| `LP_FAMILY` | `debian` (Ubuntu, Debian) or `rhel` (AlmaLinux, Rocky) |
+| `LP_ADDON_DIR` | the installed addon folder |
+| `LP_DATA_DIR` | a folder of the addon's own that survives updates |
+| `LP_SETTING_<KEY>` | each setting; booleans are `1` or `0` |
+| `LP_EVENT` | for hooks, the event name |
+| `LP_UPGRADE` | for install, `1` when updating |
+
+stdin carries JSON: `{"event": ..., "data": {...}, "settings": {...}}`. A script that exits non-zero has failed. Its output is shown in the panel (install, settings and actions) or on the Tasks page (hooks).
+
+### Events
+
+| Event | `data` |
+|---|---|
+| `account.created` | `username`, `role`, `email`, `home`, `package` (limits) |
+| `account.package_changed` | `username`, `home`, `package` |
+| `account.suspended` / `account.unsuspended` | `username`, `home` |
+| `account.deleted` | `username`, `home`, `domains` |
+| `domain.added` | `domain`, `kind` (`domain`, `subdomain`, `alias`), `parent`, `username`, `home` |
+| `domain.removed` | same as `domain.added` |
+
+Hooks run one after another, in the order things happen, with a 3-minute limit each.
+
+### Try it locally
+
+On a test server, as root:
+
+```sh
+litepanel addon install-dir ./my-addon
+litepanel addon list
+```
+
+## Publishing (maintainers)
+
+```sh
+litepanel addon build-registry . /root/.config/litepanel/registry.key
+git add -A && git commit -m "..." && git push
+```
+
+`build-registry` packs each `addons/*` folder into `dist/`, writes `index.json` and signs it. Bump an addon's `version` for every change, so servers see the update.
+
+## License
+
+[AGPL-3.0](LICENSE), like litePanel.

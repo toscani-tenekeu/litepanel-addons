@@ -1,0 +1,28 @@
+{
+  "addons": [
+    {
+      "author": "litePanel",
+      "category": "Security",
+      "core": ">=0.2.0",
+      "description": "Bans IP addresses that keep failing to sign in over SSH or to litePanel.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/fail2ban",
+      "id": "fail2ban",
+      "name": "Fail2ban",
+      "permissions": [
+        "Installs the fail2ban package (from EPEL on AlmaLinux and Rocky)",
+        "Writes /etc/fail2ban/jail.d/litepanel.local and filter.d/litepanel.conf",
+        "Adds nftables rules that block banned IP addresses"
+      ],
+      "sha256": "276deec038c20f7f018cff54c9a77bab9f835eba0500bb33200566c4aa5c3e60",
+      "size": 2272,
+      "url": "dist/fail2ban-1.0.0.tar.gz",
+      "version": "1.0.0"
+    }
+  ],
+  "generated": 1795995134,
+  "version": 1
+}
