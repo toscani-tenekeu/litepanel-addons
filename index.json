@@ -2,6 +2,29 @@
   "addons": [
     {
       "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.4.0",
+      "description": "Hosts the DNS for your domains with PowerDNS. Zones are made when a domain is added, and accounts edit their own records.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/dns",
+      "id": "dns",
+      "name": "DNS server",
+      "permissions": [
+        "Installs PowerDNS with a SQLite database (from EPEL on AlmaLinux and Rocky)",
+        "Replaces the PowerDNS config file (the original is kept as .orig)",
+        "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page"
+      ],
+      "requires": [],
+      "sha256": "f1082a8f65f63d49e735b20f51a645f18079567d327a2de64309cdaec57413b6",
+      "size": 5465,
+      "url": "dist/dns-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Security",
       "core": ">=0.2.0",
       "description": "Bans IP addresses that keep failing to sign in over SSH or to litePanel.",
@@ -21,6 +44,29 @@
       "sha256": "276deec038c20f7f018cff54c9a77bab9f835eba0500bb33200566c4aa5c3e60",
       "size": 2272,
       "url": "dist/fail2ban-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Databases",
+      "core": ">=0.4.0",
+      "description": "MySQL-compatible databases. Each account creates its own databases, each with its own user.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mariadb",
+      "id": "mariadb",
+      "name": "MariaDB",
+      "permissions": [
+        "Installs MariaDB, listening on this server only (127.0.0.1)",
+        "Writes its settings to the MariaDB config folder (litepanel.cnf)",
+        "Creates databases and users named <account>_<name>"
+      ],
+      "requires": [],
+      "sha256": "bbef3416e47fd224f68208f312434a25b70a6a31ed0fc015bf744583017a2d39",
+      "size": 3657,
+      "url": "dist/mariadb-1.0.0.tar.gz",
       "version": "1.0.0"
     },
     {
@@ -98,6 +144,6 @@
       "version": "1.0.0"
     }
   ],
-  "generated": 1795997531,
+  "generated": 1795999980,
   "version": 1
 }
