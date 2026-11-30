@@ -110,7 +110,7 @@ columns = [{ key = "name", label = "Database" }, { key = "size", label = "Size" 
 [[resources.fields]]
 key = "name"
 label = "Name"
-type = "name"                # text, name, password, number, select, domain, bool
+type = "name"                # text, name, password, number, select, domain, bool, textarea
 required = true
 
 [[resources.row_actions]]
@@ -121,6 +121,28 @@ confirm = "Make a new password?"
 ```
 
 These scripts get `LP_USER` (the account), `LP_HOME`, `LP_DOMAINS` (its domains, separated by spaces) and `LP_INPUT_<KEY>` for each form field. **They run as root, so they must check that what they touch belongs to `LP_USER`.** Whatever a script prints is shown to the account; print a generated password, for example. An item with `"deletable": false` has no delete button. A create button without fields asks `create_confirm` and runs directly; use it for actions like "Back up now". Long jobs should start in the background (for example with `systemd-run`) and return at once, since scripts get two minutes.
+
+Row buttons get `LP_ACTION` (the button's `id`), so one script can serve several buttons. A `textarea` field takes several lines (up to `max_length`, 20000 by default), for example to paste a config file.
+
+**Pages for the admin** (litePanel 0.5.0 and newer): add `scope = "admin"` to a `[[resources]]` entry. The page appears in the admin's sidebar under Server instead of for hosting accounts. Its scripts get `LP_ROLE=admin` and an empty `LP_USER`. The Docker addon's stacks page works this way.
+
+### Translations
+
+The panel speaks English and French (litePanel 0.8.0 and newer for addon text). An addon translates its own text with a `[translations.<language>]` table at the end of `addon.toml`: the English text exactly as written in the manifest, then the translation.
+
+```toml
+[translations.fr]
+"Cron jobs" = "Tâches planifiées"
+"New cron job" = "Nouvelle tâche planifiée"
+"Every hour" = "Toutes les heures"
+"Job {0} added." = "Tâche {0} ajoutée."
+```
+
+- Everything shown from the manifest can be translated: the name, description, category, permissions, settings (labels, help, choices), actions, page labels and descriptions, columns, fields, buttons and confirmations.
+- Choices in a `select` are translated on screen only. Scripts still receive the English value, so `case` statements keep working.
+- A fixed message a script prints can be translated too, including values: `{0}`, `{1}`... match whatever the script put there (the fixed part must be at least 12 characters).
+- The catalog shows the name, description, category and permissions in the reader's language before the addon is installed.
+- Older panels ignore the table, so translations never stop an addon from installing.
 
 ### What scripts receive
 

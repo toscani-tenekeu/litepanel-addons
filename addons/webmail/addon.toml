@@ -1,6 +1,6 @@
 id = "webmail"
 name = "Webmail"
-version = "1.0.0"
+version = "1.0.1"
 description = "Read and send mail in the browser with SnappyMail, for every mailbox on this server."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/webmail"
@@ -56,3 +56,19 @@ columns = [
   { key = "url", label = "Webmail address" },
   { key = "how", label = "Sign in with" },
 ]
+
+[translations.fr]
+"Read and send mail in the browser with SnappyMail, for every mailbox on this server." = "Lisez et envoyez vos e-mails dans le navigateur avec SnappyMail, pour chaque boîte aux lettres de ce serveur."
+"Mail" = "Messagerie"
+"Downloads SnappyMail from GitHub (checked against its published SHA-256)" = "Télécharge SnappyMail depuis GitHub (vérifié avec son SHA-256 publié)"
+"Adds the system user lpwebmail with its own PHP pool" = "Ajoute l'utilisateur système lpwebmail avec son propre pool PHP"
+"Serves webmail at the address you choose (/etc/nginx/conf.d/litepanel-webmail.conf)" = "Sert le webmail à l'adresse de votre choix (/etc/nginx/conf.d/litepanel-webmail.conf)"
+"Webmail address" = "Adresse du webmail"
+"A name that points to this server. Leave empty to use webmail.<this server's hostname>." = "Un nom qui pointe vers ce serveur. Laissez vide pour utiliser webmail.<nom d'hôte de ce serveur>."
+"Get a Let's Encrypt certificate for it" = "Obtenir un certificat Let's Encrypt pour lui"
+"Needs the name to point here and port 80 to be open." = "Le nom doit pointer ici et le port 80 doit être ouvert."
+"Get certificate now" = "Obtenir le certificat maintenant"
+"Update SnappyMail" = "Mettre à jour SnappyMail"
+"Download and install the latest SnappyMail? Settings and contacts are kept." = "Télécharger et installer la dernière version de SnappyMail ? Les réglages et contacts sont conservés."
+"Read and send mail from your browser. Sign in with the full email address and its password." = "Lisez et envoyez vos e-mails depuis votre navigateur. Connectez-vous avec l'adresse e-mail complète et son mot de passe."
+"Sign in with" = "Se connecter avec"
