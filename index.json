@@ -133,7 +133,7 @@
     {
       "author": "litePanel",
       "category": "Web",
-      "core": ">=0.4.0",
+      "core": ">=0.10.0",
       "description": "Hosts the DNS for your domains with PowerDNS. Zones are made when a domain is added, and accounts edit their own records.",
       "families": [
         "debian",
@@ -148,8 +148,8 @@
         "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page"
       ],
       "requires": [],
-      "sha256": "097ae2fdec945561fed4429737c30eb6e7bf48f9c79b13c802a631a6684137cd",
-      "size": 6716,
+      "sha256": "a502f03970cf8d81be5cee5aa3556a60cbd26de0f367e0be7af544abfbf59a3c",
+      "size": 7541,
       "translations": {
         "fr": {
           "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page": "Répond au DNS sur le port 53 des adresses de ce serveur : autorisez TCP et UDP 53 sur la page Pare-feu",
@@ -160,8 +160,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/dns-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/dns-1.0.4.tar.gz",
+      "version": "1.0.4"
     },
     {
       "author": "litePanel",
@@ -230,7 +230,7 @@
     {
       "author": "litePanel",
       "category": "Mail",
-      "core": ">=0.4.1",
+      "core": ">=0.10.0",
       "description": "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.",
       "families": [
         "debian",
@@ -245,8 +245,8 @@
         "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page"
       ],
       "requires": [],
-      "sha256": "f31b133211258e8aa57ba48b3f203bc6fc29f5d0c24eb3638a8ea956d8da58c8",
-      "size": 10665,
+      "sha256": "17a37b4ce2308ef35cb7e491bd5fb1e3ec377f53c89887db1307faa027aefab5",
+      "size": 11081,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
@@ -256,8 +256,8 @@
           "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte"
         }
       },
-      "url": "dist/mail-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/mail-1.0.4.tar.gz",
+      "version": "1.0.4"
     },
     {
       "author": "litePanel",
@@ -341,8 +341,8 @@
         "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
       ],
       "requires": [],
-      "sha256": "b3cec967f337674a473c7f5e713048018c296a8645f90fd06a3b20642d242c6d",
-      "size": 4206,
+      "sha256": "e1da743ded7f2fc36ea6990857cbab35ab2b4cc85510d98dd5305ceb952a6873",
+      "size": 4371,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -354,8 +354,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/nginx-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -442,8 +442,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "fffb5936801da7910dce53714ae6558943a03cb3945c3bbbc211ba6bff3f428e",
-      "size": 3923,
+      "sha256": "e547e6494ff355a03331bf64debf1add2b12ceecc3bcb290d88c240b73864e5d",
+      "size": 3981,
       "translations": {
         "fr": {
           "Adds a daily renewal timer (litepanel-ssl-renew.timer)": "Ajoute un minuteur de renouvellement quotidien (litepanel-ssl-renew.timer)",
@@ -454,8 +454,8 @@
           "Writes HTTPS snippets to /etc/nginx/litepanel/ssl": "Écrit des extraits HTTPS dans /etc/nginx/litepanel/ssl"
         }
       },
-      "url": "dist/ssl-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/ssl-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -493,7 +493,7 @@
     {
       "author": "litePanel",
       "category": "Mail",
-      "core": ">=0.4.2",
+      "core": ">=0.10.0",
       "description": "Read and send mail in the browser with SnappyMail, for every mailbox on this server.",
       "families": [
         "debian",
@@ -512,8 +512,8 @@
         "php",
         "mail"
       ],
-      "sha256": "5e6cf0896a3a105c45263bb0b9e17ae92b750ea09fae59b48b4d6c57c0251149",
-      "size": 4772,
+      "sha256": "90a50cb12ef5acd848bb7a97dfda74bc3dbb1ad377057c35588b616d682f6427",
+      "size": 5110,
       "translations": {
         "fr": {
           "Adds the system user lpwebmail with its own PHP pool": "Ajoute l'utilisateur système lpwebmail avec son propre pool PHP",
@@ -523,10 +523,10 @@
           "Serves webmail at the address you choose (/etc/nginx/conf.d/litepanel-webmail.conf)": "Sert le webmail à l'adresse de votre choix (/etc/nginx/conf.d/litepanel-webmail.conf)"
         }
       },
-      "url": "dist/webmail-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/webmail-1.0.3.tar.gz",
+      "version": "1.0.3"
     }
   ],
-  "generated": 1796050932,
+  "generated": 1796074415,
   "version": 1
 }
