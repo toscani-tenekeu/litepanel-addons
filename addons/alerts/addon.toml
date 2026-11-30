@@ -1,0 +1,93 @@
+id = "alerts"
+name = "Alerts"
+version = "1.0.0"
+description = "Watches disk, memory, load, services and certificates every 5 minutes, and tells you by email, Telegram or webhook when something goes wrong and when it's fixed."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/alerts"
+category = "Monitoring"
+core = ">=0.4.2"
+families = ["debian", "rhel"]
+order = 70
+permissions = [
+  "Adds a timer (litepanel-alerts.timer) that runs a short check every 5 minutes",
+  "Sends alerts to the email, Telegram chat or web address you set",
+]
+
+[scripts]
+install = "configure.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[[settings]]
+key = "email"
+label = "Email alerts to"
+type = "text"
+default = ""
+help = "Needs a working mail setup on this server (the Mail addon or another mail server)."
+
+[[settings]]
+key = "telegram_token"
+label = "Telegram bot token"
+type = "password"
+default = ""
+help = "From @BotFather."
+
+[[settings]]
+key = "telegram_chat"
+label = "Telegram chat ID"
+type = "text"
+default = ""
+
+[[settings]]
+key = "webhook"
+label = "Webhook address"
+type = "text"
+default = ""
+help = "An https address that gets a JSON POST for each alert (Slack, Discord and others accept this with an adapter)."
+
+[[settings]]
+key = "disk_pct"
+label = "Alert when a disk is fuller than (%)"
+type = "number"
+default = 90
+min = 50
+max = 99
+
+[[settings]]
+key = "ram_pct"
+label = "Alert when memory use is above (%)"
+type = "number"
+default = 92
+min = 50
+max = 99
+
+[[settings]]
+key = "load_per_cpu"
+label = "Alert when load per CPU is above"
+type = "number"
+default = 3
+min = 1
+max = 50
+
+[[settings]]
+key = "cert_days"
+label = "Alert this many days before a certificate expires"
+type = "number"
+default = 14
+min = 1
+max = 60
+
+[[actions]]
+id = "test"
+label = "Send a test alert"
+script = "actions/test.sh"
+
+[[actions]]
+id = "check"
+label = "Check now"
+script = "actions/check.sh"
+
+[[actions]]
+id = "log"
+label = "Recent alerts"
+script = "actions/log.sh"
