@@ -1,0 +1,58 @@
+id = "webmail"
+name = "Webmail"
+version = "1.0.0"
+description = "Read and send mail in the browser with SnappyMail, for every mailbox on this server."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/webmail"
+category = "Mail"
+core = ">=0.4.2"
+families = ["debian", "rhel"]
+requires = ["nginx", "php", "mail"]
+order = 35
+permissions = [
+  "Downloads SnappyMail from GitHub (checked against its published SHA-256)",
+  "Adds the system user lpwebmail with its own PHP pool",
+  "Serves webmail at the address you choose (/etc/nginx/conf.d/litepanel-webmail.conf)",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[[settings]]
+key = "hostname"
+label = "Webmail address"
+type = "text"
+default = ""
+placeholder = "webmail.example.com"
+help = "A name that points to this server. Leave empty to use webmail.<this server's hostname>."
+
+[[settings]]
+key = "https"
+label = "Get a Let's Encrypt certificate for it"
+type = "bool"
+default = true
+help = "Needs the name to point here and port 80 to be open."
+
+[[actions]]
+id = "cert"
+label = "Get certificate now"
+script = "actions/cert.sh"
+
+[[actions]]
+id = "update"
+label = "Update SnappyMail"
+script = "actions/update.sh"
+confirm = "Download and install the latest SnappyMail? Settings and contacts are kept."
+
+[[resources]]
+id = "webmail"
+label = "Webmail"
+icon = "mail"
+description = "Read and send mail from your browser. Sign in with the full email address and its password."
+list = "pages/list.sh"
+columns = [
+  { key = "url", label = "Webmail address" },
+  { key = "how", label = "Sign in with" },
+]

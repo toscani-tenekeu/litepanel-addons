@@ -14,6 +14,9 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 | [MariaDB](addons/mariadb) | Databases for every account, each with its own user. Accounts manage them on a *Databases* page | Ubuntu, Debian, AlmaLinux, Rocky |
 | [DNS server](addons/dns) | PowerDNS: a zone for every domain, and a *DNS records* page for accounts | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Mail](addons/mail) | Postfix, Dovecot and DKIM: mailboxes in each account's home, forwarders, and a *Mail DNS* page | Ubuntu 24.04, Debian 12, AlmaLinux, Rocky (Dovecot 2.3) |
+| [Webmail](addons/webmail) | SnappyMail in the browser for every mailbox. Needs nginx, PHP and Mail | Ubuntu, Debian, AlmaLinux, Rocky |
+| [Alerts](addons/alerts) | Disk, memory, load, services and certificates; alerts by email, Telegram or webhook | Ubuntu, Debian, AlmaLinux, Rocky |
+| [Malware scan](addons/malware) | Weekly ClamAV scan; accounts see and delete what was found | Ubuntu, Debian, AlmaLinux, Rocky |
 | [One-click apps](addons/apps) | WordPress on any domain in one step, with its own database. Needs nginx, PHP and MariaDB | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Backups](addons/backup) | Daily backups of files and databases, optional SFTP copy, restore by the account itself | Ubuntu, Debian, AlmaLinux, Rocky |
 | [SFTP access](addons/sftp) | SFTP for accounts with a password or SSH key; no shell, no tunnels | Ubuntu, Debian, AlmaLinux, Rocky |
