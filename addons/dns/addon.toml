@@ -1,11 +1,11 @@
 id = "dns"
 name = "DNS server"
-version = "1.0.3"
+version = "1.0.4"
 description = "Hosts the DNS for your domains with PowerDNS. Zones are made when a domain is added, and accounts edit their own records."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/dns"
 category = "Web"
-core = ">=0.4.0"
+core = ">=0.10.0"
 families = ["debian", "rhel"]
 order = 12
 services = ["pdns.service"]
@@ -24,6 +24,7 @@ uninstall = "uninstall.sh"
 "domain.added" = "hooks/domain-added.sh"
 "domain.removed" = "hooks/domain-removed.sh"
 "account.deleted" = "hooks/account-deleted.sh"
+"server.hostname_changed" = "hooks/hostname-changed.sh"
 
 [[settings]]
 key = "ipv4"
@@ -167,3 +168,5 @@ max = 86400
 "The SOA record cannot be deleted." = "L'enregistrement SOA ne peut pas être supprimé."
 "The domain's own NS records cannot be deleted here." = "Les enregistrements NS du domaine ne peuvent pas être supprimés ici."
 "Deleted the {0} record." = "Enregistrement {0} supprimé."
+"Name server changed from {0} to {1} in {2} zone(s)." = "Serveur de noms remplacé : {0} devient {1} dans {2} zone(s)."
+"Warning: the name server is \"{0}\", which is not a full name. Set this server's hostname to a full name under Settings (for example server.example.com), or set \"Primary name server\" in this addon's settings; zones then use it." = "Attention : le serveur de noms est « {0} », qui n'est pas un nom complet. Donnez à ce serveur un nom complet dans Paramètres (par exemple server.example.com), ou renseignez « Serveur de noms principal » dans les réglages de cet addon ; les zones l'utiliseront."

@@ -1,11 +1,11 @@
 id = "webmail"
 name = "Webmail"
-version = "1.0.2"
+version = "1.0.3"
 description = "Read and send mail in the browser with SnappyMail, for every mailbox on this server."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/webmail"
 category = "Mail"
-core = ">=0.4.2"
+core = ">=0.10.0"
 families = ["debian", "rhel"]
 requires = ["nginx", "php", "mail"]
 order = 35
@@ -19,6 +19,10 @@ permissions = [
 install = "install.sh"
 configure = "configure.sh"
 uninstall = "uninstall.sh"
+
+[hooks]
+# A new server name moves the default address (webmail.<hostname>).
+"server.hostname_changed" = "configure.sh"
 
 [[settings]]
 key = "hostname"
@@ -75,3 +79,5 @@ columns = [
 "{0} doesn't point anywhere yet." = "{0} ne pointe encore nulle part."
 "Could not find the SnappyMail release on GitHub." = "Impossible de trouver la version de SnappyMail sur GitHub."
 "The SnappyMail download didn't match its checksum." = "Le téléchargement de SnappyMail ne correspond pas à sa somme de contrôle."
+"Your full email address and its password" = "Votre adresse e-mail complète et son mot de passe"
+"This address does not point to this server yet. Ask your host to add a DNS record for {0}." = "Cette adresse ne pointe pas encore vers ce serveur. Demandez à votre hébergeur d'ajouter un enregistrement DNS pour {0}."

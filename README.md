@@ -173,8 +173,10 @@ stdin carries JSON: `{"event": ..., "data": {...}, "settings": {...}}`. A script
 | `account.deleted` | `username`, `home`, `domains` |
 | `domain.added` | `domain`, `kind` (`domain`, `subdomain`, `alias`), `parent`, `username`, `home` |
 | `domain.removed` | same as `domain.added` |
+| `server.hostname_changed` | `hostname`, `previous` (core 0.10.0 and newer) |
+| `server.certificate_changed` | `domain`, `cert`, `key`: the panel's own Let's Encrypt certificate, issued or renewed (core 0.10.0 and newer) |
 
-Hooks run one after another, in the order things happen, with a 3-minute limit each.
+Hooks run one after another, in the order things happen, with a 3-minute limit each. An addon that uses the `server.*` events needs `core = ">=0.10.0"`.
 
 ### Try it locally
 
