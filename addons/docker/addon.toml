@@ -1,0 +1,87 @@
+id = "docker"
+name = "Docker"
+version = "1.0.0"
+description = "Docker Engine and Compose, with a page to run Compose stacks. For the admin only: Docker gives full control of the server."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/docker"
+category = "Containers"
+core = ">=0.5.0"
+families = ["debian", "rhel"]
+order = 80
+services = ["docker.service"]
+permissions = [
+  "Adds Docker's official package repository and installs Docker Engine and the Compose plugin",
+  "Docker manages its own firewall rules: ports published by containers are reachable even if the litePanel firewall doesn't list them",
+  "Keeps stacks in /opt/litepanel-stacks",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[[actions]]
+id = "prune"
+label = "Remove unused images"
+script = "actions/prune.sh"
+confirm = "Remove images no container uses? Volumes are kept."
+
+[[actions]]
+id = "info"
+label = "Docker info"
+script = "actions/info.sh"
+
+[[resources]]
+id = "stacks"
+scope = "admin"
+label = "Docker stacks"
+icon = "server"
+description = "Each stack is a Docker Compose file. Volumes are kept when a stack is stopped or deleted."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New stack"
+delete = "pages/delete.sh"
+delete_confirm = "Stop and delete this stack? Its containers and network are removed; its volumes are kept."
+columns = [
+  { key = "name", label = "Stack" },
+  { key = "state", label = "State" },
+  { key = "services", label = "Containers" },
+  { key = "ports", label = "Ports" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 40
+placeholder = "uptime-kuma"
+
+[[resources.fields]]
+key = "compose"
+label = "compose.yaml"
+type = "textarea"
+required = true
+max_length = 50000
+placeholder = "services:\n  web:\n    image: nginx:alpine\n    ports:\n      - \"8080:80\""
+
+[[resources.row_actions]]
+id = "start"
+label = "Start"
+script = "pages/start.sh"
+
+[[resources.row_actions]]
+id = "stop"
+label = "Stop"
+script = "pages/stop.sh"
+confirm = "Stop this stack?"
+
+[[resources.row_actions]]
+id = "update"
+label = "Update"
+script = "pages/update.sh"
+confirm = "Pull newer images and restart this stack?"
+
+[[resources.row_actions]]
+id = "logs"
+label = "Logs"
+script = "pages/logs.sh"
