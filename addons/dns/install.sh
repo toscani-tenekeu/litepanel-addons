@@ -28,3 +28,4 @@ while read -r name kind parent user status; do
   case "$kind" in domain|alias) make_zone "$name" ;; esac
 done < <(litepanel domains)
 echo "PowerDNS answers on $(listen_addrs):53"
+check_ns1

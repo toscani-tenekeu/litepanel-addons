@@ -9,9 +9,11 @@ pdns_user() { if [ "$LP_FAMILY" = rhel ]; then echo pdns; else echo pdns; fi; }
 
 # PowerDNS 4 reads record names relative to the zone ("@", "www");
 # PowerDNS 5 wants full names ("example.com.", "www.example.com.").
-PDNS_MAJOR=$(pdnsutil --version 2>/dev/null | sed -n 's/^pdnsutil \([0-9]*\).*/\1/p')
+# Read when needed: on a fresh server PowerDNS isn't installed yet when this file loads.
+pdns_major() { pdnsutil --version 2>/dev/null | sed -n 's/^pdnsutil \([0-9]*\).*/\1/p' | head -1; }
 rname() { # zone label
-  if [ "${PDNS_MAJOR:-4}" -ge 5 ]; then
+  local major; major=$(pdns_major)
+  if [ "${major:-4}" -ge 5 ]; then
     if [ "$2" = "@" ]; then echo "$1."; else echo "$2.$1."; fi
   else
     echo "$2"
@@ -30,6 +32,14 @@ ns1() {
   local n="${LP_SETTING_NS1:-}"
   [ -n "$n" ] || n=$(hostname -f 2>/dev/null || hostname)
   echo "${n%.}"
+}
+
+# A name server must be a full name (ns1.example.com) that resolves on the internet.
+check_ns1() {
+  case "$(ns1)" in
+    *.*) ;;
+    *) echo "Warning: the name server is \"$(ns1)\", which is not a full name. Set this server's hostname to a full name under Settings (for example server.example.com), or set \"Primary name server\" in this addon's settings; zones then use it." ;;
+  esac
 }
 
 ttl() { case "${LP_SETTING_TTL:-}" in ''|*[!0-9]*) echo 3600 ;; *) echo "$LP_SETTING_TTL" ;; esac; }
@@ -95,6 +105,7 @@ make_zone() { # zone
   pu rectify-zone "$z" >/dev/null 2>&1 || true
   flush "$z"
   echo "Zone $z created."
+  check_ns1
 }
 
 # The account's zones: its domains that have a zone on this server.

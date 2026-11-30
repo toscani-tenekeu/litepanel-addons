@@ -53,6 +53,13 @@ render() { # domain
   if [ -d "$ALIASES/$d" ]; then
     for a in "$ALIASES/$d"/*; do if [ -e "$a" ]; then names="$names $(basename "$a")"; fi; done
   fi
+  # www.<name> too (the DNS addon makes that record), unless it is a site of its own.
+  local n
+  for n in $names; do
+    case "$n" in www.*) continue ;; esac
+    case " $names " in *" www.$n "*) continue ;; esac
+    [ -f "$REG/www.$n" ] || names="$names www.$n"
+  done
   root="/home/$user/sites/$d/public"
   conf="$SITES/$d.conf"
   if [ -e "$SUSP/$user" ]; then

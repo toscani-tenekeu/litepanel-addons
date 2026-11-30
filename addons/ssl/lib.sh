@@ -60,13 +60,14 @@ issue() { # domain
   [ "${LP_SETTING_STAGING:-0}" = "1" ] && flags+=(--staging)
   install -d -m 755 "$ACME"
   # The certificate is stored under the site's own name, even if only www. resolves.
-  litepanel cert issue --webroot "$ACME" --dir "$CERTS" "${flags[@]}" $names
+  # Explicit: callers use "issue ... || ...", which turns off set -e inside this function.
+  litepanel cert issue --webroot "$ACME" --dir "$CERTS" "${flags[@]}" $names || return 1
   local first=${names%% *}
   if [ "$first" != "$d" ]; then
     rm -rf "$CERTS/$d"; mv "$CERTS/$first" "$CERTS/$d"
   fi
-  write_snippet "$d"
-  reload_nginx
+  write_snippet "$d" || return 1
+  reload_nginx || return 1
   echo "HTTPS is on for: $names"
 }
 

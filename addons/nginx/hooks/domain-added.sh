@@ -10,6 +10,8 @@ else
   make_site_dir "$d" "$u"
   render "$d"
 fi
+# A www.<name> site of its own: <name> stops answering for it, or answers again.
+case "$d" in www.*) [ -f "$REG/${d#www.}" ] && render "${d#www.}" ;; esac
 if ! apply; then
   # Never leave nginx broken: undo this change.
   if [ "$LP_EVENT_KIND" = alias ]; then rm -f "$ALIASES/$LP_EVENT_PARENT/$d"; render "$LP_EVENT_PARENT"; else rm -f "$REG/$d" "$SITES/$d.conf"; fi

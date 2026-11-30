@@ -4,11 +4,15 @@
 ensure_files
 host=$(mailhost)
 
-# TLS: the SSL addon's certificate for the mail name when there is one, else a self-signed one.
+# TLS: the SSL addon's certificate for the mail name when there is one, else the panel's
+# own Let's Encrypt certificate when it covers that name, else a self-signed one.
 cert="$LP_DATA_DIR/tls/cert.pem"; key="$LP_DATA_DIR/tls/key.pem"
 ssl="/var/lib/litepanel-addons/data/ssl/certs/$host"
+panel=/var/lib/litepanel/tls
 if [ -s "$ssl/fullchain.pem" ]; then
   cert="$ssl/fullchain.pem"; key="$ssl/privkey.pem"
+elif [ -s "$panel/cert.pem" ] && [ -s "$panel/key.pem" ] && openssl x509 -in "$panel/cert.pem" -noout -checkhost "$host" 2>/dev/null | grep -q 'does match'; then
+  cert="$panel/cert.pem"; key="$panel/key.pem"
 elif [ ! -s "$cert" ] || ! openssl x509 -in "$cert" -noout -subject 2>/dev/null | grep -q "CN *= *$host"; then
   install -d -m 700 "$LP_DATA_DIR/tls"
   openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=$host" -keyout "$key" -out "$cert" >/dev/null 2>&1
@@ -189,3 +193,7 @@ systemctl enable postfix dovecot opendkim >/dev/null 2>&1
 systemctl restart opendkim dovecot postfix
 regen
 echo "Mail is ready on $host (SMTP 25, 465, 587; IMAP 993; POP3 995)."
+case "$host" in
+  *.*) ;;
+  *) echo "Warning: the mail server name \"$host\" is not a full name, so other mail servers will refuse its mail. Set this server's hostname to a full name under Settings (for example mail.example.com), or set \"Mail server name\" in this addon's settings." ;;
+esac

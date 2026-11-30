@@ -1,11 +1,11 @@
 id = "mail"
 name = "Mail"
-version = "1.0.3"
+version = "1.0.4"
 description = "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mail"
 category = "Mail"
-core = ">=0.4.1"
+core = ">=0.10.0"
 families = ["debian", "rhel"]
 order = 25
 services = ["postfix.service", "dovecot.service", "opendkim.service"]
@@ -25,6 +25,9 @@ uninstall = "uninstall.sh"
 "account.suspended" = "hooks/account-suspended.sh"
 "account.unsuspended" = "hooks/account-unsuspended.sh"
 "account.deleted" = "hooks/account-deleted.sh"
+# The server got a new name or a new certificate: mail follows (configure.sh is safe to run again).
+"server.hostname_changed" = "configure.sh"
+"server.certificate_changed" = "configure.sh"
 
 [[settings]]
 key = "hostname"
@@ -273,3 +276,4 @@ script = "pages/dns-add.sh"
 "New password for {0}: {1}   (shown only once)" = "Nouveau mot de passe pour {0} : {1}   (affiché une seule fois)"
 "Use at least 10 MB." = "Utilisez au moins 10 Mo."
 "{0} can now hold {1} MB." = "{0} peut maintenant contenir {1} Mo."
+"Warning: the mail server name \"{0}\" is not a full name, so other mail servers will refuse its mail. Set this server's hostname to a full name under Settings (for example mail.example.com), or set \"Mail server name\" in this addon's settings." = "Attention : le nom du serveur de messagerie « {0} » n'est pas un nom complet, donc les autres serveurs refuseront ses messages. Donnez à ce serveur un nom complet dans Paramètres (par exemple mail.example.com), ou renseignez « Nom du serveur de messagerie » dans les réglages de cet addon."
