@@ -35,7 +35,7 @@
       "author": "litePanel",
       "category": "Web",
       "core": ">=0.4.1",
-      "description": "Lets accounts install WordPress on any of their domains in one step, with its own database.",
+      "description": "Lets accounts install WordPress, Joomla, Nextcloud, phpBB or Grav on any of their domains in one step, with its own database.",
       "families": [
         "debian",
         "rhel"
@@ -52,19 +52,19 @@
         "php",
         "mariadb"
       ],
-      "sha256": "117acb34974e570b35ed6b334e13c4b4370aeeb6bc16a3601591f632c90bbecd",
-      "size": 4519,
+      "sha256": "b522e9182e3499e51d002d6a9f8d4cfda24bcd3018568884c5e968d2325d8aa4",
+      "size": 8106,
       "translations": {
         "fr": {
           "Creates a database for each install, named like the account's other databases": "Crée une base de données pour chaque installation, nommée comme les autres bases du compte",
           "Downloads WordPress from wordpress.org (checked against its published checksum)": "Télécharge WordPress depuis wordpress.org (vérifié avec sa somme de contrôle publiée)",
-          "Lets accounts install WordPress on any of their domains in one step, with its own database.": "Permet aux comptes d'installer WordPress sur n'importe lequel de leurs domaines en une étape, avec sa propre base de données.",
+          "Lets accounts install WordPress, Joomla, Nextcloud, phpBB or Grav on any of their domains in one step, with its own database.": "Permet aux comptes d'installer WordPress, Joomla, Nextcloud, PrestaShop, phpBB ou Grav sur l'un de leurs domaines en une étape, avec sa propre base de données.",
           "One-click apps": "Applications en un clic",
           "Web": "Web"
         }
       },
-      "url": "dist/apps-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/apps-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -308,8 +308,8 @@
         "Creates databases and users named <account>_<name>"
       ],
       "requires": [],
-      "sha256": "b2bc8cc424cc774b87a5d0a9c98f66660a7ac158e1813b23c21433d484ee2230",
-      "size": 4561,
+      "sha256": "ff3b102f049c0c904aa88a87ff3c2d6606d77d9e6deae94c58e141504f715aa8",
+      "size": 4752,
       "translations": {
         "fr": {
           "Creates databases and users named <account>_<name>": "Crée des bases et des utilisateurs nommés <compte>_<nom>",
@@ -319,8 +319,8 @@
           "Writes its settings to the MariaDB config folder (litepanel.cnf)": "Écrit ses réglages dans le dossier de configuration de MariaDB (litepanel.cnf)"
         }
       },
-      "url": "dist/mariadb-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/mariadb-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -341,8 +341,8 @@
         "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
       ],
       "requires": [],
-      "sha256": "e1da743ded7f2fc36ea6990857cbab35ab2b4cc85510d98dd5305ceb952a6873",
-      "size": 4371,
+      "sha256": "bf2013590f0dfb294b65aaf255f02246d2ea1bf334800843d72dd78c62267464",
+      "size": 4456,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -354,8 +354,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/nginx-1.0.4.tar.gz",
+      "version": "1.0.4"
     },
     {
       "author": "litePanel",
@@ -377,8 +377,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "3ed99abc3cdea639f8d1882f2babd39fe82756f65d83ffa5038e0263bace4ccf",
-      "size": 3459,
+      "sha256": "af8843c2b4631edb5b6093c738eab82a77e579548030c63e2ebba8fecc2b3445",
+      "size": 3521,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
@@ -388,8 +388,110 @@
           "Writes nginx snippets to /etc/nginx/litepanel/php": "Écrit des extraits nginx dans /etc/nginx/litepanel/php"
         }
       },
-      "url": "dist/php-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/php-1.0.2.tar.gz",
+      "version": "1.0.2"
+    },
+    {
+      "author": "litePanel",
+      "category": "Databases",
+      "core": ">=0.10.0",
+      "description": "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/phpmyadmin",
+      "id": "phpmyadmin",
+      "name": "phpMyAdmin",
+      "permissions": [
+        "Downloads phpMyAdmin from phpmyadmin.net (checked against its SHA-256) to /var/lib/litepanel-pma",
+        "Runs it in its own PHP-FPM pool, as its own system user",
+        "Serves it at https://<this server's hostname>/phpmyadmin/ (/etc/nginx/conf.d/litepanel-phpmyadmin.conf)",
+        "Signing in as the MariaDB root user is not allowed"
+      ],
+      "requires": [
+        "nginx",
+        "php",
+        "mariadb"
+      ],
+      "sha256": "c94a13f059d73333a740f29350cc4247f9f0be60ba2f168609ad30d96f24f912",
+      "size": 4534,
+      "translations": {
+        "fr": {
+          "Databases": "Bases de données",
+          "Downloads phpMyAdmin from phpmyadmin.net (checked against its SHA-256) to /var/lib/litepanel-pma": "Télécharge phpMyAdmin depuis phpmyadmin.net (vérifié avec son SHA-256) dans /var/lib/litepanel-pma",
+          "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password.": "Gérez les bases MariaDB dans le navigateur. Les comptes se connectent avec un utilisateur de base et son mot de passe.",
+          "Runs it in its own PHP-FPM pool, as its own system user": "Le fait tourner dans son propre pool PHP-FPM, avec son propre utilisateur système",
+          "Serves it at https://<this server's hostname>/phpmyadmin/ (/etc/nginx/conf.d/litepanel-phpmyadmin.conf)": "Le sert à https://<nom de ce serveur>/phpmyadmin/ (/etc/nginx/conf.d/litepanel-phpmyadmin.conf)",
+          "Signing in as the MariaDB root user is not allowed": "La connexion avec l'utilisateur root de MariaDB est interdite"
+        }
+      },
+      "url": "dist/phpmyadmin-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Databases",
+      "core": ">=0.4.0",
+      "description": "PostgreSQL databases. Each account creates its own databases, each with its own user.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/postgresql",
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "permissions": [
+        "Installs PostgreSQL, listening on this server only (127.0.0.1)",
+        "Creates databases and users (roles) named <account>_<name>",
+        "Allows password sign-in from 127.0.0.1 (pg_hba.conf)"
+      ],
+      "requires": [],
+      "sha256": "5b9ba4e09f95c55e9409e6c749d774846494091b5de0253ae7521dae6222afa6",
+      "size": 4389,
+      "translations": {
+        "fr": {
+          "Allows password sign-in from 127.0.0.1 (pg_hba.conf)": "Autorise la connexion par mot de passe depuis 127.0.0.1 (pg_hba.conf)",
+          "Creates databases and users (roles) named <account>_<name>": "Crée des bases et des utilisateurs (rôles) nommés <compte>_<nom>",
+          "Databases": "Bases de données",
+          "Installs PostgreSQL, listening on this server only (127.0.0.1)": "Installe PostgreSQL, à l'écoute sur ce serveur uniquement (127.0.0.1)",
+          "PostgreSQL databases. Each account creates its own databases, each with its own user.": "Bases de données PostgreSQL. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
+        }
+      },
+      "url": "dist/postgresql-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.10.0",
+      "description": "Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/runtimes",
+      "id": "runtimes",
+      "name": "Node.js and Python apps",
+      "permissions": [
+        "Installs Node.js (official builds from nodejs.org, checked against their SHA-256) in /opt/litepanel/node",
+        "Installs Python 3 with venv and pip from the system packages",
+        "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
+        "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)"
+      ],
+      "requires": [
+        "nginx"
+      ],
+      "sha256": "b9e52c73be1b942fee5e6552761f5dd38b12f3698f32d02c61e0cac407ebd5f2",
+      "size": 7071,
+      "translations": {
+        "fr": {
+          "Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js et Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
+          "Node.js and Python apps": "Applications Node.js et Python"
+        }
+      },
+      "url": "dist/runtimes-1.0.0.tar.gz",
+      "version": "1.0.0"
     },
     {
       "author": "litePanel",
@@ -442,8 +544,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "e547e6494ff355a03331bf64debf1add2b12ceecc3bcb290d88c240b73864e5d",
-      "size": 3981,
+      "sha256": "8a9db08c8a5d637afd4ec595e797a422f387b6c978c3e52007839eb29b8f7f66",
+      "size": 4344,
       "translations": {
         "fr": {
           "Adds a daily renewal timer (litepanel-ssl-renew.timer)": "Ajoute un minuteur de renouvellement quotidien (litepanel-ssl-renew.timer)",
@@ -454,8 +556,8 @@
           "Writes HTTPS snippets to /etc/nginx/litepanel/ssl": "Écrit des extraits HTTPS dans /etc/nginx/litepanel/ssl"
         }
       },
-      "url": "dist/ssl-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/ssl-1.0.4.tar.gz",
+      "version": "1.0.4"
     },
     {
       "author": "litePanel",
@@ -527,6 +629,6 @@
       "version": "1.0.4"
     }
   ],
-  "generated": 1796079994,
+  "generated": 1796082872,
   "version": 1
 }
