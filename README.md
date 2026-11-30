@@ -11,6 +11,8 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 | [nginx](addons/nginx) | A website for every domain and subdomain, with aliases and a suspended page | Ubuntu, Debian, AlmaLinux, Rocky |
 | [PHP](addons/php) | PHP-FPM, one on-demand pool per account running as that account's user. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
 | [SSL certificates](addons/ssl) | Let's Encrypt for every site, issued when a domain is added and renewed automatically. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
+| [MariaDB](addons/mariadb) | Databases for every account, each with its own user. Accounts manage them on a *Databases* page | Ubuntu, Debian, AlmaLinux, Rocky |
+| [DNS server](addons/dns) | PowerDNS: a zone for every domain, and a *DNS records* page for accounts | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Fail2ban](addons/fail2ban) | Bans IPs that keep failing to sign in over SSH or to litePanel | Ubuntu, Debian, AlmaLinux, Rocky |
 
 ## How the registry is trusted
@@ -80,6 +82,35 @@ script = "actions/status.sh"
 confirm = ""                    # text of a confirmation dialog, if any
 danger = false
 ```
+
+### Pages for accounts
+
+An addon can give hosting accounts a page of their own, like *Databases* or *DNS records*. It declares a list with columns, a create form and row buttons, and the panel draws them:
+
+```toml
+[[resources]]
+id = "databases"
+label = "Databases"
+icon = "database"            # database, dns, globe, folder, puzzle...
+list = "pages/list.sh"       # prints a JSON array; each item needs an "id"
+create = "pages/create.sh"   # optional
+delete = "pages/delete.sh"   # optional, gets LP_ROW_ID
+columns = [{ key = "name", label = "Database" }, { key = "size", label = "Size" }]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"                # text, name, password, number, select, domain, bool
+required = true
+
+[[resources.row_actions]]
+id = "password"
+label = "New password"
+script = "pages/password.sh"
+confirm = "Make a new password?"
+```
+
+These scripts get `LP_USER` (the account), `LP_HOME`, `LP_DOMAINS` (its domains, separated by spaces) and `LP_INPUT_<KEY>` for each form field. **They run as root, so they must check that what they touch belongs to `LP_USER`.** Whatever a script prints is shown to the account; print a generated password, for example. An item with `"deletable": false` has no delete button.
 
 ### What scripts receive
 

@@ -1,0 +1,122 @@
+id = "dns"
+name = "DNS server"
+version = "1.0.0"
+description = "Hosts the DNS for your domains with PowerDNS. Zones are made when a domain is added, and accounts edit their own records."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/dns"
+category = "Web"
+core = ">=0.4.0"
+families = ["debian", "rhel"]
+order = 12
+services = ["pdns.service"]
+permissions = [
+  "Installs PowerDNS with a SQLite database (from EPEL on AlmaLinux and Rocky)",
+  "Replaces the PowerDNS config file (the original is kept as .orig)",
+  "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"domain.added" = "hooks/domain-added.sh"
+"domain.removed" = "hooks/domain-removed.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[settings]]
+key = "ipv4"
+label = "Server IPv4 address"
+type = "text"
+default = ""
+help = "The address new records point to. Leave empty to detect it."
+
+[[settings]]
+key = "ipv6"
+label = "Server IPv6 address"
+type = "text"
+default = ""
+help = "Optional. Adds AAAA records when set."
+
+[[settings]]
+key = "ns1"
+label = "Primary name server"
+type = "text"
+default = ""
+help = "For example ns1.example.com. Leave empty to use this server's hostname."
+
+[[settings]]
+key = "ns2"
+label = "Secondary name server"
+type = "text"
+default = ""
+help = "Optional, for example ns2.example.com."
+
+[[settings]]
+key = "ttl"
+label = "Default TTL (seconds)"
+type = "number"
+default = 3600
+min = 60
+max = 86400
+
+[[actions]]
+id = "zones"
+label = "List zones"
+script = "actions/zones.sh"
+
+[[resources]]
+id = "dns"
+label = "DNS records"
+icon = "dns"
+description = "Records for your domains on this server. Point your domain's name servers here for them to take effect."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New record"
+delete = "pages/delete.sh"
+delete_confirm = "Delete this DNS record?"
+columns = [
+  { key = "name", label = "Name" },
+  { key = "type", label = "Type" },
+  { key = "content", label = "Value" },
+  { key = "ttl", label = "TTL" },
+]
+
+[[resources.fields]]
+key = "zone"
+label = "Domain"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "text"
+placeholder = "@ or www or mail"
+help = "@ for the domain itself, or a name like www."
+max_length = 63
+
+[[resources.fields]]
+key = "type"
+label = "Type"
+type = "select"
+options = ["A", "AAAA", "CNAME", "MX", "TXT", "CAA", "SRV"]
+default = "A"
+required = true
+
+[[resources.fields]]
+key = "content"
+label = "Value"
+type = "text"
+required = true
+max_length = 1000
+help = "A: 203.0.113.10 · CNAME: target.example.com · MX: 10 mail.example.com · TXT: any text"
+
+[[resources.fields]]
+key = "ttl"
+label = "TTL (seconds)"
+type = "number"
+default = 3600
+min = 60
+max = 86400
