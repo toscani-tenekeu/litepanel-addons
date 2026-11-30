@@ -17,8 +17,8 @@
         "Sends alerts to the email, Telegram chat or web address you set"
       ],
       "requires": [],
-      "sha256": "29328e553e42342cfecad8ee92b60302534d7f98e6269386983f75ab5c170b68",
-      "size": 3929,
+      "sha256": "7deba50fae9cbe4f716ba3b8b77e7721a00bbf56df3f900585638bb8795acc0b",
+      "size": 3945,
       "translations": {
         "fr": {
           "Adds a timer (litepanel-alerts.timer) that runs a short check every 5 minutes": "Ajoute un minuteur (litepanel-alerts.timer) qui lance une courte vérification toutes les 5 minutes",
@@ -28,8 +28,8 @@
           "Watches disk, memory, load, services and certificates every 5 minutes, and tells you by email, Telegram or webhook when something goes wrong and when it's fixed.": "Surveille le disque, la mémoire, la charge, les services et les certificats toutes les 5 minutes, et vous prévient par e-mail, Telegram ou webhook quand un problème survient et quand il est résolu."
         }
       },
-      "url": "dist/alerts-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/alerts-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -52,8 +52,8 @@
         "php",
         "mariadb"
       ],
-      "sha256": "49a7913a3b9b51b0f96f46d4e8507d5a556a67b55b202b940f0ccab1a4097c53",
-      "size": 4095,
+      "sha256": "117acb34974e570b35ed6b334e13c4b4370aeeb6bc16a3601591f632c90bbecd",
+      "size": 4519,
       "translations": {
         "fr": {
           "Creates a database for each install, named like the account's other databases": "Crée une base de données pour chaque installation, nommée comme les autres bases du compte",
@@ -63,8 +63,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/apps-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/apps-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -84,8 +84,8 @@
         "With a remote server set, copies backups there over SFTP with its own SSH key"
       ],
       "requires": [],
-      "sha256": "f3a2f39c6e802fcda84fd04b264e7eb6e85532503c9ce5165237b283ec291718",
-      "size": 6706,
+      "sha256": "46e67b0bd738a0ac9d8b2d25bfad4defba6fddaa79fa731ed44ad96f64887ed2",
+      "size": 7117,
       "translations": {
         "fr": {
           "Adds a daily timer (litepanel-backup.timer)": "Ajoute un minuteur quotidien (litepanel-backup.timer)",
@@ -96,8 +96,8 @@
           "With a remote server set, copies backups there over SFTP with its own SSH key": "Si un serveur distant est indiqué, y copie les sauvegardes en SFTP avec sa propre clé SSH"
         }
       },
-      "url": "dist/backup-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/backup-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -116,8 +116,8 @@
         "Edits each account's own crontab when the account owner asks"
       ],
       "requires": [],
-      "sha256": "692a8c8885daa919e71e38b517af105a98c8fd5f4eeff8fe80bfa0a2485a2d84",
-      "size": 3246,
+      "sha256": "6d85dae928983d8811b58491ab46838e6b7701889740ad0c203c28ce7b98ad6d",
+      "size": 3428,
       "translations": {
         "fr": {
           "Cron jobs": "Tâches planifiées",
@@ -127,8 +127,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/cron-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/cron-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -148,8 +148,8 @@
         "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page"
       ],
       "requires": [],
-      "sha256": "81ccce6aa76527b306147ffbcf0c2a2917b7f4b91ae8e41279919bd9d190fd6d",
-      "size": 6154,
+      "sha256": "097ae2fdec945561fed4429737c30eb6e7bf48f9c79b13c802a631a6684137cd",
+      "size": 6716,
       "translations": {
         "fr": {
           "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page": "Répond au DNS sur le port 53 des adresses de ce serveur : autorisez TCP et UDP 53 sur la page Pare-feu",
@@ -160,8 +160,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/dns-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/dns-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -181,8 +181,8 @@
         "Keeps stacks in /opt/litepanel-stacks"
       ],
       "requires": [],
-      "sha256": "e5890291e628396231dc866c35c53cc8e91d2d09c524e17da1acda619830a86b",
-      "size": 3776,
+      "sha256": "d265a6ff6d932d9291cf9e1ea7f7d5d417faf94e405611d0c420b1468c0b00b0",
+      "size": 3993,
       "translations": {
         "fr": {
           "Adds Docker's official package repository and installs Docker Engine and the Compose plugin": "Ajoute le dépôt officiel de Docker et installe Docker Engine et le plugin Compose",
@@ -192,8 +192,8 @@
           "Keeps stacks in /opt/litepanel-stacks": "Garde les stacks dans /opt/litepanel-stacks"
         }
       },
-      "url": "dist/docker-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/docker-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -245,8 +245,8 @@
         "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page"
       ],
       "requires": [],
-      "sha256": "8cedaadfa52a51d304f12c531b3104ec631a281f65d77ba34174a9466f3bb3f3",
-      "size": 9974,
+      "sha256": "f31b133211258e8aa57ba48b3f203bc6fc29f5d0c24eb3638a8ea956d8da58c8",
+      "size": 10665,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
@@ -256,8 +256,8 @@
           "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte"
         }
       },
-      "url": "dist/mail-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/mail-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -276,8 +276,8 @@
         "Adds a weekly scan timer (litepanel-malware.timer); a scan uses about 1 GB of memory while it runs, at low priority"
       ],
       "requires": [],
-      "sha256": "9abaa9aef3b1ec9a715d3fe10b7af1afeba24069906910853c14b81462947cf1",
-      "size": 4288,
+      "sha256": "e25f237188c907c3c1ee0fca279f726d819753674bec86a1929e1c33fcd7222a",
+      "size": 4507,
       "translations": {
         "fr": {
           "Adds a weekly scan timer (litepanel-malware.timer); a scan uses about 1 GB of memory while it runs, at low priority": "Ajoute un minuteur d'analyse hebdomadaire (litepanel-malware.timer) ; une analyse utilise environ 1 Go de mémoire pendant qu'elle tourne, en basse priorité",
@@ -287,8 +287,8 @@
           "Security": "Sécurité"
         }
       },
-      "url": "dist/malware-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/malware-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -308,8 +308,8 @@
         "Creates databases and users named <account>_<name>"
       ],
       "requires": [],
-      "sha256": "bed38575d27363fd94c09d7a48dfcb5ed70b02fbddabf4bfc50d7d70ad009ff8",
-      "size": 4325,
+      "sha256": "b2bc8cc424cc774b87a5d0a9c98f66660a7ac158e1813b23c21433d484ee2230",
+      "size": 4561,
       "translations": {
         "fr": {
           "Creates databases and users named <account>_<name>": "Crée des bases et des utilisateurs nommés <compte>_<nom>",
@@ -319,8 +319,8 @@
           "Writes its settings to the MariaDB config folder (litepanel.cnf)": "Écrit ses réglages dans le dossier de configuration de MariaDB (litepanel.cnf)"
         }
       },
-      "url": "dist/mariadb-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/mariadb-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -341,8 +341,8 @@
         "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
       ],
       "requires": [],
-      "sha256": "c19a1bbf4484627fe9cc7e76016f034705afa96b0c2d32733caf76d46a444e50",
-      "size": 4166,
+      "sha256": "b3cec967f337674a473c7f5e713048018c296a8645f90fd06a3b20642d242c6d",
+      "size": 4206,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -354,8 +354,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/nginx-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -408,8 +408,8 @@
         "Sets account passwords and SSH keys when the account owner asks"
       ],
       "requires": [],
-      "sha256": "c521b1468e0adf5068f63e8dea279ce1510882c12396359f2083520cf8aeb5eb",
-      "size": 3444,
+      "sha256": "21aacc0dadc509dd940406bf1a9f9d2caae9baa66c267b93dd40e6a051ac6b58",
+      "size": 3609,
       "translations": {
         "fr": {
           "Adds /etc/ssh/sshd_config.d/40-litepanel-sftp.conf: hosting accounts get SFTP only (no shell, no tunnels)": "Ajoute /etc/ssh/sshd_config.d/40-litepanel-sftp.conf : les comptes d'hébergement n'ont que le SFTP (pas de shell, pas de tunnels)",
@@ -419,8 +419,8 @@
           "Sets account passwords and SSH keys when the account owner asks": "Définit les mots de passe et clés SSH des comptes à la demande de leur titulaire"
         }
       },
-      "url": "dist/sftp-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/sftp-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -442,8 +442,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "e991225b1bb627d4baba35ff2570f233535830670532dfa6084487be861f9d8a",
-      "size": 3783,
+      "sha256": "fffb5936801da7910dce53714ae6558943a03cb3945c3bbbc211ba6bff3f428e",
+      "size": 3923,
       "translations": {
         "fr": {
           "Adds a daily renewal timer (litepanel-ssl-renew.timer)": "Ajoute un minuteur de renouvellement quotidien (litepanel-ssl-renew.timer)",
@@ -454,8 +454,8 @@
           "Writes HTTPS snippets to /etc/nginx/litepanel/ssl": "Écrit des extraits HTTPS dans /etc/nginx/litepanel/ssl"
         }
       },
-      "url": "dist/ssl-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/ssl-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -475,8 +475,8 @@
         "Downloads container images from images.linuxcontainers.org"
       ],
       "requires": [],
-      "sha256": "0e0811f386dcf37e7c8bc3498dedc04fe1ef93384f69b5d85a11c1d28d6d7eb5",
-      "size": 6173,
+      "sha256": "ebf0786b75820916309b4ceef71dfb0cc2990523c877bdc2efa1bbbcc895e745",
+      "size": 6438,
       "translations": {
         "fr": {
           "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.": "Les comptes font tourner leurs propres serveurs Linux sous forme de conteneurs système Incus : Ubuntu, Debian ou AlmaLinux, chacun avec un accès root en SSH et ses propres limites de CPU et de mémoire.",
@@ -487,8 +487,8 @@
           "VPS (containers)": "VPS (conteneurs)"
         }
       },
-      "url": "dist/vps-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/vps-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -512,8 +512,8 @@
         "php",
         "mail"
       ],
-      "sha256": "80ff11f14906ffade2dffadd43c4d971f486771a93f31723a871af8ef65c9c55",
-      "size": 4676,
+      "sha256": "5e6cf0896a3a105c45263bb0b9e17ae92b750ea09fae59b48b4d6c57c0251149",
+      "size": 4772,
       "translations": {
         "fr": {
           "Adds the system user lpwebmail with its own PHP pool": "Ajoute l'utilisateur système lpwebmail avec son propre pool PHP",
@@ -523,10 +523,10 @@
           "Serves webmail at the address you choose (/etc/nginx/conf.d/litepanel-webmail.conf)": "Sert le webmail à l'adresse de votre choix (/etc/nginx/conf.d/litepanel-webmail.conf)"
         }
       },
-      "url": "dist/webmail-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/webmail-1.0.2.tar.gz",
+      "version": "1.0.2"
     }
   ],
-  "generated": 1796044662,
+  "generated": 1796050932,
   "version": 1
 }
