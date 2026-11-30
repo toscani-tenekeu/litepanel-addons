@@ -17,12 +17,87 @@
         "Writes /etc/fail2ban/jail.d/litepanel.local and filter.d/litepanel.conf",
         "Adds nftables rules that block banned IP addresses"
       ],
+      "requires": [],
       "sha256": "276deec038c20f7f018cff54c9a77bab9f835eba0500bb33200566c4aa5c3e60",
       "size": 2272,
       "url": "dist/fail2ban-1.0.0.tar.gz",
       "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.3.0",
+      "description": "Serves a website for every domain and subdomain you add. Needed by PHP and SSL.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nginx",
+      "id": "nginx",
+      "name": "nginx web server",
+      "permissions": [
+        "Installs nginx",
+        "Writes site configs to /etc/nginx/litepanel and /etc/nginx/conf.d/litepanel.conf",
+        "Creates each site's folder at /home/<user>/sites/<domain>/public",
+        "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
+      ],
+      "requires": [],
+      "sha256": "4e3de193331595fc01fdc7a3e52fa186925a8aaa000262f8dcb1f6c6ea66699c",
+      "size": 3876,
+      "url": "dist/nginx-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.3.0",
+      "description": "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php",
+      "id": "php",
+      "name": "PHP",
+      "permissions": [
+        "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
+        "Adds one PHP-FPM pool per account, running as that account's Linux user",
+        "Writes nginx snippets to /etc/nginx/litepanel/php"
+      ],
+      "requires": [
+        "nginx"
+      ],
+      "sha256": "c184fba182e0006e4453b1ab2e5f996fa20c37ab6721dd474b08dfc576ddbe35",
+      "size": 3127,
+      "url": "dist/php-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.3.0",
+      "description": "Free Let's Encrypt certificates for every site, issued when a domain is added and renewed automatically.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ssl",
+      "id": "ssl",
+      "name": "SSL certificates",
+      "permissions": [
+        "Asks Let's Encrypt for certificates (the domain must point to this server, port 80 open)",
+        "Writes HTTPS snippets to /etc/nginx/litepanel/ssl",
+        "Adds a daily renewal timer (litepanel-ssl-renew.timer)"
+      ],
+      "requires": [
+        "nginx"
+      ],
+      "sha256": "d156fe93c35cb00d6cc8d9548db9c9e936731328772716c19ab5c3d05c41014e",
+      "size": 3324,
+      "url": "dist/ssl-1.0.0.tar.gz",
+      "version": "1.0.0"
     }
   ],
-  "generated": 1795995134,
+  "generated": 1795997531,
   "version": 1
 }

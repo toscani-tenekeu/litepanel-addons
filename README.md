@@ -8,6 +8,9 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 
 | Addon | What it does | Systems |
 |---|---|---|
+| [nginx](addons/nginx) | A website for every domain and subdomain, with aliases and a suspended page | Ubuntu, Debian, AlmaLinux, Rocky |
+| [PHP](addons/php) | PHP-FPM, one on-demand pool per account running as that account's user. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
+| [SSL certificates](addons/ssl) | Let's Encrypt for every site, issued when a domain is added and renewed automatically. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Fail2ban](addons/fail2ban) | Bans IPs that keep failing to sign in over SSH or to litePanel | Ubuntu, Debian, AlmaLinux, Rocky |
 
 ## How the registry is trusted
@@ -90,6 +93,10 @@ Scripts run as root with `/bin/bash`, a clean environment and the addon folder a
 | `LP_SETTING_<KEY>` | each setting; booleans are `1` or `0` |
 | `LP_EVENT` | for hooks, the event name |
 | `LP_UPGRADE` | for install, `1` when updating |
+
+Hooks also get the event data as `LP_EVENT_<KEY>` variables (`LP_EVENT_DOMAIN`, `LP_EVENT_USERNAME`...). Lists are joined with spaces.
+
+Two more manifest keys help addons work together: `requires = ["nginx"]` (install refuses until nginx is installed) and `order = 20` (hooks run from low to high; nginx is 10, PHP 20, SSL 30).
 
 stdin carries JSON: `{"event": ..., "data": {...}, "settings": {...}}`. A script that exits non-zero has failed. Its output is shown in the panel (install, settings and actions) or on the Tasks page (hooks).
 
