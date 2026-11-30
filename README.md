@@ -194,6 +194,28 @@ git add -A && git commit -m "..." && git push
 
 `build-registry` packs each `addons/*` folder into `dist/`, writes `index.json` and signs it. Bump an addon's `version` for every change, so servers see the update.
 
-## License
+## Publishing your own source
+
+Anyone can publish addons outside this registry (litePanel 0.9.0 and newer). Admins add your source on **Addons → Sources**.
+
+1. Make a signing key once, and keep the private file secret:
+   ```sh
+   litepanel addon keygen ./my-source.key
+   # Public key: 4403f83a...   <- give this to the admins who add your source
+   ```
+2. Put your addons in `addons/<id>/` (same format as above), then build and sign:
+   ```sh
+   litepanel addon build-registry . ./my-source.key
+   ```
+3. Serve the folder over HTTPS (any static host works, including a GitHub repository through `raw.githubusercontent.com`). The address admins enter is the folder that holds `index.json` and `index.json.sig`.
+
+How the panel treats your source:
+
+- Its index must be signed with **your** key. The official key can't sign for you, and yours can't sign for the official source.
+- Your addons can't use the name of an official addon (`nginx`, `mail`...). Pick your own ids, for example with a prefix.
+- Your addons are marked with your source's name, and the install dialog warns that litePanel did not review them.
+- An addon updates only from the source it was installed from.
+
+
 
 [AGPL-3.0](LICENSE), like litePanel.
