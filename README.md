@@ -17,6 +17,8 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 | [Webmail](addons/webmail) | SnappyMail in the browser for every mailbox. Needs nginx, PHP and Mail | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Alerts](addons/alerts) | Disk, memory, load, services and certificates; alerts by email, Telegram or webhook | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Malware scan](addons/malware) | Weekly ClamAV scan; accounts see and delete what was found | Ubuntu, Debian, AlmaLinux, Rocky |
+| [VPS (containers)](addons/vps) | Accounts run their own Ubuntu, Debian or AlmaLinux servers (Incus), with root over SSH and CPU and memory limits. Needs core 0.5.0 | Ubuntu, Debian, AlmaLinux, Rocky |
+| [Docker](addons/docker) | Docker Engine and Compose; the admin runs Compose stacks from a page. Needs core 0.5.0 | Ubuntu, Debian, AlmaLinux, Rocky |
 | [One-click apps](addons/apps) | WordPress on any domain in one step, with its own database. Needs nginx, PHP and MariaDB | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Backups](addons/backup) | Daily backups of files and databases, optional SFTP copy, restore by the account itself | Ubuntu, Debian, AlmaLinux, Rocky |
 | [SFTP access](addons/sftp) | SFTP for accounts with a password or SSH key; no shell, no tunnels | Ubuntu, Debian, AlmaLinux, Rocky |

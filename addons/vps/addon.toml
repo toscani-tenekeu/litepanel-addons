@@ -1,0 +1,135 @@
+id = "vps"
+name = "VPS (containers)"
+version = "1.0.0"
+description = "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/vps"
+category = "Containers"
+core = ">=0.5.0"
+families = ["debian", "rhel"]
+order = 85
+services = ["incus.service"]
+permissions = [
+  "Installs Incus (on AlmaLinux and Rocky from the neil/incus COPR repository) and sets it up with a local storage pool and a private network (incusbr0)",
+  "Forwards one SSH port per container from this server (from the start port up): open that range on the Firewall page",
+  "Downloads container images from images.linuxcontainers.org",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.suspended" = "hooks/account-suspended.sh"
+"account.unsuspended" = "hooks/account-unsuspended.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[settings]]
+key = "max_per_account"
+label = "Containers per account"
+type = "number"
+default = 2
+min = 0
+max = 100
+
+[[settings]]
+key = "cpu"
+label = "CPUs per container"
+type = "number"
+default = 1
+min = 1
+max = 64
+
+[[settings]]
+key = "memory_mb"
+label = "Memory per container (MB)"
+type = "number"
+default = 1024
+min = 128
+max = 262144
+
+[[settings]]
+key = "disk_gb"
+label = "Disk per container (GB)"
+type = "number"
+default = 10
+min = 1
+max = 10000
+help = "Enforced on storage pools that support quotas (zfs, btrfs, lvm); the default dir pool doesn't."
+
+[[settings]]
+key = "port_start"
+label = "First SSH port"
+type = "number"
+default = 22100
+min = 1024
+max = 65000
+
+[[settings]]
+key = "public_host"
+label = "Address shown for SSH"
+type = "text"
+default = ""
+help = "The name or IP accounts use to reach this server. Leave empty to use the hostname."
+
+[[actions]]
+id = "list"
+label = "List all containers"
+script = "actions/list.sh"
+
+[[resources]]
+id = "vps"
+label = "VPS"
+icon = "server"
+description = "Your own Linux servers with full root access. Connect with SSH to the address and port shown, as root."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New VPS"
+delete = "pages/delete.sh"
+delete_confirm = "Delete this VPS and everything on it? This cannot be undone."
+columns = [
+  { key = "name", label = "Name" },
+  { key = "os", label = "System" },
+  { key = "state", label = "State" },
+  { key = "ssh", label = "SSH" },
+  { key = "size", label = "Size" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 20
+placeholder = "web1"
+
+[[resources.fields]]
+key = "os"
+label = "System"
+type = "select"
+options = ["Ubuntu 24.04", "Debian 12", "AlmaLinux 9"]
+default = "Ubuntu 24.04"
+required = true
+
+[[resources.row_actions]]
+id = "start"
+label = "Start"
+script = "pages/power.sh"
+
+[[resources.row_actions]]
+id = "stop"
+label = "Stop"
+script = "pages/power.sh"
+confirm = "Stop this VPS?"
+
+[[resources.row_actions]]
+id = "restart"
+label = "Restart"
+script = "pages/power.sh"
+confirm = "Restart this VPS?"
+
+[[resources.row_actions]]
+id = "password"
+label = "New root password"
+script = "pages/password.sh"
+confirm = "Set a new root password? The old one stops working."
