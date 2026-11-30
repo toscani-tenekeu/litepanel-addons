@@ -37,8 +37,18 @@ ttl() { case "${LP_SETTING_TTL:-}" in ''|*[!0-9]*) echo 3600 ;; *) echo "$LP_SET
 valid_ip4() { [[ "$1" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; }
 
 # Listen on this server's own addresses only, so a local resolver on 127.0.0.53 keeps working.
+# The server's own IPv4 addresses, without virtual bridges (Docker, Incus, LXD,
+# libvirt): those have their own DNS (dnsmasq) and PowerDNS can't bind there.
 listen_addrs() {
-  ip -o addr show scope global 2>/dev/null | awk '{split($4,a,"/"); print a[1]}' | grep -v ':' | paste -sd, -
+  local ifc addr out=""
+  while read -r _ ifc _ addr _; do
+    case "$ifc" in docker*|br-*|veth*|virbr*|incusbr*|lxdbr*|cni*|flannel*|cali*) continue ;; esac
+    [ -d "/sys/class/net/$ifc/bridge" ] && continue
+    out="$out,${addr%/*}"
+  done < <(ip -o -4 addr show scope global 2>/dev/null)
+  out=${out#,}
+  [ -n "$out" ] || out=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") {print $(i+1); exit}}')
+  echo "$out"
 }
 
 write_conf() {
