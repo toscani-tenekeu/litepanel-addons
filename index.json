@@ -512,8 +512,8 @@
         "php",
         "mail"
       ],
-      "sha256": "90a50cb12ef5acd848bb7a97dfda74bc3dbb1ad377057c35588b616d682f6427",
-      "size": 5110,
+      "sha256": "fefe6c4a6b68ee0691d116d84e50b2188c52f360d80a5660b53e197410d013f9",
+      "size": 5113,
       "translations": {
         "fr": {
           "Adds the system user lpwebmail with its own PHP pool": "Ajoute l'utilisateur système lpwebmail avec son propre pool PHP",
@@ -523,10 +523,10 @@
           "Serves webmail at the address you choose (/etc/nginx/conf.d/litepanel-webmail.conf)": "Sert le webmail à l'adresse de votre choix (/etc/nginx/conf.d/litepanel-webmail.conf)"
         }
       },
-      "url": "dist/webmail-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/webmail-1.0.4.tar.gz",
+      "version": "1.0.4"
     }
   ],
-  "generated": 1796074415,
+  "generated": 1796079994,
   "version": 1
 }
