@@ -118,6 +118,29 @@
     },
     {
       "author": "litePanel",
+      "category": "Containers",
+      "core": ">=0.5.0",
+      "description": "Docker Engine and Compose, with a page to run Compose stacks. For the admin only: Docker gives full control of the server.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/docker",
+      "id": "docker",
+      "name": "Docker",
+      "permissions": [
+        "Adds Docker's official package repository and installs Docker Engine and the Compose plugin",
+        "Docker manages its own firewall rules: ports published by containers are reachable even if the litePanel firewall doesn't list them",
+        "Keeps stacks in /opt/litepanel-stacks"
+      ],
+      "requires": [],
+      "sha256": "9c02237a9687e82bcd360bff7fb8ba2a67150b38e2e15956c3f1938ae6711d91",
+      "size": 3188,
+      "url": "dist/docker-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Security",
       "core": ">=0.2.0",
       "description": "Bans IP addresses that keep failing to sign in over SSH or to litePanel.",
@@ -305,6 +328,29 @@
     },
     {
       "author": "litePanel",
+      "category": "Containers",
+      "core": ">=0.5.0",
+      "description": "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/vps",
+      "id": "vps",
+      "name": "VPS (containers)",
+      "permissions": [
+        "Installs Incus (on AlmaLinux and Rocky from the neil/incus COPR repository) and sets it up with a local storage pool and a private network (incusbr0)",
+        "Forwards one SSH port per container from this server (from the start port up): open that range on the Firewall page",
+        "Downloads container images from images.linuxcontainers.org"
+      ],
+      "requires": [],
+      "sha256": "6dd2bb25a16f94e96f1a3c01de9c09874a820306d959739533826adc8f45f1a6",
+      "size": 5399,
+      "url": "dist/vps-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Mail",
       "core": ">=0.4.2",
       "description": "Read and send mail in the browser with SnappyMail, for every mailbox on this server.",
@@ -331,6 +377,6 @@
       "version": "1.0.0"
     }
   ],
-  "generated": 1796003924,
+  "generated": 1796007129,
   "version": 1
 }
