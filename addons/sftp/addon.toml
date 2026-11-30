@@ -1,0 +1,75 @@
+id = "sftp"
+name = "SFTP access"
+version = "1.0.0"
+description = "Lets accounts upload files with any SFTP client (FileZilla, WinSCP, Cyberduck) using a password or an SSH key. No shell access."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sftp"
+category = "Files"
+core = ">=0.4.1"
+families = ["debian", "rhel"]
+order = 40
+services = []
+permissions = [
+  "Adds /etc/ssh/sshd_config.d/40-litepanel-sftp.conf: hosting accounts get SFTP only (no shell, no tunnels)",
+  "Sets account passwords and SSH keys when the account owner asks",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+enable = "configure.sh"
+disable = "uninstall.sh"
+
+[[settings]]
+key = "passwords"
+label = "Allow password sign-in"
+type = "bool"
+default = true
+help = "Turn off to allow SSH keys only."
+
+[[resources]]
+id = "sftp"
+label = "SFTP"
+icon = "terminal"
+description = "Connect with any SFTP client to your server on port 22, with your account name. You start in your home folder."
+list = "pages/list.sh"
+columns = [
+  { key = "user", label = "Username" },
+  { key = "host", label = "Server" },
+  { key = "port", label = "Port" },
+  { key = "password", label = "Password" },
+  { key = "keys", label = "SSH keys" },
+]
+
+[[resources.row_actions]]
+id = "password"
+label = "Set password"
+script = "pages/password.sh"
+
+[[resources.row_actions.fields]]
+key = "password"
+label = "New password"
+type = "password"
+required = true
+help = "At least 10 characters."
+
+[[resources.row_actions]]
+id = "key"
+label = "Add SSH key"
+script = "pages/add-key.sh"
+
+[[resources.row_actions.fields]]
+key = "key"
+label = "Public key"
+type = "text"
+required = true
+max_length = 2000
+placeholder = "ssh-ed25519 AAAA... you@laptop"
+
+[[resources.row_actions]]
+id = "clear"
+label = "Turn off"
+script = "pages/clear.sh"
+confirm = "Remove your SFTP password and all SSH keys? You can set them again later."
+danger = true

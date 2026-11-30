@@ -1,0 +1,135 @@
+id = "backup"
+name = "Backups"
+version = "1.0.0"
+description = "Daily backups of every account's files and databases, kept on this server and optionally copied to another server over SFTP. Accounts can back up and restore on their own."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup"
+category = "Files"
+core = ">=0.4.1"
+families = ["debian", "rhel"]
+order = 50
+permissions = [
+  "Saves backups in /var/backups/litepanel (root only)",
+  "Adds a daily timer (litepanel-backup.timer)",
+  "With a remote server set, copies backups there over SFTP with its own SSH key",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.deleted" = "account-deleted.sh"
+
+[[settings]]
+key = "hour"
+label = "Daily backup at (hour, 0-23)"
+type = "number"
+default = 2
+min = 0
+max = 23
+
+[[settings]]
+key = "keep"
+label = "Backups to keep per account"
+type = "number"
+default = 7
+min = 1
+max = 90
+
+[[settings]]
+key = "keep_deleted"
+label = "Keep backups of deleted accounts"
+type = "bool"
+default = true
+
+[[settings]]
+key = "remote"
+label = "Also copy backups to another server (SFTP)"
+type = "bool"
+default = false
+
+[[settings]]
+key = "remote_host"
+label = "Remote server"
+type = "text"
+default = ""
+placeholder = "backup.example.com"
+
+[[settings]]
+key = "remote_port"
+label = "Remote SSH port"
+type = "number"
+default = 22
+min = 1
+max = 65535
+
+[[settings]]
+key = "remote_user"
+label = "Remote user"
+type = "text"
+default = ""
+
+[[settings]]
+key = "remote_path"
+label = "Remote folder"
+type = "text"
+default = "litepanel-backups"
+help = "Created if missing. Add this server's key (\"Show SSH key\") to the remote user's authorized_keys."
+
+[[actions]]
+id = "all"
+label = "Back up all accounts now"
+script = "actions/all.sh"
+confirm = "Back up every account now? It runs in the background."
+
+[[actions]]
+id = "list"
+label = "List backups"
+script = "actions/list.sh"
+
+[[actions]]
+id = "key"
+label = "Show SSH key"
+script = "actions/key.sh"
+
+[[actions]]
+id = "test-remote"
+label = "Test remote server"
+script = "actions/test-remote.sh"
+
+[[resources]]
+id = "backups"
+label = "Backups"
+icon = "archive"
+description = "Copies of your files and databases. Restoring puts files back as they were in the backup; files you added later stay."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "Back up now"
+create_confirm = "Make a backup of your files and databases now? It runs in the background; refresh in a minute."
+delete = "pages/delete.sh"
+delete_confirm = "Delete this backup?"
+columns = [
+  { key = "date", label = "Date" },
+  { key = "size", label = "Size" },
+  { key = "contents", label = "Contains" },
+]
+
+[[resources.row_actions]]
+id = "restore-files"
+label = "Restore files"
+script = "pages/restore-files.sh"
+confirm = "Put your files back as they were in this backup? Files changed since then are overwritten."
+
+[[resources.row_actions]]
+id = "restore-db"
+label = "Restore databases"
+script = "pages/restore-db.sh"
+confirm = "Put your databases back as they were in this backup? Changes since then are lost."
+
+[[resources.row_actions]]
+id = "copy"
+label = "Copy to my files"
+script = "pages/copy.sh"
+confirm = "Copy this backup into the backups folder in your files? That folder is left out of later backups."
