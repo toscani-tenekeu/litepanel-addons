@@ -1,0 +1,73 @@
+id = "ssl"
+name = "SSL certificates"
+version = "1.0.0"
+description = "Free Let's Encrypt certificates for every site, issued when a domain is added and renewed automatically."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ssl"
+category = "Web"
+core = ">=0.3.0"
+families = ["debian", "rhel"]
+requires = ["nginx"]
+order = 30
+permissions = [
+  "Asks Let's Encrypt for certificates (the domain must point to this server, port 80 open)",
+  "Writes HTTPS snippets to /etc/nginx/litepanel/ssl",
+  "Adds a daily renewal timer (litepanel-ssl-renew.timer)",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"domain.added" = "hooks/domain-added.sh"
+"domain.removed" = "hooks/domain-removed.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[settings]]
+key = "email"
+label = "Email for expiry notices"
+type = "text"
+default = ""
+help = "Optional. Let's Encrypt writes here only if a certificate is about to expire."
+
+[[settings]]
+key = "auto_issue"
+label = "Get a certificate when a domain is added"
+type = "bool"
+default = true
+
+[[settings]]
+key = "include_www"
+label = "Also cover www.<domain> when it points here"
+type = "bool"
+default = true
+
+[[settings]]
+key = "force_https"
+label = "Send visitors from http:// to https://"
+type = "bool"
+default = true
+
+[[settings]]
+key = "staging"
+label = "Use the Let's Encrypt test server"
+type = "bool"
+default = false
+help = "For testing only: test certificates are not trusted by browsers."
+
+[[actions]]
+id = "issue-missing"
+label = "Get missing certificates"
+script = "actions/issue-missing.sh"
+
+[[actions]]
+id = "list"
+label = "List certificates"
+script = "actions/list.sh"
+
+[[actions]]
+id = "renew"
+label = "Renew due certificates now"
+script = "actions/renew.sh"

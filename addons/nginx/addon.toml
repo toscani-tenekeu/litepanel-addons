@@ -1,0 +1,50 @@
+id = "nginx"
+name = "nginx web server"
+version = "1.0.0"
+description = "Serves a website for every domain and subdomain you add. Needed by PHP and SSL."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nginx"
+category = "Web"
+core = ">=0.3.0"
+families = ["debian", "rhel"]
+order = 10
+services = ["nginx.service"]
+permissions = [
+  "Installs nginx",
+  "Writes site configs to /etc/nginx/litepanel and /etc/nginx/conf.d/litepanel.conf",
+  "Creates each site's folder at /home/<user>/sites/<domain>/public",
+  "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+enable = "enable.sh"
+disable = "disable.sh"
+
+[hooks]
+"domain.added" = "hooks/domain-added.sh"
+"domain.removed" = "hooks/domain-removed.sh"
+"account.suspended" = "hooks/account-suspended.sh"
+"account.unsuspended" = "hooks/account-unsuspended.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[settings]]
+key = "max_upload_mb"
+label = "Largest upload (MB)"
+type = "number"
+default = 64
+min = 1
+max = 10240
+help = "nginx's client_max_body_size. PHP has its own limit in the PHP addon."
+
+[[actions]]
+id = "sites"
+label = "List sites"
+script = "actions/sites.sh"
+
+[[actions]]
+id = "test"
+label = "Test configuration"
+script = "actions/test.sh"

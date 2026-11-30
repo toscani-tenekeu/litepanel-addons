@@ -1,0 +1,63 @@
+id = "php"
+name = "PHP"
+version = "1.0.0"
+description = "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php"
+category = "Web"
+core = ">=0.3.0"
+families = ["debian", "rhel"]
+requires = ["nginx"]
+order = 20
+permissions = [
+  "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
+  "Adds one PHP-FPM pool per account, running as that account's Linux user",
+  "Writes nginx snippets to /etc/nginx/litepanel/php",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.created" = "hooks/account-created.sh"
+"account.suspended" = "hooks/account-suspended.sh"
+"account.unsuspended" = "hooks/account-created.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[settings]]
+key = "memory_limit_mb"
+label = "Memory per PHP request (MB)"
+type = "number"
+default = 256
+min = 32
+max = 4096
+
+[[settings]]
+key = "upload_mb"
+label = "Largest upload (MB)"
+type = "number"
+default = 64
+min = 1
+max = 10240
+help = "Keep it at or below the nginx addon's limit."
+
+[[settings]]
+key = "max_children"
+label = "PHP processes per account at most"
+type = "number"
+default = 5
+min = 1
+max = 100
+
+[[settings]]
+key = "block_shell"
+label = "Block shell functions (exec, system, passthru...)"
+type = "bool"
+default = true
+
+[[actions]]
+id = "info"
+label = "PHP version and pools"
+script = "actions/info.sh"
