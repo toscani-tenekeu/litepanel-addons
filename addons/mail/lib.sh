@@ -23,9 +23,10 @@ owned_domain() { case " ${LP_DOMAINS:-} " in *" $1 "*) return 0 ;; *) return 1 ;
 mb_get() { awk -F'|' -v a="$1" '$1==a' "$MB" 2>/dev/null | head -1; }
 mb_user() { mb_get "$1" | cut -d'|' -f2; }
 
-dovecot_ok() {
+# Dovecot 2.4 (Debian 13 and newer) has a different config syntax than 2.3.
+dovecot24() {
   local v; v=$(dovecot --version 2>/dev/null | cut -d' ' -f1)
-  [ "$(printf '%s\n2.4\n' "$v" | sort -V | head -1)" != "2.4" ]
+  [ "$(printf '%s\n2.4\n' "$v" | sort -V | head -1)" = "2.4" ]
 }
 
 ensure_files() {
@@ -49,7 +50,7 @@ regen() {
     echo "$d OK" >> "$tmpd/domains"
     echo "$addr OK" >> "$tmpd/mailboxes"
     echo "$addr $addr" >> "$tmpd/senders"
-    extra="userdb_quota_rule=*:storage=${quota}M"
+    if dovecot24; then extra="userdb_quota_storage_size=${quota}M"; else extra="userdb_quota_rule=*:storage=${quota}M"; fi
     [ "$susp" = 1 ] && extra="$extra nologin=y reason=This_account_is_suspended"
     echo "$addr:{SHA512-CRYPT}$hash:$uid:$gid::/home/$user/mail/$d/$l::$extra" >> "$tmpd/users"
   done < "$MB"
