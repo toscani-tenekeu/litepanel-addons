@@ -50,14 +50,16 @@ php_admin_flag[expose_php] = off
 CONF
   cat > "$SNIP/$u.conf" <<CONF
 # Managed by litePanel (PHP addon).
-location ~ \.php$ {
-    try_files \$uri =404;
-    fastcgi_split_path_info ^(.+\.php)(/.+)$;
+# Also /index.php/some/path (PATH_INFO), which apps like Nextcloud and Joomla use.
+location ~ \.php(?:$|/) {
+    fastcgi_split_path_info ^(.+?\.php)(/.*)$;
+    set \$lp_path_info \$fastcgi_path_info;
+    try_files \$fastcgi_script_name =404;
     fastcgi_pass unix:$SOCKDIR/lp-$u.sock;
     fastcgi_index index.php;
     include fastcgi_params;
     fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
-    fastcgi_param PATH_INFO \$fastcgi_path_info;
+    fastcgi_param PATH_INFO \$lp_path_info;
     fastcgi_read_timeout 300;
 }
 CONF

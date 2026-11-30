@@ -1,0 +1,109 @@
+id = "postgresql"
+name = "PostgreSQL"
+version = "1.0.0"
+description = "PostgreSQL databases. Each account creates its own databases, each with its own user."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/postgresql"
+category = "Databases"
+core = ">=0.4.0"
+families = ["debian", "rhel"]
+order = 16
+services = ["postgresql.service"]
+permissions = [
+  "Installs PostgreSQL, listening on this server only (127.0.0.1)",
+  "Creates databases and users (roles) named <account>_<name>",
+  "Allows password sign-in from 127.0.0.1 (pg_hba.conf)",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.suspended" = "hooks/account-suspended.sh"
+"account.unsuspended" = "hooks/account-unsuspended.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[settings]]
+key = "max_databases"
+label = "Databases per account"
+type = "number"
+default = 10
+min = 0
+max = 1000
+help = "0 means no limit."
+
+[[actions]]
+id = "status"
+label = "Status"
+script = "actions/status.sh"
+
+[[resources]]
+id = "pgdatabases"
+label = "PostgreSQL"
+icon = "database"
+description = "PostgreSQL databases. Connect with host 127.0.0.1, port 5432, the database name and its user. Each database has its own user and password."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New database"
+delete = "pages/delete.sh"
+delete_confirm = "Delete this database and its user? All its data is lost. This cannot be undone."
+columns = [
+  { key = "name", label = "Database" },
+  { key = "user", label = "User" },
+  { key = "size", label = "Size" },
+  { key = "engine", label = "Engine" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 32
+help = "Lowercase letters, digits and _. Your username is added in front."
+
+[[resources.fields]]
+key = "password"
+label = "Password"
+type = "password"
+help = "Leave empty to generate one. Letters, digits and !#%+,.:=?@^_~- only."
+
+[[resources.row_actions]]
+id = "password"
+label = "New password"
+script = "pages/password.sh"
+confirm = "Make a new password for this database user? Apps using the old one stop working until you update them."
+
+[translations.fr]
+"PostgreSQL databases. Each account creates its own databases, each with its own user." = "Bases de données PostgreSQL. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
+"Databases" = "Bases de données"
+"Installs PostgreSQL, listening on this server only (127.0.0.1)" = "Installe PostgreSQL, à l'écoute sur ce serveur uniquement (127.0.0.1)"
+"Creates databases and users (roles) named <account>_<name>" = "Crée des bases et des utilisateurs (rôles) nommés <compte>_<nom>"
+"Allows password sign-in from 127.0.0.1 (pg_hba.conf)" = "Autorise la connexion par mot de passe depuis 127.0.0.1 (pg_hba.conf)"
+"Databases per account" = "Bases de données par compte"
+"0 means no limit." = "0 signifie sans limite."
+"Status" = "État"
+"PostgreSQL databases. Connect with host 127.0.0.1, port 5432, the database name and its user. Each database has its own user and password." = "Bases PostgreSQL. Connectez-vous avec l'hôte 127.0.0.1, le port 5432, le nom de la base et son utilisateur. Chaque base a son propre utilisateur et mot de passe."
+"New database" = "Nouvelle base de données"
+"Delete this database and its user? All its data is lost. This cannot be undone." = "Supprimer cette base et son utilisateur ? Toutes ses données sont perdues. C'est irréversible."
+"Database" = "Base de données"
+"User" = "Utilisateur"
+"Size" = "Taille"
+"Engine" = "Moteur"
+"Name" = "Nom"
+"Lowercase letters, digits and _. Your username is added in front." = "Lettres minuscules, chiffres et _. Votre nom d'utilisateur est ajouté devant."
+"Password" = "Mot de passe"
+"Leave empty to generate one. Letters, digits and !#%+,.:=?@^_~- only." = "Laissez vide pour en générer un. Lettres, chiffres et !#%+,.:=?@^_~- uniquement."
+"New password" = "Nouveau mot de passe"
+"Make a new password for this database user? Apps using the old one stop working until you update them." = "Créer un nouveau mot de passe pour cet utilisateur de base ? Les applications qui utilisent l'ancien cessent de fonctionner jusqu'à leur mise à jour."
+"Use lowercase letters, digits and _ for the name." = "Utilisez des lettres minuscules, des chiffres et _ pour le nom."
+"Your account can have {0} databases." = "Votre compte peut avoir {0} bases de données."
+"{0} already exists." = "{0} existe déjà."
+"The password can use letters, digits and !#%+,.:=?@^_~- (8 to 64 characters)." = "Le mot de passe peut contenir des lettres, des chiffres et !#%+,.:=?@^_~- (8 à 64 caractères)."
+"Database {0} is ready." = "La base de données {0} est prête."
+"Host: 127.0.0.1   Port: 5432   User: {0}" = "Hôte : 127.0.0.1   Port : 5432   Utilisateur : {0}"
+"Password: {0}   (shown only once)" = "Mot de passe : {0}   (affiché une seule fois)"
+"This database is not yours." = "Cette base de données n'est pas à vous."
+"Deleted {0}." = "{0} supprimée."
+"New password for {0}: {1}   (shown only once)" = "Nouveau mot de passe pour {0} : {1}   (affiché une seule fois)"

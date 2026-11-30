@@ -1,6 +1,6 @@
 id = "mariadb"
 name = "MariaDB"
-version = "1.0.2"
+version = "1.0.3"
 description = "MySQL-compatible databases. Each account creates its own databases, each with its own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mariadb"
@@ -60,7 +60,7 @@ script = "actions/status.sh"
 id = "databases"
 label = "Databases"
 icon = "database"
-description = "Connect with host localhost, the database name, and its user. Each database has its own user and password."
+description = "MariaDB (MySQL-compatible). Connect with host localhost, the database name, and its user. Each database has its own user and password. With the phpMyAdmin addon, manage them in the browser."
 list = "pages/list.sh"
 create = "pages/create.sh"
 create_label = "New database"
@@ -71,6 +71,7 @@ columns = [
   { key = "user", label = "User" },
   { key = "size", label = "Size" },
   { key = "tables", label = "Tables" },
+  { key = "engine", label = "Engine" },
 ]
 
 [[resources.fields]]
@@ -130,3 +131,5 @@ confirm = "Make a new password for this database user? Apps using the old one st
 "This database is not yours." = "Cette base de données n'est pas à vous."
 "Deleted {0}." = "{0} supprimée."
 "New password for {0}: {1}   (shown only once)" = "Nouveau mot de passe pour {0} : {1}   (affiché une seule fois)"
+"MariaDB (MySQL-compatible). Connect with host localhost, the database name, and its user. Each database has its own user and password. With the phpMyAdmin addon, manage them in the browser." = "MariaDB (compatible MySQL). Connectez-vous avec l'hôte localhost, le nom de la base et son utilisateur. Chaque base a son propre utilisateur et mot de passe. Avec l'addon phpMyAdmin, gérez-les dans le navigateur."
+"Engine" = "Moteur"

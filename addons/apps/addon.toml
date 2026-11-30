@@ -1,7 +1,7 @@
 id = "apps"
 name = "One-click apps"
-version = "1.0.2"
-description = "Lets accounts install WordPress on any of their domains in one step, with its own database."
+version = "1.1.0"
+description = "Lets accounts install WordPress, Joomla, Nextcloud, phpBB or Grav on any of their domains in one step, with its own database."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/apps"
 category = "Web"
@@ -13,6 +13,9 @@ permissions = [
   "Downloads WordPress from wordpress.org (checked against its published checksum)",
   "Creates a database for each install, named like the account's other databases",
 ]
+
+[scripts]
+install = "install.sh"
 
 [hooks]
 "account.deleted" = "account-deleted.sh"
@@ -38,7 +41,7 @@ columns = [
 key = "app"
 label = "App"
 type = "select"
-options = ["WordPress"]
+options = ["WordPress", "Joomla", "Nextcloud", "phpBB", "Grav"]
 default = "WordPress"
 required = true
 
@@ -117,3 +120,9 @@ script = "pages/info.sh"
 "Sign in at {0}://{1}/wp-admin/ as {2}" = "Connectez-vous sur {0}://{1}/wp-admin/ en tant que {2}"
 "Admin password: {0}   (shown only once)" = "Mot de passe administrateur : {0}   (affiché une seule fois)"
 "Removed the app from {0}. The folder is empty now." = "Application retirée de {0}. Le dossier est maintenant vide."
+"Lets accounts install WordPress, Joomla, Nextcloud, phpBB or Grav on any of their domains in one step, with its own database." = "Permet aux comptes d'installer WordPress, Joomla, Nextcloud, PrestaShop, phpBB ou Grav sur l'un de leurs domaines en une étape, avec sa propre base de données."
+"{0} {1} is installed on {2}" = "{0} {1} est installé sur {2}"
+"Sign in at {0} as {1}" = "Connectez-vous sur {0} en tant que {1}"
+"Use an admin password of at least 12 characters." = "Utilisez un mot de passe administrateur d'au moins 12 caractères."
+"{0} runs a Node.js or Python app. Pick another domain." = "{0} fait tourner une application Node.js ou Python. Choisissez un autre domaine."
+"This account ran out of disk space while installing {0}. Free some space, or ask for a bigger package." = "Ce compte a manqué d'espace disque pendant l'installation de {0}. Libérez de la place ou demandez une offre plus grande."
