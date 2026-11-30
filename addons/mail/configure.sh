@@ -63,6 +63,58 @@ postconf -P "submission/inet/smtpd_tls_security_level=encrypt" "smtps/inet/smtpd
 for f in /etc/dovecot/conf.d/10-auth.conf; do
   if [ -f "$f" ]; then sed -i 's/^\(!include auth-system.conf.ext\)/#\1  # off: litePanel mailboxes only/' "$f"; fi
 done
+if dovecot24; then
+cat > /etc/dovecot/conf.d/99-litepanel.conf <<CONF
+# Managed by litePanel (mail addon). Dovecot 2.4 syntax.
+protocols = imap pop3 lmtp
+mail_driver = maildir
+mail_path = ~/Maildir
+mail_inbox_path =
+first_valid_uid = 1000
+auth_mechanisms = plain login
+auth_allow_cleartext = no
+ssl = required
+ssl_server_cert_file = $cert
+ssl_server_key_file = $key
+mail_plugins {
+  quota = yes
+}
+protocol imap {
+  mail_plugins {
+    imap_quota = yes
+  }
+}
+# Debian's default strips the domain for LMTP (system users); mailboxes here are full addresses.
+protocol lmtp {
+  auth_username_format = %{user | lower}
+}
+# One quota root; each mailbox's limit comes from the user list (grace: 10 MB by default).
+quota "Mailbox" {
+}
+passdb litepanel {
+  driver = passwd-file
+  passwd_file_path = $DV/users
+}
+userdb litepanel {
+  driver = passwd-file
+  passwd_file_path = $DV/users
+}
+service lmtp {
+  unix_listener /var/spool/postfix/private/dovecot-lmtp {
+    mode = 0600
+    user = postfix
+    group = postfix
+  }
+}
+service auth {
+  unix_listener /var/spool/postfix/private/auth {
+    mode = 0660
+    user = postfix
+    group = postfix
+  }
+}
+CONF
+else
 cat > /etc/dovecot/conf.d/99-litepanel.conf <<CONF
 # Managed by litePanel (mail addon).
 protocols = imap pop3 lmtp
@@ -104,6 +156,7 @@ service auth {
   }
 }
 CONF
+fi
 
 # OpenDKIM on 127.0.0.1:8891.
 install -d -m 750 -o opendkim -g opendkim "$DKIM" "$DKIM/keys"
