@@ -1,0 +1,77 @@
+id = "cron"
+name = "Cron jobs"
+version = "1.0.0"
+description = "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/cron"
+category = "Web"
+core = ">=0.4.1"
+families = ["debian", "rhel"]
+order = 45
+permissions = [
+  "Installs the cron service (cron or cronie)",
+  "Edits each account's own crontab when the account owner asks",
+]
+
+[scripts]
+install = "install.sh"
+
+[hooks]
+"account.deleted" = "account-deleted.sh"
+
+[[settings]]
+key = "max_jobs"
+label = "Jobs per account"
+type = "number"
+default = 10
+min = 1
+max = 200
+
+[[settings]]
+key = "min_minutes"
+label = "Shortest interval (minutes)"
+type = "number"
+default = 5
+min = 1
+max = 60
+help = "Jobs can't run more often than this."
+
+[[resources]]
+id = "cron"
+label = "Cron jobs"
+icon = "clock"
+description = "Commands that run on a schedule as your account. Times are in the server's time zone. Output is mailed nowhere and discarded unless you redirect it to a file."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New cron job"
+delete = "pages/delete.sh"
+delete_confirm = "Delete this cron job?"
+columns = [
+  { key = "when", label = "When" },
+  { key = "schedule", label = "Schedule" },
+  { key = "command", label = "Command" },
+]
+
+[[resources.fields]]
+key = "every"
+label = "Run"
+type = "select"
+options = ["Every 5 minutes", "Every 15 minutes", "Every 30 minutes", "Every hour", "Every day", "Every week", "Every month", "Custom"]
+default = "Every hour"
+required = true
+
+[[resources.fields]]
+key = "schedule"
+label = "Custom schedule"
+type = "text"
+placeholder = "*/10 * * * *"
+help = "Only for Custom: minute hour day month weekday."
+max_length = 100
+
+[[resources.fields]]
+key = "command"
+label = "Command"
+type = "text"
+required = true
+max_length = 500
+placeholder = "php /home/you/sites/example.com/public/cron.php > /dev/null 2>&1"

@@ -1,0 +1,83 @@
+id = "apps"
+name = "One-click apps"
+version = "1.0.0"
+description = "Lets accounts install WordPress on any of their domains in one step, with its own database."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/apps"
+category = "Web"
+core = ">=0.4.1"
+families = ["debian", "rhel"]
+requires = ["nginx", "php", "mariadb"]
+order = 60
+permissions = [
+  "Downloads WordPress from wordpress.org (checked against its published checksum)",
+  "Creates a database for each install, named like the account's other databases",
+]
+
+[hooks]
+"account.deleted" = "account-deleted.sh"
+
+[[resources]]
+id = "apps"
+label = "Apps"
+icon = "apps"
+description = "Install an app on one of your domains. The domain's folder must be empty (the \"is ready\" page is fine)."
+list = "pages/list.sh"
+create = "pages/install.sh"
+create_label = "Install an app"
+delete = "pages/remove.sh"
+delete_confirm = "Remove this app? Its files and its database are deleted. This cannot be undone."
+columns = [
+  { key = "app", label = "App" },
+  { key = "url", label = "Address" },
+  { key = "version", label = "Version" },
+  { key = "database", label = "Database" },
+]
+
+[[resources.fields]]
+key = "app"
+label = "App"
+type = "select"
+options = ["WordPress"]
+default = "WordPress"
+required = true
+
+[[resources.fields]]
+key = "domain"
+label = "Domain"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "title"
+label = "Site title"
+type = "text"
+required = true
+max_length = 100
+default = "My site"
+
+[[resources.fields]]
+key = "admin_user"
+label = "Admin username"
+type = "name"
+required = true
+max_length = 40
+default = "admin"
+
+[[resources.fields]]
+key = "admin_email"
+label = "Admin email"
+type = "text"
+required = true
+max_length = 200
+
+[[resources.fields]]
+key = "admin_password"
+label = "Admin password"
+type = "password"
+help = "Leave empty to generate one."
+
+[[resources.row_actions]]
+id = "info"
+label = "Sign-in link"
+script = "pages/info.sh"

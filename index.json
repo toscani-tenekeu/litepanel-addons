@@ -3,6 +3,77 @@
     {
       "author": "litePanel",
       "category": "Web",
+      "core": ">=0.4.1",
+      "description": "Lets accounts install WordPress on any of their domains in one step, with its own database.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/apps",
+      "id": "apps",
+      "name": "One-click apps",
+      "permissions": [
+        "Downloads WordPress from wordpress.org (checked against its published checksum)",
+        "Creates a database for each install, named like the account's other databases"
+      ],
+      "requires": [
+        "nginx",
+        "php",
+        "mariadb"
+      ],
+      "sha256": "f64a5ae4484e11964f7fb1dc57e9a20f20fb2809a76d56ca3e9343adcfa7ffe9",
+      "size": 3590,
+      "url": "dist/apps-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Files",
+      "core": ">=0.4.1",
+      "description": "Daily backups of every account's files and databases, kept on this server and optionally copied to another server over SFTP. Accounts can back up and restore on their own.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup",
+      "id": "backup",
+      "name": "Backups",
+      "permissions": [
+        "Saves backups in /var/backups/litepanel (root only)",
+        "Adds a daily timer (litepanel-backup.timer)",
+        "With a remote server set, copies backups there over SFTP with its own SSH key"
+      ],
+      "requires": [],
+      "sha256": "4a44ad1c0fd9696ee8c281478034f9d9b7e5a6cd85682f5900cc1b194945956a",
+      "size": 5809,
+      "url": "dist/backup-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.4.1",
+      "description": "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/cron",
+      "id": "cron",
+      "name": "Cron jobs",
+      "permissions": [
+        "Installs the cron service (cron or cronie)",
+        "Edits each account's own crontab when the account owner asks"
+      ],
+      "requires": [],
+      "sha256": "4c651eb8edc670addc1e2d2bd13995bb2a7216a5fa79fa1fd852593477c2c1e3",
+      "size": 2706,
+      "url": "dist/cron-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
       "core": ">=0.4.0",
       "description": "Hosts the DNS for your domains with PowerDNS. Zones are made when a domain is added, and accounts edit their own records.",
       "families": [
@@ -120,6 +191,28 @@
     },
     {
       "author": "litePanel",
+      "category": "Files",
+      "core": ">=0.4.1",
+      "description": "Lets accounts upload files with any SFTP client (FileZilla, WinSCP, Cyberduck) using a password or an SSH key. No shell access.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sftp",
+      "id": "sftp",
+      "name": "SFTP access",
+      "permissions": [
+        "Adds /etc/ssh/sshd_config.d/40-litepanel-sftp.conf: hosting accounts get SFTP only (no shell, no tunnels)",
+        "Sets account passwords and SSH keys when the account owner asks"
+      ],
+      "requires": [],
+      "sha256": "021b5d13cc262df1a029428c0739be75b4304884355acf898f272121e2a9cb7a",
+      "size": 2963,
+      "url": "dist/sftp-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Web",
       "core": ">=0.3.0",
       "description": "Free Let's Encrypt certificates for every site, issued when a domain is added and renewed automatically.",
@@ -144,6 +237,6 @@
       "version": "1.0.0"
     }
   ],
-  "generated": 1795999980,
+  "generated": 1796001641,
   "version": 1
 }
