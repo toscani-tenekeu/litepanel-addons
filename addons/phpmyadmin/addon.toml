@@ -1,0 +1,67 @@
+id = "phpmyadmin"
+name = "phpMyAdmin"
+version = "1.0.0"
+description = "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/phpmyadmin"
+category = "Databases"
+core = ">=0.10.0"
+families = ["debian", "rhel"]
+requires = ["nginx", "php", "mariadb"]
+order = 40
+permissions = [
+  "Downloads phpMyAdmin from phpmyadmin.net (checked against its SHA-256) to /var/lib/litepanel-pma",
+  "Runs it in its own PHP-FPM pool, as its own system user",
+  "Serves it at https://<this server's hostname>/phpmyadmin/ (/etc/nginx/conf.d/litepanel-phpmyadmin.conf)",
+  "Signing in as the MariaDB root user is not allowed",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+# A new server name or certificate moves phpMyAdmin with it.
+"server.hostname_changed" = "configure.sh"
+"server.certificate_changed" = "configure.sh"
+
+[[settings]]
+key = "hostname"
+label = "Address"
+type = "text"
+default = ""
+help = "The name phpMyAdmin answers on, at /phpmyadmin/. It must point to this server. Leave empty to use this server's hostname."
+
+[[actions]]
+id = "update"
+label = "Update phpMyAdmin"
+script = "actions/update.sh"
+
+[[resources]]
+id = "phpmyadmin"
+label = "phpMyAdmin"
+icon = "database"
+description = "Manage your MariaDB databases in the browser. Sign in with a database user and its password (see Databases)."
+list = "pages/list.sh"
+columns = [
+  { key = "url", label = "Address" },
+  { key = "how", label = "Sign in with" },
+]
+
+[translations.fr]
+"Manage MariaDB databases in the browser. Accounts sign in with a database user and its password." = "Gérez les bases MariaDB dans le navigateur. Les comptes se connectent avec un utilisateur de base et son mot de passe."
+"Databases" = "Bases de données"
+"Downloads phpMyAdmin from phpmyadmin.net (checked against its SHA-256) to /var/lib/litepanel-pma" = "Télécharge phpMyAdmin depuis phpmyadmin.net (vérifié avec son SHA-256) dans /var/lib/litepanel-pma"
+"Runs it in its own PHP-FPM pool, as its own system user" = "Le fait tourner dans son propre pool PHP-FPM, avec son propre utilisateur système"
+"Serves it at https://<this server's hostname>/phpmyadmin/ (/etc/nginx/conf.d/litepanel-phpmyadmin.conf)" = "Le sert à https://<nom de ce serveur>/phpmyadmin/ (/etc/nginx/conf.d/litepanel-phpmyadmin.conf)"
+"Signing in as the MariaDB root user is not allowed" = "La connexion avec l'utilisateur root de MariaDB est interdite"
+"Address" = "Adresse"
+"The name phpMyAdmin answers on, at /phpmyadmin/. It must point to this server. Leave empty to use this server's hostname." = "Le nom sur lequel répond phpMyAdmin, à /phpmyadmin/. Il doit pointer vers ce serveur. Laissez vide pour utiliser le nom de ce serveur."
+"Update phpMyAdmin" = "Mettre à jour phpMyAdmin"
+"Manage your MariaDB databases in the browser. Sign in with a database user and its password (see Databases)." = "Gérez vos bases MariaDB dans le navigateur. Connectez-vous avec un utilisateur de base et son mot de passe (voir Bases de données)."
+"Sign in with" = "Se connecter avec"
+"A database user and its password" = "Un utilisateur de base et son mot de passe"
+"This address does not point to this server yet. Ask your host to add a DNS record for {0}." = "Cette adresse ne pointe pas encore vers ce serveur. Demandez à votre hébergeur d'ajouter un enregistrement DNS pour {0}."
+"phpMyAdmin {0} is ready at {1}" = "phpMyAdmin {0} est prêt à {1}"
+"Already the latest phpMyAdmin ({0})." = "Déjà la dernière version de phpMyAdmin ({0})."

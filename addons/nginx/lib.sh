@@ -11,7 +11,7 @@ SUSP="$LP_DATA_DIR/suspended"   # suspended/<user>
 web_user() { if [ "$LP_FAMILY" = rhel ]; then echo nginx; else echo www-data; fi; }
 
 ensure_dirs() {
-  install -d -m 755 "$SNIP" "$SITES" "$SNIP/php" "$SNIP/ssl" /var/log/nginx/litepanel "$ACME"
+  install -d -m 755 "$SNIP" "$SITES" "$SNIP/php" "$SNIP/ssl" "$SNIP/app" /var/log/nginx/litepanel "$ACME"
   install -d -m 700 "$REG" "$ALIASES" "$SUSP"
 }
 
@@ -75,6 +75,22 @@ server {
         default_type text/html;
         return 403 '<!doctype html><title>Suspended</title><body style="font:16px system-ui,sans-serif;text-align:center;padding:15vh 16px"><h1>This website is suspended</h1><p>Please contact your hosting provider.</p></body>';
     }
+}
+CONF
+  elif [ -f "$SNIP/app/$d.conf" ]; then
+    # A Node.js or Python app answers for this site (written by the "Node.js and Python apps" addon).
+    cat > "$conf.new" <<CONF
+# Managed by litePanel (nginx addon): this site is an app. Changes here are overwritten.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name $names;
+    access_log /var/log/nginx/litepanel/$d.access.log;
+    error_log /var/log/nginx/litepanel/$d.error.log warn;
+
+    location ^~ /.well-known/acme-challenge/ { root $ACME; default_type text/plain; try_files \$uri =404; }
+    include $SNIP/ssl/$d[.]conf;
+    location / { include $SNIP/app/$d.conf; }
 }
 CONF
   else
