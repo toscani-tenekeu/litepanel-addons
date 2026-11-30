@@ -119,6 +119,29 @@
     },
     {
       "author": "litePanel",
+      "category": "Mail",
+      "core": ">=0.4.1",
+      "description": "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mail",
+      "id": "mail",
+      "name": "Mail",
+      "permissions": [
+        "Installs Postfix, Dovecot and OpenDKIM (on AlmaLinux and Rocky from EPEL, with the CRB repository turned on) and replaces their main settings",
+        "Stores mail in /home/<user>/mail, owned by each account",
+        "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page"
+      ],
+      "requires": [],
+      "sha256": "7b17d8cbf31e19a6bfe575f18a250414df19b4dd571873bd95e54b93921d54ae",
+      "size": 8932,
+      "url": "dist/mail-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Databases",
       "core": ">=0.4.0",
       "description": "MySQL-compatible databases. Each account creates its own databases, each with its own user.",
@@ -237,6 +260,6 @@
       "version": "1.0.0"
     }
   ],
-  "generated": 1796001641,
+  "generated": 1796002937,
   "version": 1
 }
