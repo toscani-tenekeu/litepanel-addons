@@ -1,0 +1,57 @@
+id = "sqlite"
+name = "SQLite"
+version = "1.0.0"
+description = "SQLite: databases that are single files in an account's folder, with nothing running. Installs the sqlite3 tool and the PHP SQLite driver."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sqlite"
+category = "Databases"
+core = ">=0.4.0"
+families = ["debian", "rhel"]
+order = 19
+permissions = [
+  "Installs the sqlite3 tool, and the PHP SQLite driver when PHP is installed",
+]
+
+[scripts]
+install = "install.sh"
+
+[[resources]]
+id = "sqlite"
+label = "SQLite"
+icon = "database"
+description = "SQLite databases are files in your folder. Your apps open them by their path. Keep them outside the public website folder."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New database"
+delete = "pages/delete.sh"
+delete_confirm = "Delete this database file? All its data is lost. This cannot be undone."
+columns = [
+  { key = "path", label = "File" },
+  { key = "size", label = "Size" },
+  { key = "tables", label = "Tables" },
+  { key = "engine", label = "Engine" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 40
+help = "The file is databases/<name>.sqlite in your home folder."
+
+[translations.fr]
+"SQLite: databases that are single files in an account's folder, with nothing running. Installs the sqlite3 tool and the PHP SQLite driver." = "SQLite : des bases qui sont de simples fichiers dans le dossier d'un compte, sans rien qui tourne. Installe l'outil sqlite3 et le pilote SQLite de PHP."
+"Databases" = "Bases de données"
+"Installs the sqlite3 tool, and the PHP SQLite driver when PHP is installed" = "Installe l'outil sqlite3, et le pilote SQLite de PHP quand PHP est installé"
+"SQLite databases are files in your folder. Your apps open them by their path. Keep them outside the public website folder." = "Les bases SQLite sont des fichiers dans votre dossier. Vos applications les ouvrent par leur chemin. Gardez-les hors du dossier public du site."
+"New database" = "Nouvelle base de données"
+"Delete this database file? All its data is lost. This cannot be undone." = "Supprimer ce fichier de base ? Toutes ses données sont perdues. C'est irréversible."
+"File" = "Fichier"
+"Size" = "Taille"
+"Tables" = "Tables"
+"Engine" = "Moteur"
+"Name" = "Nom"
+"The file is databases/<name>.sqlite in your home folder." = "Le fichier est databases/<nom>.sqlite dans votre dossier personnel."
+"Database {0} is ready." = "La base de données {0} est prête."
+"Deleted {0}." = "{0} supprimée."

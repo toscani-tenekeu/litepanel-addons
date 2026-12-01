@@ -1,0 +1,98 @@
+id = "mongodb"
+name = "MongoDB"
+version = "1.0.0"
+description = "MongoDB document databases. Each account creates its own databases, each with its own user."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mongodb"
+category = "Databases"
+core = ">=0.4.0"
+families = ["debian", "rhel"]
+order = 18
+services = ["mongod.service"]
+permissions = [
+  "Adds MongoDB's official package repository (repo.mongodb.org, signed) and installs MongoDB 8.0",
+  "Listens on this server only (127.0.0.1), with sign-in required",
+  "Creates databases and users named <account>_<name>",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.suspended" = "hooks/account-suspended.sh"
+"account.unsuspended" = "hooks/account-unsuspended.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[settings]]
+key = "max_databases"
+label = "Databases per account"
+type = "number"
+default = 10
+min = 0
+max = 1000
+help = "0 means no limit."
+
+[[resources]]
+id = "mongodatabases"
+label = "MongoDB"
+icon = "database"
+description = "MongoDB databases. Connect with the connection string shown when you create one: host 127.0.0.1, port 27017, the database name, its user and password."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New database"
+delete = "pages/delete.sh"
+delete_confirm = "Delete this database and its user? All its data is lost. This cannot be undone."
+columns = [
+  { key = "name", label = "Database" },
+  { key = "user", label = "User" },
+  { key = "size", label = "Size" },
+  { key = "engine", label = "Engine" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 32
+help = "Lowercase letters, digits and _. Your username is added in front."
+
+[[resources.fields]]
+key = "password"
+label = "Password"
+type = "password"
+help = "Leave empty to generate one. Letters and digits only, 8 to 64."
+
+[[resources.row_actions]]
+id = "password"
+label = "New password"
+script = "pages/password.sh"
+confirm = "Make a new password for this database user? Apps using the old one stop working until you update them."
+
+[translations.fr]
+"MongoDB document databases. Each account creates its own databases, each with its own user." = "Bases de documents MongoDB. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
+"Databases" = "Bases de données"
+"Adds MongoDB's official package repository (repo.mongodb.org, signed) and installs MongoDB 8.0" = "Ajoute le dépôt officiel de MongoDB (repo.mongodb.org, signé) et installe MongoDB 8.0"
+"Listens on this server only (127.0.0.1), with sign-in required" = "N'écoute que sur ce serveur (127.0.0.1), avec connexion obligatoire"
+"Creates databases and users named <account>_<name>" = "Crée des bases et des utilisateurs nommés <compte>_<nom>"
+"Databases per account" = "Bases de données par compte"
+"0 means no limit." = "0 signifie sans limite."
+"MongoDB databases. Connect with the connection string shown when you create one: host 127.0.0.1, port 27017, the database name, its user and password." = "Bases MongoDB. Connectez-vous avec la chaîne affichée à la création : hôte 127.0.0.1, port 27017, le nom de la base, son utilisateur et son mot de passe."
+"New database" = "Nouvelle base de données"
+"Delete this database and its user? All its data is lost. This cannot be undone." = "Supprimer cette base et son utilisateur ? Toutes ses données sont perdues. C'est irréversible."
+"Database" = "Base de données"
+"User" = "Utilisateur"
+"Size" = "Taille"
+"Engine" = "Moteur"
+"Name" = "Nom"
+"Lowercase letters, digits and _. Your username is added in front." = "Lettres minuscules, chiffres et _. Votre nom d'utilisateur est ajouté devant."
+"Password" = "Mot de passe"
+"Leave empty to generate one. Letters and digits only, 8 to 64." = "Laissez vide pour en générer un. Lettres et chiffres uniquement, 8 à 64."
+"New password" = "Nouveau mot de passe"
+"Make a new password for this database user? Apps using the old one stop working until you update them." = "Créer un nouveau mot de passe pour cet utilisateur de base ? Les applications qui utilisent l'ancien cessent de fonctionner jusqu'à leur mise à jour."
+"Database {0} is ready." = "La base de données {0} est prête."
+"Connection: {0}" = "Connexion : {0}"
+"Password: {0}   (shown only once)" = "Mot de passe : {0}   (affiché une seule fois)"
+"Deleted {0}." = "{0} supprimée."
+"New password for {0}: {1}   (shown only once)" = "Nouveau mot de passe pour {0} : {1}   (affiché une seule fois)"

@@ -1,0 +1,90 @@
+id = "redis"
+name = "Redis"
+version = "1.0.0"
+description = "A Redis server for caching and queues. Each account gets its own Redis user, which can only use keys that start with its name."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/redis"
+category = "Databases"
+core = ">=0.4.0"
+families = ["debian", "rhel"]
+order = 17
+services = ["redis-server.service"]
+permissions = [
+  "Installs Redis, listening on this server only (127.0.0.1)",
+  "Turns on Redis users (ACL): each account's user can only use keys that start with <account>:",
+  "Writes its settings to /etc/redis (litepanel.conf and litepanel-users.acl)",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.suspended" = "hooks/account-suspended.sh"
+"account.unsuspended" = "hooks/account-unsuspended.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[settings]]
+key = "max_memory_mb"
+label = "Memory for Redis (MB)"
+type = "number"
+default = 256
+min = 16
+max = 65536
+help = "When full, the least recently used keys are dropped (a cache)."
+
+[[resources]]
+id = "redis"
+label = "Redis"
+icon = "database"
+description = "Your Redis user. Connect to 127.0.0.1, port 6379, with this user and its password. Your keys must start with your username and a colon (for example alice:cache:home)."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "Turn on Redis"
+delete = "pages/delete.sh"
+delete_confirm = "Turn off Redis for this account? Its user is removed and its keys are deleted."
+columns = [
+  { key = "user", label = "User" },
+  { key = "prefix", label = "Keys" },
+  { key = "keys", label = "Number of keys" },
+  { key = "engine", label = "Engine" },
+]
+
+[[resources.fields]]
+key = "password"
+label = "Password"
+type = "password"
+help = "Leave empty to generate one. Letters, digits and !#%+,.:=?@^_~- only."
+
+[[resources.row_actions]]
+id = "password"
+label = "New password"
+script = "pages/password.sh"
+confirm = "Make a new password? Apps using the old one stop working until you update them."
+
+[translations.fr]
+"A Redis server for caching and queues. Each account gets its own Redis user, which can only use keys that start with its name." = "Un serveur Redis pour le cache et les files d'attente. Chaque compte a son propre utilisateur Redis, qui ne peut utiliser que les clés commençant par son nom."
+"Databases" = "Bases de données"
+"Installs Redis, listening on this server only (127.0.0.1)" = "Installe Redis, à l'écoute sur ce serveur uniquement (127.0.0.1)"
+"Turns on Redis users (ACL): each account's user can only use keys that start with <account>:" = "Active les utilisateurs Redis (ACL) : l'utilisateur de chaque compte ne peut utiliser que les clés commençant par <compte>:"
+"Writes its settings to /etc/redis (litepanel.conf and litepanel-users.acl)" = "Écrit ses réglages dans /etc/redis (litepanel.conf et litepanel-users.acl)"
+"Memory for Redis (MB)" = "Mémoire pour Redis (Mo)"
+"When full, the least recently used keys are dropped (a cache)." = "Une fois pleine, les clés les moins utilisées sont supprimées (un cache)."
+"Your Redis user. Connect to 127.0.0.1, port 6379, with this user and its password. Your keys must start with your username and a colon (for example alice:cache:home)." = "Votre utilisateur Redis. Connectez-vous à 127.0.0.1, port 6379, avec cet utilisateur et son mot de passe. Vos clés doivent commencer par votre nom d'utilisateur et deux-points (par exemple alice:cache:accueil)."
+"Turn on Redis" = "Activer Redis"
+"Turn off Redis for this account? Its user is removed and its keys are deleted." = "Désactiver Redis pour ce compte ? Son utilisateur est supprimé et ses clés effacées."
+"User" = "Utilisateur"
+"Keys" = "Clés"
+"Number of keys" = "Nombre de clés"
+"Engine" = "Moteur"
+"Password" = "Mot de passe"
+"Leave empty to generate one. Letters, digits and !#%+,.:=?@^_~- only." = "Laissez vide pour en générer un. Lettres, chiffres et !#%+,.:=?@^_~- uniquement."
+"New password" = "Nouveau mot de passe"
+"Make a new password? Apps using the old one stop working until you update them." = "Créer un nouveau mot de passe ? Les applications qui utilisent l'ancien cessent de fonctionner jusqu'à leur mise à jour."
+"Redis is on for {0}." = "Redis est activé pour {0}."
+"Host: 127.0.0.1   Port: 6379   User: {0}   Keys: {1}*" = "Hôte : 127.0.0.1   Port : 6379   Utilisateur : {0}   Clés : {1}*"
+"Password: {0}   (shown only once)" = "Mot de passe : {0}   (affiché une seule fois)"
+"Redis is already on for this account." = "Redis est déjà activé pour ce compte."
+"Redis is off for this account; its keys are deleted." = "Redis est désactivé pour ce compte ; ses clés sont effacées."
+"New password for {0}: {1}   (shown only once)" = "Nouveau mot de passe pour {0} : {1}   (affiché une seule fois)"
