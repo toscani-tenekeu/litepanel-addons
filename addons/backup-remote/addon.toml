@@ -1,10 +1,12 @@
 id = "backup-remote"
 name = "Backup: remote copy"
-version = "1.0.0"
+version = "1.0.1"
 description = "Copies every new backup to another place: a server over SFTP, or S3-compatible storage (Amazon S3, Backblaze B2, Wasabi, MinIO...). Brings back the latest whole-panel backup on a new server."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-remote"
 category = "Backups"
+logo = "rclone"
+publisher = "rclone"
 core = ">=0.17.0"
 families = ["debian", "rhel"]
 order = 74

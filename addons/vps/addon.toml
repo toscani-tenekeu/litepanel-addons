@@ -1,10 +1,12 @@
 id = "vps"
 name = "VPS (containers)"
-version = "1.0.2"
+version = "1.0.3"
 description = "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/vps"
 category = "Containers"
+logo = "linuxcontainers"
+publisher = "Linux Containers (Incus)"
 core = ">=0.5.0"
 families = ["debian", "rhel"]
 order = 85
@@ -80,6 +82,7 @@ script = "actions/list.sh"
 [[resources]]
 id = "vps"
 label = "VPS"
+logo = "linuxcontainers"
 icon = "server"
 description = "Your own Linux servers with full root access. Connect with SSH to the address and port shown, as root."
 list = "pages/list.sh"

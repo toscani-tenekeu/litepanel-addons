@@ -1,10 +1,12 @@
 id = "ssl"
 name = "SSL certificates"
-version = "1.0.5"
+version = "1.0.6"
 description = "Free Let's Encrypt certificates for every site, issued when a domain is added and renewed automatically."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ssl"
 category = "Web"
+logo = "letsencrypt"
+publisher = "Let's Encrypt (ISRG)"
 core = ">=0.3.0"
 families = ["debian", "rhel"]
 requires = ["nginx"]
@@ -75,6 +77,7 @@ script = "actions/renew.sh"
 [[resources]]
 id = "certs"
 label = "SSL certificates"
+logo = "letsencrypt"
 icon = "lock"
 description = "Free Let's Encrypt certificates for your websites. They renew by themselves; a new domain gets one as soon as it points to this server."
 list = "pages/list.sh"

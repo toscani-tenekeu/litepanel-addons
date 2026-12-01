@@ -3,6 +3,8 @@ set -euo pipefail
 cd /
 PASSWD=/etc/pure-ftpd/pureftpd.passwd
 PDB=/etc/pure-ftpd/pureftpd.pdb
+# Where Pure-FTPd looks for it. The folder is shared (PostgreSQL and others read their keys
+# there through the ssl-cert group): never change its permissions.
 PEM=/etc/ssl/private/pure-ftpd.pem
 TLS_DIR=/var/lib/litepanel/tls
 LIST="$LP_DATA_DIR/accounts"   # login|user|folder
@@ -13,7 +15,7 @@ pp() { pure-pw "$@" -f "$PASSWD" -m; }   # -m: update the database every time
 
 # The certificate FTP clients see: the panel's own (Let's Encrypt) when it has one, else a self-signed one.
 write_pem() {
-  install -d -m 700 /etc/ssl/private
+  [ -d /etc/ssl/private ] || install -d -m 710 /etc/ssl/private
   if [ -s "$TLS_DIR/cert.pem" ] && [ -s "$TLS_DIR/key.pem" ]; then
     cat "$TLS_DIR/key.pem" "$TLS_DIR/cert.pem" > "$PEM.new"
   else
@@ -37,6 +39,7 @@ configure() {
     echo "$PDB" > $c/PureDB
     echo yes > $c/ChrootEveryone; echo yes > $c/NoAnonymous; echo yes > $c/DontResolve
     echo 1000 > $c/MinUID; echo 1 > $c/TLS; echo "$lo $hi" > $c/PassivePortRange
+    rm -f $c/CertFile
     echo no > $c/PAMAuthentication; echo no > $c/UnixAuthentication
     echo 8 > $c/MaxClientsPerIP
     echo 1 > $c/CreateHomeDir; echo 133 022 > $c/Umask

@@ -1,10 +1,11 @@
 id = "terminal"
 name = "Web terminal"
-version = "1.0.0"
+version = "1.0.1"
 description = "A shell in the browser: hosting accounts get one as their own user with their limits, VPS owners a console for each server, admins a root shell. Give it or take it away per package and per account."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/terminal"
 category = "Server"
+logo = "gnubash"
 core = ">=0.18.0"
 families = ["debian", "rhel"]
 order = 5

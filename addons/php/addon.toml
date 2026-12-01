@@ -1,10 +1,12 @@
 id = "php"
 name = "PHP"
-version = "1.1.0"
+version = "1.1.1"
 description = "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php"
 category = "Web"
+logo = "php"
+publisher = "The PHP Group"
 core = ">=0.3.0"
 families = ["debian", "rhel"]
 requires = ["nginx"]
@@ -69,6 +71,7 @@ help = "Versions accounts can pick per website, besides the server's own, separa
 [[resources]]
 id = "versions"
 label = "PHP version"
+logo = "php"
 icon = "file"
 description = "The PHP version each of your websites runs. Changing it takes a few seconds the first time a version is used."
 list = "pages/list.sh"

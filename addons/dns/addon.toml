@@ -1,10 +1,11 @@
 id = "dns"
 name = "DNS server"
-version = "1.0.5"
+version = "1.0.6"
 description = "Hosts the DNS for your domains with PowerDNS. Zones are made when a domain is added, and accounts edit their own records."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/dns"
 category = "Web"
+publisher = "PowerDNS"
 core = ">=0.10.0"
 families = ["debian", "rhel"]
 order = 12

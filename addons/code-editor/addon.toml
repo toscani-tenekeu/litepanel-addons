@@ -1,10 +1,11 @@
 id = "code-editor"
 name = "Code editor"
-version = "1.0.0"
+version = "1.0.1"
 description = "Edit files in the file manager with syntax highlighting for about 25 languages, search and replace, and a preview for Markdown and HTML."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/code-editor"
 category = "Files"
+publisher = "CodeMirror"
 core = ">=0.16.0"
 families = ["debian", "rhel"]
 order = 65
