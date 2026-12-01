@@ -69,6 +69,87 @@
     {
       "author": "litePanel",
       "category": "Files",
+      "core": ">=0.16.0",
+      "description": "Create .7z archives and open .7z and .rar archives in the file manager (7-Zip).",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-7z",
+      "id": "archive-7z",
+      "name": "7-Zip and RAR archives",
+      "permissions": [
+        "Installs 7-Zip (7zip, or p7zip on older systems; from EPEL on AlmaLinux and Rocky)"
+      ],
+      "requires": [],
+      "sha256": "b927fa63dacb198a6f357e8a87ea7999b6e9b444a7e69fe587b1ac1c60d29b0e",
+      "size": 974,
+      "translations": {
+        "fr": {
+          "7-Zip and RAR archives": "Archives 7-Zip et RAR",
+          "Create .7z archives and open .7z and .rar archives in the file manager (7-Zip).": "Créer des archives .7z et ouvrir les archives .7z et .rar dans le gestionnaire de fichiers (7-Zip)."
+        }
+      },
+      "url": "dist/archive-7z-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Files",
+      "core": ">=0.16.0",
+      "description": "Create and open .tar, .tar.gz, .tgz, .tar.xz and .tar.bz2 archives in the file manager, and single .gz files.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-tar",
+      "id": "archive-tar",
+      "name": "TAR archives",
+      "permissions": [
+        "Installs tar, gzip, xz and bzip2 when missing"
+      ],
+      "requires": [],
+      "sha256": "8130fe090e90137bcd476001ed05481a3562b1c46d458d6425897051a7a72dae",
+      "size": 807,
+      "translations": {
+        "fr": {
+          "Create and open .tar, .tar.gz, .tgz, .tar.xz and .tar.bz2 archives in the file manager, and single .gz files.": "Créer et ouvrir des archives .tar, .tar.gz, .tgz, .tar.xz et .tar.bz2 dans le gestionnaire de fichiers, et les fichiers .gz seuls.",
+          "TAR archives": "Archives TAR"
+        }
+      },
+      "url": "dist/archive-tar-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Files",
+      "core": ">=0.16.0",
+      "description": "Create and open .zip archives in the file manager: compress, browse the contents, extract all or only some files.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-zip",
+      "id": "archive-zip",
+      "name": "ZIP archives",
+      "permissions": [
+        "Installs zip and unzip"
+      ],
+      "requires": [],
+      "sha256": "9f8c0925df55232daa0e3ee5e07ee3a0833d6da2ee4d1518fb226c47e43bd56e",
+      "size": 832,
+      "translations": {
+        "fr": {
+          "Create and open .zip archives in the file manager: compress, browse the contents, extract all or only some files.": "Créer et ouvrir des archives .zip dans le gestionnaire de fichiers : compresser, parcourir le contenu, tout extraire ou seulement certains fichiers.",
+          "ZIP archives": "Archives ZIP"
+        }
+      },
+      "url": "dist/archive-zip-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Files",
       "core": ">=0.4.1",
       "description": "Daily backups of every account's files and databases, kept on this server and optionally copied to another server over SFTP. Accounts can back up and restore on their own.",
       "families": [
@@ -101,6 +182,33 @@
     },
     {
       "author": "litePanel",
+      "category": "Files",
+      "core": ">=0.16.0",
+      "description": "Edit files in the file manager with syntax highlighting for about 25 languages, search and replace, and a preview for Markdown and HTML.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/code-editor",
+      "id": "code-editor",
+      "name": "Code editor",
+      "permissions": [
+        "Nothing is installed on the server: the editor runs in the browser"
+      ],
+      "requires": [],
+      "sha256": "3f686d2ac79379dfc66335928698673612b4fba49715a594200b31bc7fb24279",
+      "size": 763,
+      "translations": {
+        "fr": {
+          "Code editor": "Éditeur de code",
+          "Edit files in the file manager with syntax highlighting for about 25 languages, search and replace, and a preview for Markdown and HTML.": "Modifier les fichiers dans le gestionnaire de fichiers avec la coloration syntaxique d'environ 25 langages, la recherche et le remplacement, et un aperçu pour Markdown et HTML."
+        }
+      },
+      "url": "dist/code-editor-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Web",
       "core": ">=0.4.1",
       "description": "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user.",
@@ -129,6 +237,33 @@
       },
       "url": "dist/cron-1.0.2.tar.gz",
       "version": "1.0.2"
+    },
+    {
+      "author": "litePanel",
+      "category": "Files",
+      "core": ">=0.16.0",
+      "description": "Browse ISO and IMG disk images in the file manager and extract files from them, without mounting anything.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/disk-images",
+      "id": "disk-images",
+      "name": "Disk images",
+      "permissions": [
+        "Installs 7-Zip to read the images (nothing is mounted)"
+      ],
+      "requires": [],
+      "sha256": "6473d055e3c163e96421b6bb7625391d09a6ed37a7b47efe579542abdc9dc6b2",
+      "size": 973,
+      "translations": {
+        "fr": {
+          "Browse ISO and IMG disk images in the file manager and extract files from them, without mounting anything.": "Parcourir les images disque ISO et IMG dans le gestionnaire de fichiers et en extraire des fichiers, sans rien monter.",
+          "Disk images": "Images disque"
+        }
+      },
+      "url": "dist/disk-images-1.0.0.tar.gz",
+      "version": "1.0.0"
     },
     {
       "author": "litePanel",
@@ -384,6 +519,33 @@
       },
       "url": "dist/mariadb-1.0.4.tar.gz",
       "version": "1.0.4"
+    },
+    {
+      "author": "litePanel",
+      "category": "Files",
+      "core": ">=0.16.0",
+      "description": "Look at images, play video and audio, and read PDFs right in the file manager, with image thumbnails in the large icons layout.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/media-preview",
+      "id": "media-preview",
+      "name": "Media preview",
+      "permissions": [
+        "Lets the file manager show files in the browser (served sandboxed: an uploaded page can never run inside the panel)"
+      ],
+      "requires": [],
+      "sha256": "4889a5cd89fab6db5b82147bb51585a6110b6c09a598c756997686c84cc6daa8",
+      "size": 769,
+      "translations": {
+        "fr": {
+          "Look at images, play video and audio, and read PDFs right in the file manager, with image thumbnails in the large icons layout.": "Voir les images, lire les vidéos et l'audio et les PDF directement dans le gestionnaire de fichiers, avec des miniatures en grandes icônes.",
+          "Media preview": "Aperçu des médias"
+        }
+      },
+      "url": "dist/media-preview-1.0.0.tar.gz",
+      "version": "1.0.0"
     },
     {
       "author": "litePanel",
@@ -816,6 +978,6 @@
       "version": "1.0.4"
     }
   ],
-  "generated": 1796096749,
+  "generated": 1796107933,
   "version": 1
 }
