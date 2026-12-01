@@ -11,7 +11,7 @@ SUSP="$LP_DATA_DIR/suspended"   # suspended/<user>
 web_user() { if [ "$LP_FAMILY" = rhel ]; then echo nginx; else echo www-data; fi; }
 
 ensure_dirs() {
-  install -d -m 755 "$SNIP" "$SITES" "$SNIP/php" "$SNIP/ssl" "$SNIP/app" /var/log/nginx/litepanel "$ACME"
+  install -d -m 755 "$SNIP" "$SITES" "$SNIP/php" "$SNIP/ssl" "$SNIP/app" "$SNIP/extra" /var/log/nginx/litepanel "$ACME"
   install -d -m 700 "$REG" "$ALIASES" "$SUSP"
 }
 
@@ -66,6 +66,7 @@ render() { # domain
   done
   root="/home/$user/sites/$d/public"
   conf="$SITES/$d.conf"
+  write_extra "$d" 2>/dev/null || true
   if [ -e "$SUSP/$user" ]; then
     cat > "$conf.new" <<CONF
 # Managed by litePanel (nginx addon): account suspended.
@@ -94,6 +95,7 @@ server {
 
     location ^~ /.well-known/acme-challenge/ { root $ACME; default_type text/plain; try_files \$uri =404; }
     include $SNIP/ssl/$d[.]conf;
+    include $SNIP/extra/$d[.]conf;
     location / { include $SNIP/app/$d.conf; }
 }
 CONF
@@ -111,6 +113,7 @@ server {
 
     location ^~ /.well-known/acme-challenge/ { root $ACME; default_type text/plain; try_files \$uri =404; }
     include $SNIP/ssl/$d[.]conf;
+    include $SNIP/extra/$d[.]conf;
     include $SNIP/php/$user[.]conf;
     location ~ \.php$ { return 403; }
     location ~ /\.(?!well-known) { deny all; }
@@ -139,4 +142,48 @@ apply() {
     return 1
   fi
   systemctl reload nginx 2>/dev/null || systemctl restart nginx
+}
+
+# ---- redirects, password-protected folders and error pages (per site, in $SNIP/extra/<domain>.conf)
+RD="$LP_DATA_DIR/redirects"   # id|user|domain|path|target|code
+PR="$LP_DATA_DIR/protected"   # id|user|domain|path|login
+EP="$LP_DATA_DIR/errorpages"  # id|user|domain|code|page
+HTP=/etc/nginx/litepanel/htpasswd
+extras_init() { install -d -m 700 "$LP_DATA_DIR"; touch "$RD" "$PR" "$EP"; chmod 600 "$RD" "$PR" "$EP"; install -d -m 750 -o root -g "$(web_user)" "$HTP"; install -d -m 755 "$SNIP/extra"; }
+valid_path() { [[ "$1" =~ ^/[A-Za-z0-9._~/-]{0,200}$ ]] && [[ "$1" != *..* ]]; }
+valid_target() { [[ "$1" =~ ^https?://[A-Za-z0-9.-]+(:[0-9]+)?(/[^[:space:]\"\'{};\\]*)?$ ]]; }
+new_id() { head -c 6 /dev/urandom | od -An -tx1 | tr -d ' \n'; }
+owns_site() { [ -f "$REG/$2" ] && [ "$(cut -d' ' -f1 "$REG/$2")" = "$1" ]; }  # user domain
+
+write_extra() { # domain
+  local d=$1 f="$SNIP/extra/$1.conf" user id u dom path target code login page
+  extras_init
+  [ -f "$REG/$d" ] || { rm -f "$f"; return 0; }
+  read -r user _ < "$REG/$d"
+  {
+    echo "# Managed by litePanel (nginx addon): redirects, protected folders, error pages."
+    while IFS='|' read -r id u dom code page; do
+      [ "$dom" = "$d" ] || continue
+      echo "error_page $code $page;"
+    done < "$EP"
+    while IFS='|' read -r id u dom path login; do
+      [ "$dom" = "$d" ] || continue
+      echo "location ^~ ${path%/}/ {"
+      echo "    auth_basic \"Private area\";"
+      echo "    auth_basic_user_file $HTP/$id;"
+      echo "    include $SNIP/php/$user[.]conf;"
+      echo "    try_files \$uri \$uri/ =404;"
+      echo "}"
+    done < "$PR"
+    while IFS='|' read -r id u dom path target code; do
+      [ "$dom" = "$d" ] || continue
+      if [ "$path" = "*" ]; then
+        # The whole site moves (certificate checks still answer here).
+        echo "if (\$request_uri !~ \"^/\\.well-known/\") { return $code ${target%/}\$request_uri; }"
+      else
+        echo "location = $path { return $code $target; }"
+      fi
+    done < "$RD"
+  } > "$f.new"
+  mv -f "$f.new" "$f"
 }

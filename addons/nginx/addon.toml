@@ -1,6 +1,6 @@
 id = "nginx"
 name = "nginx web server"
-version = "1.0.5"
+version = "1.1.0"
 description = "Serves a website for every domain and subdomain you add. Needed by PHP and SSL."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nginx"
@@ -49,6 +49,132 @@ id = "test"
 label = "Test configuration"
 script = "actions/test.sh"
 
+[[resources]]
+id = "redirects"
+label = "Redirects"
+icon = "arrow"
+description = "Send visitors of a page, or of a whole site, to another address. Leave the path empty to redirect the whole site."
+list = "pages/redirects-list.sh"
+create = "pages/redirects-create.sh"
+create_label = "New redirect"
+delete = "pages/redirects-delete.sh"
+delete_confirm = "Remove this redirect?"
+columns = [
+  { key = "domain", label = "Website" },
+  { key = "path", label = "Path" },
+  { key = "target", label = "Goes to" },
+  { key = "code", label = "Type" },
+]
+
+[[resources.fields]]
+key = "domain"
+label = "Website"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "path"
+label = "Path"
+type = "text"
+max_length = 200
+help = "Like /old-page. Empty: the whole site."
+
+[[resources.fields]]
+key = "target"
+label = "Send to"
+type = "text"
+required = true
+max_length = 300
+help = "A full address, like https://example.com/new-page."
+
+[[resources.fields]]
+key = "kind"
+label = "Type"
+type = "select"
+options = ["Permanent (301)", "Temporary (302)"]
+default = "Permanent (301)"
+
+[[resources]]
+id = "protected"
+label = "Protected folders"
+icon = "lock"
+description = "A folder of your site that asks for a user name and password before showing anything, PHP pages included."
+list = "pages/protected-list.sh"
+create = "pages/protected-create.sh"
+create_label = "Protect a folder"
+delete = "pages/protected-delete.sh"
+delete_confirm = "Remove the password from this folder? Anyone can open it again."
+columns = [
+  { key = "domain", label = "Website" },
+  { key = "path", label = "Folder" },
+  { key = "login", label = "User name" },
+]
+
+[[resources.fields]]
+key = "domain"
+label = "Website"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "path"
+label = "Folder"
+type = "text"
+required = true
+max_length = 200
+help = "Like /admin or /private."
+
+[[resources.fields]]
+key = "login"
+label = "User name"
+type = "text"
+required = true
+max_length = 40
+
+[[resources.fields]]
+key = "password"
+label = "Password"
+type = "password"
+required = true
+
+[[resources]]
+id = "errorpages"
+label = "Error pages"
+icon = "file"
+description = "Your own page for errors like 404 (not found) or 500. Put the page in your site's folder first, then choose it here."
+list = "pages/errorpages-list.sh"
+create = "pages/errorpages-create.sh"
+create_label = "New error page"
+delete = "pages/errorpages-delete.sh"
+delete_confirm = "Use the default page for this error again?"
+columns = [
+  { key = "domain", label = "Website" },
+  { key = "code", label = "Error" },
+  { key = "page", label = "Page" },
+]
+
+[[resources.fields]]
+key = "domain"
+label = "Website"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "code"
+label = "Error"
+type = "select"
+options = ["404 Not found", "403 Forbidden", "401 Sign-in needed", "500 Server error", "502 Bad gateway", "503 Unavailable"]
+default = "404 Not found"
+
+[[resources.fields]]
+key = "page"
+label = "Page"
+type = "text"
+required = true
+max_length = 200
+default = "/404.html"
+
+
 [translations.fr]
 "nginx web server" = "Serveur web nginx"
 "Serves a website for every domain and subdomain you add. Needed by PHP and SSL." = "Sert un site web pour chaque domaine et sous-domaine ajouté. Nécessaire pour PHP et SSL."
@@ -62,3 +188,39 @@ script = "actions/test.sh"
 "List sites" = "Lister les sites"
 "Test configuration" = "Tester la configuration"
 "No sites yet. Add a domain to an account." = "Aucun site pour l'instant. Ajoutez un domaine à un compte."
+"Redirects" = "Redirections"
+"Send visitors of a page, or of a whole site, to another address. Leave the path empty to redirect the whole site." = "Envoyez les visiteurs d'une page, ou de tout un site, vers une autre adresse. Laissez le chemin vide pour rediriger tout le site."
+"New redirect" = "Nouvelle redirection"
+"Remove this redirect?" = "Supprimer cette redirection ?"
+"Website" = "Site web"
+"Path" = "Chemin"
+"Goes to" = "Va vers"
+"Type" = "Type"
+"Like /old-page. Empty: the whole site." = "Comme /ancienne-page. Vide : tout le site."
+"Send to" = "Envoyer vers"
+"A full address, like https://example.com/new-page." = "Une adresse complète, comme https://example.com/nouvelle-page."
+"Permanent (301)" = "Permanente (301)"
+"Temporary (302)" = "Temporaire (302)"
+"Protected folders" = "Dossiers protégés"
+"A folder of your site that asks for a user name and password before showing anything, PHP pages included." = "Un dossier de votre site qui demande un nom d'utilisateur et un mot de passe avant d'afficher quoi que ce soit, pages PHP comprises."
+"Protect a folder" = "Protéger un dossier"
+"Remove the password from this folder? Anyone can open it again." = "Retirer le mot de passe de ce dossier ? Tout le monde pourra de nouveau l'ouvrir."
+"Folder" = "Dossier"
+"User name" = "Nom d'utilisateur"
+"Like /admin or /private." = "Comme /admin ou /prive."
+"Password" = "Mot de passe"
+"Error pages" = "Pages d'erreur"
+"Your own page for errors like 404 (not found) or 500. Put the page in your site's folder first, then choose it here." = "Votre propre page pour des erreurs comme 404 (introuvable) ou 500. Placez d'abord la page dans le dossier du site, puis choisissez-la ici."
+"New error page" = "Nouvelle page d'erreur"
+"Use the default page for this error again?" = "Utiliser de nouveau la page par défaut pour cette erreur ?"
+"Error" = "Erreur"
+"Page" = "Page"
+"404 Not found" = "404 Introuvable"
+"403 Forbidden" = "403 Interdit"
+"401 Sign-in needed" = "401 Connexion requise"
+"500 Server error" = "500 Erreur serveur"
+"502 Bad gateway" = "502 Passerelle incorrecte"
+"503 Unavailable" = "503 Indisponible"
+"Redirect removed." = "Redirection supprimée."
+"The folder is open again." = "Le dossier est de nouveau ouvert."
+"The default error page is back." = "La page d'erreur par défaut est revenue."
