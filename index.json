@@ -681,8 +681,8 @@
       ],
       "publisher": "Postfix, Dovecot",
       "requires": [],
-      "sha256": "98e11cddd0a68f35bfd1671e9f6e9680583e2200addbd0a60e4db9a8e39a3e54",
-      "size": 15468,
+      "sha256": "39ba379bb2a7e15ccfb205e93188ae647646659e69ddb28bc3c96d72fd905059",
+      "size": 15533,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
@@ -692,8 +692,8 @@
           "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte"
         }
       },
-      "url": "dist/mail-1.2.0.tar.gz",
-      "version": "1.2.0"
+      "url": "dist/mail-1.2.1.tar.gz",
+      "version": "1.2.1"
     },
     {
       "author": "litePanel",
@@ -846,8 +846,8 @@
       ],
       "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "61848301b4c5732cdc4a56a8e1f241ae1fea168dc881d8cba4460718cb8620f5",
-      "size": 9066,
+      "sha256": "377333c79b90bfff30ca1250b460d5cc8e5aeaada52e05bc873fd4e1b276c975",
+      "size": 9235,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -859,8 +859,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.1.3.tar.gz",
-      "version": "1.1.3"
+      "url": "dist/nginx-1.1.4.tar.gz",
+      "version": "1.1.4"
     },
     {
       "author": "litePanel",
@@ -1336,6 +1336,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796158037,
+  "generated": 1796158733,
   "version": 1
 }
