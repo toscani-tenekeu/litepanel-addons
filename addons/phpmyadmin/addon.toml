@@ -1,13 +1,13 @@
 id = "phpmyadmin"
 name = "phpMyAdmin"
-version = "1.0.2"
+version = "1.1.0"
 description = "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/phpmyadmin"
 category = "Databases"
 logo = "phpmyadmin"
 publisher = "phpMyAdmin project"
-core = ">=0.10.0"
+core = ">=0.19.5"
 families = ["debian", "rhel"]
 requires = ["nginx", "php", "mariadb"]
 order = 40
@@ -45,16 +45,30 @@ id = "phpmyadmin"
 label = "phpMyAdmin"
 logo = "phpmyadmin"
 icon = "database"
-description = "Manage your MariaDB databases in the browser. Sign in with a database user and its password (see Databases)."
+description = "Your MariaDB databases. Open one to manage it in phpMyAdmin, already signed in. You can also sign in with a database user and its password."
 list = "pages/list.sh"
 columns = [
-  { key = "url", label = "Address" },
-  { key = "how", label = "Sign in with" },
+  { key = "name", label = "Database" },
+  { key = "size", label = "Size" },
+  { key = "tables", label = "Tables" },
+  { key = "changed", label = "Last change" },
 ]
 open = { key = "url", label = "Open phpMyAdmin" }
 
+[[resources.row_actions]]
+id = "login"
+label = "Open in phpMyAdmin"
+script = "pages/login.sh"
+icon = "external"
+open = true
+
 [translations.fr]
 "Open phpMyAdmin" = "Ouvrir phpMyAdmin"
+"Open in phpMyAdmin" = "Ouvrir dans phpMyAdmin"
+"Database" = "Base de données"
+"Tables" = "Tables"
+"Last change" = "Dernière modification"
+"Your MariaDB databases. Open one to manage it in phpMyAdmin, already signed in. You can also sign in with a database user and its password." = "Vos bases MariaDB. Ouvrez-en une pour la gérer dans phpMyAdmin, déjà connecté. Vous pouvez aussi vous connecter avec un utilisateur de base et son mot de passe."
 "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password." = "Gérez les bases MariaDB dans le navigateur. Les comptes se connectent avec un utilisateur de base et son mot de passe."
 "Databases" = "Bases de données"
 "Downloads phpMyAdmin from phpmyadmin.net (checked against its SHA-256) to /var/lib/litepanel-pma" = "Télécharge phpMyAdmin depuis phpmyadmin.net (vérifié avec son SHA-256) dans /var/lib/litepanel-pma"

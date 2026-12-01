@@ -1,12 +1,12 @@
 id = "mail"
 name = "Mail"
-version = "1.1.2"
+version = "1.2.0"
 description = "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mail"
 category = "Mail"
 publisher = "Postfix, Dovecot"
-core = ">=0.10.0"
+core = ">=0.19.5"
 families = ["debian", "rhel"]
 order = 25
 services = ["postfix.service", "dovecot.service", "opendkim.service"]
@@ -131,6 +131,13 @@ type = "number"
 min = 10
 max = 102400
 help = "Leave empty for the server's default."
+
+[[resources.row_actions]]
+id = "login"
+label = "Open in webmail"
+script = "pages/mailboxes-login.sh"
+icon = "external"
+open = true
 
 [[resources.row_actions]]
 id = "password"
@@ -290,6 +297,8 @@ max = 30
 
 
 [translations.fr]
+"Open in webmail" = "Ouvrir dans le webmail"
+"Install the Webmail addon to sign in with one click." = "Installez l'addon Webmail pour vous connecter en un clic."
 "Mail" = "Messagerie"
 "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home." = "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte."
 "Installs Postfix, Dovecot and OpenDKIM (on AlmaLinux and Rocky from EPEL, with the CRB repository turned on) and replaces their main settings" = "Installe Postfix, Dovecot et OpenDKIM (depuis EPEL sur AlmaLinux et Rocky, avec le dépôt CRB activé) et remplace leurs réglages principaux"

@@ -36,6 +36,7 @@ ensure_files() {
   touch "$MB" "$FW" "$CA"; chmod 600 "$MB" "$FW" "$CA"; install -d -m 700 "$AR"
   install -d -m 755 "$PF"
   install -d -m 750 -o root -g dovecot "$DV"
+  [ -f "$DV/sso" ] || install -m 640 -o root -g dovecot /dev/null "$DV/sso"
 }
 
 # Rebuilds Postfix maps, the Dovecot user list and DKIM tables from the registry, then reloads.
