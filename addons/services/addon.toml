@@ -1,0 +1,22 @@
+id = "services"
+name = "Services"
+version = "1.0.0"
+description = "See every service of the server (web, mail, databases, DNS...), start, stop or restart them and read their logs."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/services"
+category = "Server"
+core = ">=0.18.0"
+families = ["debian", "rhel"]
+order = 8
+provides = ["panel:services"]
+permissions = [
+  "Starts, stops and restarts systemd services, and reads their logs, when you ask",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"Services" = "Services"
+"See every service of the server (web, mail, databases, DNS...), start, stop or restart them and read their logs." = "Voir tous les services du serveur (web, mail, bases de données, DNS...), les démarrer, arrêter ou redémarrer et lire leurs journaux."

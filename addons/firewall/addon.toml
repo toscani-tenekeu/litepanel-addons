@@ -1,0 +1,23 @@
+id = "firewall"
+name = "Firewall"
+version = "1.0.0"
+description = "The server's firewall (nftables) with a safe page: it shows what runs and whether it is reachable, suggests ports, warns before risky changes, and a new rule undoes itself after a minute unless you keep it. SSH and the panel always stay open."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/firewall"
+category = "Server"
+core = ">=0.18.0"
+families = ["debian", "rhel"]
+order = 6
+provides = ["panel:firewall"]
+permissions = [
+  "Installs nftables and loads litePanel's rules at boot",
+  "Removing it takes litePanel's rules away: the server is then open",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"Firewall" = "Pare-feu"
+"The server's firewall (nftables) with a safe page: it shows what runs and whether it is reachable, suggests ports, warns before risky changes, and a new rule undoes itself after a minute unless you keep it. SSH and the panel always stay open." = "Le pare-feu du serveur (nftables) avec une page sûre : il montre ce qui tourne et si c'est joignable, propose les ports, prévient avant un changement risqué, et une nouvelle règle s'annule seule après une minute si vous ne la gardez pas. SSH et le panneau restent toujours ouverts."

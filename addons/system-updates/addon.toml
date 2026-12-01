@@ -1,0 +1,22 @@
+id = "system-updates"
+name = "System updates"
+version = "1.0.0"
+description = "Updates of the server's packages from the panel: routine ones selected for you, risky ones (kernel, databases, web server...) asking for your password, and dangerous ones blocked with the reason. litePanel's own update is always available without it."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/system-updates"
+category = "Server"
+core = ">=0.18.0"
+families = ["debian", "rhel"]
+order = 7
+provides = ["panel:updates"]
+permissions = [
+  "Runs the system's package manager (apt or dnf) when you check or install updates",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"System updates" = "Mises à jour système"
+"Updates of the server's packages from the panel: routine ones selected for you, risky ones (kernel, databases, web server...) asking for your password, and dangerous ones blocked with the reason. litePanel's own update is always available without it." = "Les mises à jour des paquets du serveur depuis le panneau : les courantes cochées pour vous, les risquées (noyau, bases de données, serveur web...) avec votre mot de passe, et les dangereuses bloquées avec la raison. La mise à jour de litePanel lui-même reste toujours disponible sans lui."

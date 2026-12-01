@@ -1,0 +1,22 @@
+id = "terminal"
+name = "Web terminal"
+version = "1.0.0"
+description = "A shell in the browser: hosting accounts get one as their own user with their limits, VPS owners a console for each server, admins a root shell. Give it or take it away per package and per account."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/terminal"
+category = "Server"
+core = ">=0.18.0"
+families = ["debian", "rhel"]
+order = 5
+provides = ["panel:terminal"]
+permissions = [
+  "Opens shells for accounts as their own Linux user (never root for them), and a root shell for admins",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"Web terminal" = "Terminal web"
+"A shell in the browser: hosting accounts get one as their own user with their limits, VPS owners a console for each server, admins a root shell. Give it or take it away per package and per account." = "Un shell dans le navigateur : les comptes d'hébergement l'ont avec leur propre utilisateur et leurs limites, les propriétaires de VPS une console par serveur, les admins un shell root. À donner ou retirer par forfait et par compte."
