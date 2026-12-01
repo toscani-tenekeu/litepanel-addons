@@ -1,13 +1,13 @@
 id = "vps"
 name = "VPS (containers)"
-version = "1.0.4"
+version = "1.1.0"
 description = "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/vps"
 category = "Containers"
 logo = "linuxcontainers"
 publisher = "Linux Containers (Incus)"
-core = ">=0.19.0"
+core = ">=0.20.0"
 families = ["debian", "rhel"]
 order = 85
 services = ["incus.service"]
@@ -73,6 +73,12 @@ label = "Address shown for SSH"
 type = "text"
 default = ""
 help = "The name or IP accounts use to reach this server. Leave empty to use the hostname."
+
+# Packages set how many servers an account can have (0 = no package limit).
+[[limits]]
+id = "vps"
+label = "Servers (VPS)"
+help = "How many VPS an account on this package can have. 0 means no limit from the package (the addon's own per-account setting still applies)."
 
 [[actions]]
 id = "list"
@@ -172,6 +178,9 @@ confirm = "Set a new root password? The old one stops working."
 "Pick a system." = "Choisissez un système."
 "You already have a VPS named {0}." = "Vous avez déjà un VPS nommé {0}."
 "Your account can have {0} VPS." = "Votre compte peut avoir {0} VPS."
+"Servers (VPS)" = "Serveurs (VPS)"
+"How many VPS an account on this package can have. 0 means no limit from the package (the addon's own per-account setting still applies)." = "Nombre de VPS qu'un compte de ce forfait peut avoir. 0 signifie aucune limite du forfait (le réglage par compte de l'addon s'applique toujours)."
+"Your package allows {0} VPS. Delete one to create another." = "Votre forfait autorise {0} VPS. Supprimez-en un pour en créer un autre."
 "{0} is being created ({1}). It takes a minute or two the first time." = "{0} est en cours de création ({1}). Cela prend une minute ou deux la première fois."
 "Connect with: ssh root@{0} -p {1}" = "Connectez-vous avec : ssh root@{0} -p {1}"
 "Root password: {0}   (shown only once)" = "Mot de passe root : {0}   (affiché une seule fois)"

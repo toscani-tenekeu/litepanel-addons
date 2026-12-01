@@ -126,6 +126,17 @@ Row buttons get `LP_ACTION` (the button's `id`), so one script can serve several
 
 **Pages for the admin** (litePanel 0.5.0 and newer): add `scope = "admin"` to a `[[resources]]` entry. The page appears in the admin's sidebar under Server instead of for hosting accounts. Its scripts get `LP_ROLE=admin` and an empty `LP_USER`. The Docker addon's stacks page works this way.
 
+**Package limits** (litePanel 0.20.0 and newer): an addon can let packages cap how many of something an account has. Declare it once:
+
+```toml
+[[limits]]
+id = "vps"            # lowercase letters, digits and _
+label = "Servers (VPS)"
+help = "How many VPS an account on this package can have."
+```
+
+The package form then shows a number box for it (0 means unlimited), and a reseller cannot give its accounts more than its own package allows. Page scripts get `LP_LIMIT_<ID>` (here `LP_LIMIT_VPS`): the account's package value, or empty when unlimited. The addon counts and refuses itself, before doing any work; see the VPS addon's `pages/create.sh`.
+
 ### Translations
 
 The panel speaks English and French (litePanel 0.8.0 and newer for addon text). An addon translates its own text with a `[translations.<language>]` table at the end of `addon.toml`: the English text exactly as written in the manifest, then the translation.
