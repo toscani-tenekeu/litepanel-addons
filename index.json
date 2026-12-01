@@ -628,7 +628,7 @@
     {
       "author": "litePanel",
       "category": "Web",
-      "core": ">=0.4.0",
+      "core": ">=0.20.5",
       "description": "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key.",
       "families": [
         "debian",
@@ -647,8 +647,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "e5e493fd1015640e7d28e9111cfb13a342974c93f3511566d5ce2a05ec23909a",
-      "size": 4304,
+      "sha256": "5a0b151c395a18bf75b74f8f4bdd44ec97f9be0bd92127286440095b89809ab4",
+      "size": 4557,
       "translations": {
         "fr": {
           "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key.": "Les comptes mettent un dépôt Git sur l'un de leurs domaines, le mettent à jour en un clic, ou le laissent se mettre à jour toutes les 10 minutes. Les dépôts privés fonctionnent avec une clé de déploiement.",
@@ -658,8 +658,8 @@
           "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account": "Lance toutes les 10 minutes une mise à jour des dépôts qui le demandent, avec leur compte"
         }
       },
-      "url": "dist/git-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/git-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -1336,6 +1336,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796158733,
+  "generated": 1796162376,
   "version": 1
 }
