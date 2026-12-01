@@ -1,6 +1,6 @@
 id = "cron"
 name = "Cron jobs"
-version = "1.0.2"
+version = "1.0.3"
 description = "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/cron"
@@ -49,7 +49,7 @@ delete_confirm = "Delete this cron job?"
 columns = [
   { key = "when", label = "When" },
   { key = "schedule", label = "Schedule" },
-  { key = "command", label = "Command" },
+  { key = "command", label = "Command", copy = true },
 ]
 
 [[resources.fields]]

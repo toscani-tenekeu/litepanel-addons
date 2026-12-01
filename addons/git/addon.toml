@@ -1,6 +1,6 @@
 id = "git"
 name = "Git deploy"
-version = "1.0.1"
+version = "1.0.2"
 description = "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/git"
@@ -37,7 +37,7 @@ delete = "pages/delete.sh"
 delete_confirm = "Stop deploying this repository? Its files stay in the folder."
 columns = [
   { key = "domain", label = "Domain" },
-  { key = "url", label = "Repository" },
+  { key = "url", label = "Repository", copy = true },
   { key = "branch", label = "Branch" },
   { key = "commit", label = "Last commit" },
   { key = "auto", label = "Updates" },

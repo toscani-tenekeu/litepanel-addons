@@ -1,6 +1,6 @@
 id = "mongodb"
 name = "MongoDB"
-version = "1.0.1"
+version = "1.0.2"
 description = "MongoDB document databases. Each account creates its own databases, each with its own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mongodb"
@@ -48,7 +48,7 @@ delete = "pages/delete.sh"
 delete_confirm = "Delete this database and its user? All its data is lost. This cannot be undone."
 columns = [
   { key = "name", label = "Database" },
-  { key = "user", label = "User" },
+  { key = "user", label = "User", copy = true },
   { key = "size", label = "Size" },
   { key = "engine", label = "Engine" },
 ]

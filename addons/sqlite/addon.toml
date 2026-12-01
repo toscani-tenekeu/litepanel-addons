@@ -1,6 +1,6 @@
 id = "sqlite"
 name = "SQLite"
-version = "1.0.1"
+version = "1.0.2"
 description = "SQLite: databases that are single files in an account's folder, with nothing running. Installs the sqlite3 tool and the PHP SQLite driver."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sqlite"
@@ -29,7 +29,7 @@ create_label = "New database"
 delete = "pages/delete.sh"
 delete_confirm = "Delete this database file? All its data is lost. This cannot be undone."
 columns = [
-  { key = "path", label = "File" },
+  { key = "path", label = "File", copy = true },
   { key = "size", label = "Size" },
   { key = "tables", label = "Tables" },
   { key = "engine", label = "Engine" },
