@@ -530,6 +530,34 @@
     },
     {
       "author": "litePanel",
+      "category": "Server",
+      "core": ">=0.18.0",
+      "description": "The server's firewall (nftables) with a safe page: it shows what runs and whether it is reachable, suggests ports, warns before risky changes, and a new rule undoes itself after a minute unless you keep it. SSH and the panel always stay open.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/firewall",
+      "id": "firewall",
+      "name": "Firewall",
+      "permissions": [
+        "Installs nftables and loads litePanel's rules at boot",
+        "Removing it takes litePanel's rules away: the server is then open"
+      ],
+      "requires": [],
+      "sha256": "b1b99db7931e3c4d66f421b7df043cfe0fcba5f05a0fb9b09da4c2c0fa36c4f8",
+      "size": 1354,
+      "translations": {
+        "fr": {
+          "Firewall": "Pare-feu",
+          "The server's firewall (nftables) with a safe page: it shows what runs and whether it is reachable, suggests ports, warns before risky changes, and a new rule undoes itself after a minute unless you keep it. SSH and the panel always stay open.": "Le pare-feu du serveur (nftables) avec une page sûre : il montre ce qui tourne et si c'est joignable, propose les ports, prévient avant un changement risqué, et une nouvelle règle s'annule seule après une minute si vous ne la gardez pas. SSH et le panneau restent toujours ouverts."
+        }
+      },
+      "url": "dist/firewall-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Files",
       "core": ">=0.13.0",
       "description": "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice.",
@@ -951,6 +979,33 @@
     },
     {
       "author": "litePanel",
+      "category": "Server",
+      "core": ">=0.18.0",
+      "description": "See every service of the server (web, mail, databases, DNS...), start, stop or restart them and read their logs.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/services",
+      "id": "services",
+      "name": "Services",
+      "permissions": [
+        "Starts, stops and restarts systemd services, and reads their logs, when you ask"
+      ],
+      "requires": [],
+      "sha256": "5da8b9febde32b5c8963cf6e9ee4d10470e1da676ba41823d930f73791c73049",
+      "size": 661,
+      "translations": {
+        "fr": {
+          "See every service of the server (web, mail, databases, DNS...), start, stop or restart them and read their logs.": "Voir tous les services du serveur (web, mail, bases de données, DNS...), les démarrer, arrêter ou redémarrer et lire leurs journaux.",
+          "Services": "Services"
+        }
+      },
+      "url": "dist/services-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Files",
       "core": ">=0.4.1",
       "description": "Lets accounts upload files with any SFTP client (FileZilla, WinSCP, Cyberduck) using a password or an SSH key. No shell access.",
@@ -1076,6 +1131,60 @@
     },
     {
       "author": "litePanel",
+      "category": "Server",
+      "core": ">=0.18.0",
+      "description": "Updates of the server's packages from the panel: routine ones selected for you, risky ones (kernel, databases, web server...) asking for your password, and dangerous ones blocked with the reason. litePanel's own update is always available without it.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/system-updates",
+      "id": "system-updates",
+      "name": "System updates",
+      "permissions": [
+        "Runs the system's package manager (apt or dnf) when you check or install updates"
+      ],
+      "requires": [],
+      "sha256": "49a33b31b0cc3ab508624d67a92e82281f7dc5c11cc35250af7f2fa34d993af2",
+      "size": 860,
+      "translations": {
+        "fr": {
+          "System updates": "Mises à jour système",
+          "Updates of the server's packages from the panel: routine ones selected for you, risky ones (kernel, databases, web server...) asking for your password, and dangerous ones blocked with the reason. litePanel's own update is always available without it.": "Les mises à jour des paquets du serveur depuis le panneau : les courantes cochées pour vous, les risquées (noyau, bases de données, serveur web...) avec votre mot de passe, et les dangereuses bloquées avec la raison. La mise à jour de litePanel lui-même reste toujours disponible sans lui."
+        }
+      },
+      "url": "dist/system-updates-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Server",
+      "core": ">=0.18.0",
+      "description": "A shell in the browser: hosting accounts get one as their own user with their limits, VPS owners a console for each server, admins a root shell. Give it or take it away per package and per account.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/terminal",
+      "id": "terminal",
+      "name": "Web terminal",
+      "permissions": [
+        "Opens shells for accounts as their own Linux user (never root for them), and a root shell for admins"
+      ],
+      "requires": [],
+      "sha256": "eb9c21fc223acafb5832ef714aab4788fb842ab78b8572079dd8a5c2c642f7e1",
+      "size": 808,
+      "translations": {
+        "fr": {
+          "A shell in the browser: hosting accounts get one as their own user with their limits, VPS owners a console for each server, admins a root shell. Give it or take it away per package and per account.": "Un shell dans le navigateur : les comptes d'hébergement l'ont avec leur propre utilisateur et leurs limites, les propriétaires de VPS une console par serveur, les admins un shell root. À donner ou retirer par forfait et par compte.",
+          "Web terminal": "Terminal web"
+        }
+      },
+      "url": "dist/terminal-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Containers",
       "core": ">=0.5.0",
       "description": "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.",
@@ -1144,6 +1253,6 @@
       "version": "1.0.4"
     }
   ],
-  "generated": 1796137691,
+  "generated": 1796140196,
   "version": 1
 }
