@@ -1,10 +1,12 @@
 id = "postgresql"
 name = "PostgreSQL"
-version = "1.0.0"
+version = "1.0.1"
 description = "PostgreSQL databases. Each account creates its own databases, each with its own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/postgresql"
 category = "Databases"
+logo = "postgresql"
+publisher = "PostgreSQL Global Development Group"
 core = ">=0.4.0"
 families = ["debian", "rhel"]
 order = 16
@@ -41,6 +43,7 @@ script = "actions/status.sh"
 [[resources]]
 id = "pgdatabases"
 label = "PostgreSQL"
+logo = "postgresql"
 icon = "database"
 description = "PostgreSQL databases. Connect with host 127.0.0.1, port 5432, the database name and its user. Each database has its own user and password."
 list = "pages/list.sh"

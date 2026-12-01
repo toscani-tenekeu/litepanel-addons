@@ -1,10 +1,12 @@
 id = "git"
 name = "Git deploy"
-version = "1.0.0"
+version = "1.0.1"
 description = "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/git"
 category = "Web"
+logo = "git"
+publisher = "Git project"
 core = ">=0.4.0"
 families = ["debian", "rhel"]
 requires = ["nginx"]
@@ -25,6 +27,7 @@ uninstall = "uninstall.sh"
 [[resources]]
 id = "repos"
 label = "Git"
+logo = "git"
 icon = "download"
 description = "Put a Git repository on one of your domains. For a private repository, add the deploy key (Deploy key button) to it first, with read access, and use its SSH address (git@...)."
 list = "pages/list.sh"

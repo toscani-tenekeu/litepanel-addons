@@ -1,10 +1,11 @@
 id = "fail2ban"
 name = "Fail2ban"
-version = "1.0.1"
+version = "1.0.2"
 description = "Bans IP addresses that keep failing to sign in over SSH or to litePanel."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/fail2ban"
 category = "Security"
+publisher = "Fail2ban"
 core = ">=0.2.0"
 families = ["debian", "rhel"]
 services = ["fail2ban.service"]

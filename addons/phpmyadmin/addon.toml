@@ -1,10 +1,12 @@
 id = "phpmyadmin"
 name = "phpMyAdmin"
-version = "1.0.0"
+version = "1.0.1"
 description = "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/phpmyadmin"
 category = "Databases"
+logo = "phpmyadmin"
+publisher = "phpMyAdmin project"
 core = ">=0.10.0"
 families = ["debian", "rhel"]
 requires = ["nginx", "php", "mariadb"]
@@ -41,6 +43,7 @@ script = "actions/update.sh"
 [[resources]]
 id = "phpmyadmin"
 label = "phpMyAdmin"
+logo = "phpmyadmin"
 icon = "database"
 description = "Manage your MariaDB databases in the browser. Sign in with a database user and its password (see Databases)."
 list = "pages/list.sh"

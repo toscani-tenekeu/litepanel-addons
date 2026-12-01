@@ -1,10 +1,11 @@
 id = "webmail"
 name = "Webmail"
-version = "1.0.4"
+version = "1.0.5"
 description = "Read and send mail in the browser with SnappyMail, for every mailbox on this server."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/webmail"
 category = "Mail"
+publisher = "SnappyMail"
 core = ">=0.10.0"
 families = ["debian", "rhel"]
 requires = ["nginx", "php", "mail"]

@@ -1,10 +1,12 @@
 id = "redis"
 name = "Redis"
-version = "1.0.0"
+version = "1.0.1"
 description = "A Redis server for caching and queues. Each account gets its own Redis user, which can only use keys that start with its name."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/redis"
 category = "Databases"
+logo = "redis"
+publisher = "Redis Ltd."
 core = ">=0.4.0"
 families = ["debian", "rhel"]
 order = 17
@@ -37,6 +39,7 @@ help = "When full, the least recently used keys are dropped (a cache)."
 [[resources]]
 id = "redis"
 label = "Redis"
+logo = "redis"
 icon = "database"
 description = "Your Redis user. Connect to 127.0.0.1, port 6379, with this user and its password. Your keys must start with your username and a colon (for example alice:cache:home)."
 list = "pages/list.sh"

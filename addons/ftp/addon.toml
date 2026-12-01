@@ -1,10 +1,11 @@
 id = "ftp"
 name = "FTP accounts"
-version = "1.0.0"
+version = "1.0.2"
 description = "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ftp"
 category = "Files"
+publisher = "Pure-FTPd"
 core = ">=0.13.0"
 families = ["debian", "rhel"]
 order = 41

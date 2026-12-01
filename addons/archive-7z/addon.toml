@@ -1,10 +1,11 @@
 id = "archive-7z"
 name = "7-Zip and RAR archives"
-version = "1.0.0"
+version = "1.0.1"
 description = "Create .7z archives and open .7z and .rar archives in the file manager (7-Zip)."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-7z"
 category = "Files"
+publisher = "7-Zip"
 core = ">=0.16.0"
 families = ["debian", "rhel"]
 order = 62

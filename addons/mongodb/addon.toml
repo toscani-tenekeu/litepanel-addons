@@ -1,10 +1,12 @@
 id = "mongodb"
 name = "MongoDB"
-version = "1.0.0"
+version = "1.0.1"
 description = "MongoDB document databases. Each account creates its own databases, each with its own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mongodb"
 category = "Databases"
+logo = "mongodb"
+publisher = "MongoDB, Inc."
 core = ">=0.4.0"
 families = ["debian", "rhel"]
 order = 18
@@ -36,6 +38,7 @@ help = "0 means no limit."
 [[resources]]
 id = "mongodatabases"
 label = "MongoDB"
+logo = "mongodb"
 icon = "database"
 description = "MongoDB databases. Connect with the connection string shown when you create one: host 127.0.0.1, port 27017, the database name, its user and password."
 list = "pages/list.sh"

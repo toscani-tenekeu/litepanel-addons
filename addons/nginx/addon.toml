@@ -1,10 +1,12 @@
 id = "nginx"
 name = "nginx web server"
-version = "1.1.2"
+version = "1.1.3"
 description = "Serves a website for every domain and subdomain you add. Needed by PHP and SSL."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nginx"
 category = "Web"
+logo = "nginx"
+publisher = "F5 / NGINX"
 core = ">=0.3.0"
 families = ["debian", "rhel"]
 order = 10

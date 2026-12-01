@@ -1,10 +1,12 @@
 id = "mariadb"
 name = "MariaDB"
-version = "1.0.4"
+version = "1.0.5"
 description = "MySQL-compatible databases. Each account creates its own databases, each with its own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mariadb"
 category = "Databases"
+logo = "mariadb"
+publisher = "MariaDB Foundation"
 core = ">=0.4.0"
 families = ["debian", "rhel"]
 order = 15
@@ -59,6 +61,7 @@ script = "actions/status.sh"
 [[resources]]
 id = "databases"
 label = "MariaDB"
+logo = "mariadb"
 icon = "database"
 description = "MariaDB (MySQL-compatible). Connect with host localhost, the database name, and its user. Each database has its own user and password. With the phpMyAdmin addon, manage them in the browser."
 list = "pages/list.sh"

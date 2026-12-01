@@ -1,6 +1,6 @@
 id = "apps"
 name = "One-click apps"
-version = "1.1.0"
+version = "1.1.1"
 description = "Lets accounts install WordPress, Joomla, Nextcloud, phpBB or Grav on any of their domains in one step, with its own database."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/apps"
@@ -31,7 +31,7 @@ create_label = "Install an app"
 delete = "pages/remove.sh"
 delete_confirm = "Remove this app? Its files and its database are deleted. This cannot be undone."
 columns = [
-  { key = "app", label = "App" },
+  { key = "app", label = "App", logo = true },
   { key = "url", label = "Address" },
   { key = "version", label = "Version" },
   { key = "database", label = "Database" },

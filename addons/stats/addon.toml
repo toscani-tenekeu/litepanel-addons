@@ -1,10 +1,11 @@
 id = "stats"
 name = "Visitor statistics"
-version = "1.0.0"
+version = "1.0.1"
 description = "Visitors, page views and data used by each website, from its web server logs (last 30 days), plus a full GoAccess report on request. Nothing is added to the websites and no visitor data leaves the server."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/stats"
 category = "Monitoring"
+publisher = "GoAccess"
 core = ">=0.13.0"
 families = ["debian", "rhel"]
 requires = ["nginx"]
