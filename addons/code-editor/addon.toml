@@ -1,0 +1,22 @@
+id = "code-editor"
+name = "Code editor"
+version = "1.0.0"
+description = "Edit files in the file manager with syntax highlighting for about 25 languages, search and replace, and a preview for Markdown and HTML."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/code-editor"
+category = "Files"
+core = ">=0.16.0"
+families = ["debian", "rhel"]
+order = 65
+provides = ["files:code"]
+permissions = [
+  "Nothing is installed on the server: the editor runs in the browser",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"Code editor" = "Éditeur de code"
+"Edit files in the file manager with syntax highlighting for about 25 languages, search and replace, and a preview for Markdown and HTML." = "Modifier les fichiers dans le gestionnaire de fichiers avec la coloration syntaxique d'environ 25 langages, la recherche et le remplacement, et un aperçu pour Markdown et HTML."

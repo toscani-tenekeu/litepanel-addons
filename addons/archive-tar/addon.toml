@@ -1,0 +1,22 @@
+id = "archive-tar"
+name = "TAR archives"
+version = "1.0.0"
+description = "Create and open .tar, .tar.gz, .tgz, .tar.xz and .tar.bz2 archives in the file manager, and single .gz files."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-tar"
+category = "Files"
+core = ">=0.16.0"
+families = ["debian", "rhel"]
+order = 61
+provides = ["files:tar"]
+permissions = [
+  "Installs tar, gzip, xz and bzip2 when missing",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"TAR archives" = "Archives TAR"
+"Create and open .tar, .tar.gz, .tgz, .tar.xz and .tar.bz2 archives in the file manager, and single .gz files." = "Créer et ouvrir des archives .tar, .tar.gz, .tgz, .tar.xz et .tar.bz2 dans le gestionnaire de fichiers, et les fichiers .gz seuls."

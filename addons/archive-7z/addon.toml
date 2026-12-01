@@ -1,0 +1,22 @@
+id = "archive-7z"
+name = "7-Zip and RAR archives"
+version = "1.0.0"
+description = "Create .7z archives and open .7z and .rar archives in the file manager (7-Zip)."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-7z"
+category = "Files"
+core = ">=0.16.0"
+families = ["debian", "rhel"]
+order = 62
+provides = ["files:7z", "files:rar"]
+permissions = [
+  "Installs 7-Zip (7zip, or p7zip on older systems; from EPEL on AlmaLinux and Rocky)",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"7-Zip and RAR archives" = "Archives 7-Zip et RAR"
+"Create .7z archives and open .7z and .rar archives in the file manager (7-Zip)." = "Créer des archives .7z et ouvrir les archives .7z et .rar dans le gestionnaire de fichiers (7-Zip)."
