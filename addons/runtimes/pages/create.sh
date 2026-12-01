@@ -12,14 +12,27 @@ if [ "$max" -gt 0 ] && [ "$(apps_of "$u" | grep -c . || true)" -ge "$max" ]; the
 folder="${LP_INPUT_FOLDER:-}"; folder="${folder#/}"; folder="${folder%/}"; [ -n "$folder" ] || folder="apps/$n"
 [[ "$folder" =~ ^[A-Za-z0-9._/-]{1,200}$ ]] && [[ "/$folder/" != *"/../"* ]] && [[ "/$folder/" != *"/./"* ]] || { echo "Use a folder inside your home, like apps/myapp." >&2; exit 1; }
 cmd="${LP_INPUT_COMMAND:-}"
-if [ -z "$cmd" ]; then if [ "$(rt_kind "$rt")" = python ]; then cmd="python app.py"; else cmd="npm start"; fi; fi
 ensure_runtime "$rt" >/dev/null || exit 1
 port=$(free_port) || { echo "No free port for a new app." >&2; exit 1; }
 dir="/home/$u/$folder"
 # The folder belongs to the account; create it (and parents) as the account.
 as_user "$u" mkdir -p "$dir"
 if [ -z "$(ls -A "$dir")" ]; then
-  if [ "$(rt_kind "$rt")" = python ]; then
+  if [ "$(rt_kind "$rt")" = ruby ]; then
+    as_user "$u" tee "$dir/Gemfile" >/dev/null <<'GEMS'
+# A starter app from litePanel. Add your gems here, then use Install dependencies.
+source "https://rubygems.org"
+gem "rack"
+gem "puma"
+GEMS
+    as_user "$u" tee "$dir/config.ru" >/dev/null <<'RB'
+# A starter app from litePanel. Replace it with your own (Rack, Sinatra, Rails...).
+run ->(env) {
+  [200, { "content-type" => "text/html; charset=utf-8" },
+   ["<!doctype html><title>It works</title><h1>Your Ruby app is running</h1><p>Edit config.ru, then restart the app from litePanel.</p>"]]
+}
+RB
+  elif [ "$(rt_kind "$rt")" = python ]; then
     as_user "$u" tee "$dir/app.py" >/dev/null <<'PY'
 # A starter app from litePanel. Replace it with your own; listen on the PORT variable.
 import os
@@ -44,6 +57,13 @@ http.createServer((req, res) => {
 }).listen(process.env.PORT, '127.0.0.1')
 JS
   fi
+fi
+if [ -z "$cmd" ]; then
+  case "$(rt_kind "$rt")" in
+    python) cmd="python app.py" ;;
+    ruby) if [ -f "$dir/config.ru" ]; then cmd='bundle exec puma -b tcp://127.0.0.1:$PORT'; else cmd="ruby app.rb"; fi ;;
+    *) cmd="npm start" ;;
+  esac
 fi
 printf 'domain=%s\nruntime=%s\nfolder=%s\nport=%s\ncommand=%s\n' "$d" "$rt" "$folder" "$port" "$cmd" > "$APPS/$u/$n"
 install_deps "$u" "$n" >/dev/null 2>&1 || true

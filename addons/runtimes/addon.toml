@@ -1,12 +1,12 @@
 id = "runtimes"
-name = "Node.js and Python apps"
-version = "1.2.0"
-description = "Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it."
+name = "Node.js, Python and Ruby apps"
+version = "1.3.0"
+description = "Accounts run their own Node.js, Python and Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/runtimes"
 category = "Web"
 logo = "nodedotjs"
-publisher = "OpenJS Foundation, Python Software Foundation"
+publisher = "OpenJS Foundation, Python Software Foundation, Ruby core team"
 core = ">=0.10.0"
 families = ["debian", "rhel"]
 requires = ["nginx"]
@@ -14,6 +14,7 @@ order = 25
 permissions = [
   "Installs Node.js (official builds from nodejs.org, checked against their SHA-256) in /opt/litepanel/node",
   "Installs Python 3 with venv and pip from the system packages",
+  "Installs Ruby with Bundler and a C compiler from the system packages, and other Ruby versions (prebuilt rv-ruby releases, checked against their SHA-256) in /opt/litepanel/ruby",
   "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
   "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)",
 ]
@@ -42,6 +43,13 @@ label = "Python versions"
 type = "text"
 default = "3.13 3.14 3.12"
 help = "Versions accounts can choose from (3.11 to 3.15), separated by spaces. The first is the default. They come from python-build-standalone, checked against their SHA-256, and install the first time an app uses them."
+
+[[settings]]
+key = "ruby_versions"
+label = "Ruby versions"
+type = "text"
+default = "system 4.0 3.4 3.3"
+help = "Versions accounts can choose from (system, 3.2 to 4.0), separated by spaces. The first is the default. \"system\" is the distribution's Ruby; the others are prebuilt rubies from rv-ruby, checked against their SHA-256, that install the first time an app uses them. Prebuilt rubies need glibc 2.39 or later (Ubuntu 24.04+, Debian 13, EL 10); older systems offer the system Ruby only."
 
 [[settings]]
 key = "max_apps"
@@ -235,9 +243,101 @@ id = "logs"
 label = "Logs"
 script = "pages/logs.sh"
 
+
+[[resources]]
+id = "ruby"
+label = "Ruby"
+logo = "ruby"
+icon = "terminal"
+description = "Run a Ruby app on one of your domains. It listens on the port in the PORT variable; visitors of the domain reach it, with HTTPS when the domain has a certificate. An empty folder gets a small starter app."
+list = "pages/list-ruby.sh"
+create = "pages/create.sh"
+create_label = "New app"
+delete = "pages/delete.sh"
+delete_confirm = "Stop and remove this app? Its files stay in your folder, and the domain shows your website files again."
+columns = [
+  { key = "name", label = "App" },
+  { key = "domain", label = "Domain" },
+  { key = "runtime", label = "Version", logo = true },
+  { key = "folder", label = "Folder" },
+  { key = "command", label = "Start command" },
+  { key = "status", label = "Status" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 30
+help = "Lowercase letters, digits and -."
+
+[[resources.fields]]
+key = "domain"
+label = "Domain"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "runtime"
+label = "Version"
+type = "select"
+options = ["Ruby (system)", "Ruby 4.0", "Ruby 3.4", "Ruby 3.3", "Ruby 3.2"]
+default = "Ruby (system)"
+help = "The server offers some of these; the others are refused with the list of what is offered."
+required = true
+
+[[resources.fields]]
+key = "folder"
+label = "Folder"
+type = "text"
+max_length = 200
+help = "In your home, for example apps/myapp. Leave empty for apps/<name>."
+
+[[resources.fields]]
+key = "command"
+label = "Start command"
+type = "text"
+max_length = 300
+help = "Leave empty for \"bundle exec puma\" when the folder has a config.ru, else \"ruby app.rb\"."
+
+[[resources.row_actions]]
+id = "version"
+label = "Change version"
+script = "pages/version.sh"
+confirm = "The app stops, its gems are installed again for the new version, then it starts."
+
+[[resources.row_actions.fields]]
+key = "version"
+label = "Version"
+type = "select"
+options = ["Ruby (system)", "Ruby 4.0", "Ruby 3.4", "Ruby 3.3", "Ruby 3.2"]
+default = "Ruby (system)"
+
+[[resources.row_actions]]
+id = "restart"
+label = "Restart"
+script = "pages/restart.sh"
+
+[[resources.row_actions]]
+id = "stop"
+label = "Stop"
+script = "pages/stop.sh"
+
+[[resources.row_actions]]
+id = "deps"
+label = "Install dependencies"
+script = "pages/deps.sh"
+confirm = "Run bundle install in the app's folder (gems go to vendor/bundle), then restart it?"
+
+[[resources.row_actions]]
+id = "logs"
+label = "Logs"
+script = "pages/logs.sh"
+
 [translations.fr]
-"Node.js and Python apps" = "Applications Node.js et Python"
-"Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it." = "Les comptes font tourner leurs propres applications Node.js et Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site."
+"Node.js, Python and Ruby apps" = "Applications Node.js, Python et Ruby"
+"Accounts run their own Node.js, Python and Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it." = "Les comptes font tourner leurs propres applications Node.js, Python et Ruby sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site."
 "Node.js versions" = "Versions de Node.js"
 "Major versions accounts can choose from, separated by spaces. The first is the default." = "Versions majeures proposées aux comptes, séparées par des espaces. La première est celle par défaut."
 "Apps per account" = "Applications par compte"
@@ -284,3 +384,15 @@ script = "pages/logs.sh"
 "Run a Python app on one of your domains. It listens on the port in the PORT variable; visitors of the domain reach it, with HTTPS when the domain has a certificate. An empty folder gets a small starter app." = "Faites tourner une app Python sur l'un de vos domaines. Elle écoute sur le port de la variable PORT ; les visiteurs du domaine y arrivent, en HTTPS quand le domaine a un certificat. Un dossier vide reçoit une petite app de départ."
 "Leave empty for \"npm start\"." = "Laissez vide pour « npm start »."
 "Leave empty for \"python app.py\"." = "Laissez vide pour « python app.py »."
+"Ruby" = "Ruby"
+"Ruby versions" = "Versions de Ruby"
+"Versions accounts can choose from (system, 3.2 to 4.0), separated by spaces. The first is the default. \"system\" is the distribution's Ruby; the others are prebuilt rubies from rv-ruby, checked against their SHA-256, that install the first time an app uses them. Prebuilt rubies need glibc 2.39 or later (Ubuntu 24.04+, Debian 13, EL 10); older systems offer the system Ruby only." = "Versions proposées aux comptes (system, 3.2 à 4.0), séparées par des espaces. La première est celle par défaut. « system » est le Ruby de la distribution ; les autres sont des Ruby précompilés de rv-ruby, vérifiés par leur SHA-256, qui s'installent la première fois qu'une app les utilise. Les Ruby précompilés demandent la glibc 2.39 ou plus récente (Ubuntu 24.04+, Debian 13, EL 10) ; les systèmes plus anciens ne proposent que le Ruby du système."
+"Run a Ruby app on one of your domains. It listens on the port in the PORT variable; visitors of the domain reach it, with HTTPS when the domain has a certificate. An empty folder gets a small starter app." = "Faites tourner une app Ruby sur l'un de vos domaines. Elle écoute sur le port de la variable PORT ; les visiteurs du domaine y arrivent, en HTTPS quand le domaine a un certificat. Un dossier vide reçoit une petite app de départ."
+"Leave empty for \"bundle exec puma\" when the folder has a config.ru, else \"ruby app.rb\"." = "Laissez vide pour « bundle exec puma » quand le dossier a un config.ru, sinon « ruby app.rb »."
+"Run bundle install in the app's folder (gems go to vendor/bundle), then restart it?" = "Lancer bundle install dans le dossier de l'app (les gems vont dans vendor/bundle), puis la redémarrer ?"
+"The app stops, its gems are installed again for the new version, then it starts." = "L'app s'arrête, ses gems sont réinstallées pour la nouvelle version, puis elle redémarre."
+"Ruby (system)" = "Ruby (système)"
+"Ruby {0} does not run on this system (it needs glibc 2.39 or later)." = "Ruby {0} ne fonctionne pas sur ce système (il demande la glibc 2.39 ou plus récente)."
+"App {0} is set up on {1} with {2} (folder {3}, port {4})." = "L'application {0} est installée sur {1} avec {2} (dossier {3}, port {4})."
+"{0} now runs on {1}. Its packages were installed again." = "{0} tourne maintenant avec {1}. Ses paquets ont été réinstallés."
+"Ruby {0} is not offered on this server. Choose one of: {1}" = "Ruby {0} n'est pas proposé sur ce serveur. Choisissez parmi : {1}"

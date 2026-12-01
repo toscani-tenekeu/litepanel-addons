@@ -11,4 +11,7 @@ else
   apt-get install -y -qq python3 python3-venv python3-pip >/dev/null
 fi
 install_python "$(default_py)" || echo "Python $(default_py) could not be installed now; it is tried again when an app needs it."
-echo "Node.js offered: $(node_versions)(default $(default_node)). Python offered: $(py_versions)(default $(default_py))."
+# Ruby: the distribution's Ruby now when it is offered; prebuilt versions the first time an app uses them.
+case " $(ruby_versions) " in *" system "*) install_system_ruby || echo "The system Ruby could not be installed now; it is tried again when an app needs it." ;; esac
+[ "$(default_ruby)" = system ] || install_ruby "$(default_ruby)" || echo "Ruby $(default_ruby) could not be installed now; it is tried again when an app needs it."
+echo "Node.js offered: $(node_versions)(default $(default_node)). Python offered: $(py_versions)(default $(default_py)). Ruby offered: $(ruby_versions)(default $(default_ruby))."
