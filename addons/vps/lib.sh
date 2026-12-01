@@ -20,4 +20,6 @@ next_port() {
 background() {
   local unit=$1; shift
   systemd-run --quiet --unit="$unit" --collect "$@"
+  # Shows in the account's tasks, where it can be stopped.
+  litepanel task register --user "${LP_USER:-admin}" --title "Creating server ${unit#lp-vps-}" --unit "$unit" >/dev/null 2>&1 || true
 }

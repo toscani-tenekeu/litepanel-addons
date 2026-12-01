@@ -1,11 +1,11 @@
 id = "backups"
 name = "Backups"
-version = "2.0.0"
+version = "2.0.1"
 description = "Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backups"
 category = "Backups"
-core = ">=0.17.0"
+core = ">=0.19.0"
 families = ["debian", "rhel"]
 order = 69
 permissions = [
