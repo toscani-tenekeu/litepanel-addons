@@ -1011,7 +1011,7 @@
       "author": "litePanel",
       "category": "Web",
       "core": ">=0.10.0",
-      "description": "Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.",
+      "description": "Accounts run their own Node.js, Python and Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.",
       "families": [
         "debian",
         "rhel"
@@ -1019,27 +1019,28 @@
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/runtimes",
       "id": "runtimes",
       "logo": "nodedotjs",
-      "name": "Node.js and Python apps",
+      "name": "Node.js, Python and Ruby apps",
       "permissions": [
         "Installs Node.js (official builds from nodejs.org, checked against their SHA-256) in /opt/litepanel/node",
         "Installs Python 3 with venv and pip from the system packages",
+        "Installs Ruby with Bundler and a C compiler from the system packages, and other Ruby versions (prebuilt rv-ruby releases, checked against their SHA-256) in /opt/litepanel/ruby",
         "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
         "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)"
       ],
-      "publisher": "OpenJS Foundation, Python Software Foundation",
+      "publisher": "OpenJS Foundation, Python Software Foundation, Ruby core team",
       "requires": [
         "nginx"
       ],
-      "sha256": "34b1ab7d56e2d69e15e9e2569210ba97f4cba421d7740d08380164e7ad2e9da4",
-      "size": 9175,
+      "sha256": "a47a838344240b06479c18381aa8cbb43b4b6bca1ba9b6f2f9c828cdf1f7a926",
+      "size": 11789,
       "translations": {
         "fr": {
-          "Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js et Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
-          "Node.js and Python apps": "Applications Node.js et Python"
+          "Accounts run their own Node.js, Python and Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js, Python et Ruby sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
+          "Node.js, Python and Ruby apps": "Applications Node.js, Python et Ruby"
         }
       },
-      "url": "dist/runtimes-1.2.0.tar.gz",
-      "version": "1.2.0"
+      "url": "dist/runtimes-1.3.0.tar.gz",
+      "version": "1.3.0"
     },
     {
       "author": "litePanel",
@@ -1264,7 +1265,7 @@
     {
       "author": "litePanel",
       "category": "Containers",
-      "core": ">=0.19.0",
+      "core": ">=0.20.0",
       "description": "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.",
       "families": [
         "debian",
@@ -1281,8 +1282,8 @@
       ],
       "publisher": "Linux Containers (Incus)",
       "requires": [],
-      "sha256": "b2b783242a00e670b3d4fa0ad1b85f10d2b1505d52733758e504e2eb8c7f4e61",
-      "size": 6535,
+      "sha256": "193e2fc8cba35ea1cfad00f70ab657b2b3213bf964d325059634e9021e70e808",
+      "size": 6893,
       "translations": {
         "fr": {
           "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.": "Les comptes font tourner leurs propres serveurs Linux sous forme de conteneurs système Incus : Ubuntu, Debian ou AlmaLinux, chacun avec un accès root en SSH et ses propres limites de CPU et de mémoire.",
@@ -1293,8 +1294,8 @@
           "VPS (containers)": "VPS (conteneurs)"
         }
       },
-      "url": "dist/vps-1.0.4.tar.gz",
-      "version": "1.0.4"
+      "url": "dist/vps-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -1335,6 +1336,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796156808,
+  "generated": 1796158037,
   "version": 1
 }
