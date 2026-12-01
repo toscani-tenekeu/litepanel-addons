@@ -1,0 +1,22 @@
+id = "disk-images"
+name = "Disk images"
+version = "1.0.0"
+description = "Browse ISO and IMG disk images in the file manager and extract files from them, without mounting anything."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/disk-images"
+category = "Files"
+core = ">=0.16.0"
+families = ["debian", "rhel"]
+order = 63
+provides = ["files:disk"]
+permissions = [
+  "Installs 7-Zip to read the images (nothing is mounted)",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"Disk images" = "Images disque"
+"Browse ISO and IMG disk images in the file manager and extract files from them, without mounting anything." = "Parcourir les images disque ISO et IMG dans le gestionnaire de fichiers et en extraire des fichiers, sans rien monter."

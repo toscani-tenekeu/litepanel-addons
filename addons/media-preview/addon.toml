@@ -1,0 +1,22 @@
+id = "media-preview"
+name = "Media preview"
+version = "1.0.0"
+description = "Look at images, play video and audio, and read PDFs right in the file manager, with image thumbnails in the large icons layout."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/media-preview"
+category = "Files"
+core = ">=0.16.0"
+families = ["debian", "rhel"]
+order = 64
+provides = ["files:media"]
+permissions = [
+  "Lets the file manager show files in the browser (served sandboxed: an uploaded page can never run inside the panel)",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"Media preview" = "Aperçu des médias"
+"Look at images, play video and audio, and read PDFs right in the file manager, with image thumbnails in the large icons layout." = "Voir les images, lire les vidéos et l'audio et les PDF directement dans le gestionnaire de fichiers, avec des miniatures en grandes icônes."

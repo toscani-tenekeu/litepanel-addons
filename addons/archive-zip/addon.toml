@@ -1,0 +1,22 @@
+id = "archive-zip"
+name = "ZIP archives"
+version = "1.0.0"
+description = "Create and open .zip archives in the file manager: compress, browse the contents, extract all or only some files."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-zip"
+category = "Files"
+core = ">=0.16.0"
+families = ["debian", "rhel"]
+order = 60
+provides = ["files:zip"]
+permissions = [
+  "Installs zip and unzip",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[translations.fr]
+"ZIP archives" = "Archives ZIP"
+"Create and open .zip archives in the file manager: compress, browse the contents, extract all or only some files." = "Créer et ouvrir des archives .zip dans le gestionnaire de fichiers : compresser, parcourir le contenu, tout extraire ou seulement certains fichiers."
