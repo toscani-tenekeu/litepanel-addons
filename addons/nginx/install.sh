@@ -20,7 +20,7 @@ while read -r name kind parent user status; do
   if [ "$kind" = alias ]; then
     install -d -m 700 "$ALIASES/$parent"; : > "$ALIASES/$parent/$name"
   else
-    echo "$user $kind" > "$REG/$name"; make_site_dir "$name" "$user"
+    echo "$user $kind" > "$REG/$name"; make_site_dir "$name" "$user" "$kind"
   fi
   if [ "$status" = suspended ]; then : > "$SUSP/$user"; fi
 done < <(litepanel domains)
