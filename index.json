@@ -148,8 +148,8 @@
         "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page"
       ],
       "requires": [],
-      "sha256": "a502f03970cf8d81be5cee5aa3556a60cbd26de0f367e0be7af544abfbf59a3c",
-      "size": 7541,
+      "sha256": "d37ff52758ef52ddf3f432f1f363ab80b9bc416ad0a89ad95f1373d13964acd4",
+      "size": 7628,
       "translations": {
         "fr": {
           "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page": "Répond au DNS sur le port 53 des adresses de ce serveur : autorisez TCP et UDP 53 sur la page Pare-feu",
@@ -160,8 +160,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/dns-1.0.4.tar.gz",
-      "version": "1.0.4"
+      "url": "dist/dns-1.0.5.tar.gz",
+      "version": "1.0.5"
     },
     {
       "author": "litePanel",
@@ -226,6 +226,35 @@
       },
       "url": "dist/fail2ban-1.0.1.tar.gz",
       "version": "1.0.1"
+    },
+    {
+      "author": "litePanel",
+      "category": "Files",
+      "core": ">=0.13.0",
+      "description": "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ftp",
+      "id": "ftp",
+      "name": "FTP accounts",
+      "permissions": [
+        "Installs Pure-FTPd (from EPEL on AlmaLinux and Rocky) with its own user list: Linux passwords cannot sign in to FTP",
+        "Uses the panel's certificate for TLS (a self-signed one until the panel has HTTPS)",
+        "Listens on port 21 and a passive port range: open them on the Firewall page"
+      ],
+      "requires": [],
+      "sha256": "4452f8a1c4d133d35323a391dd2f8d293ac234cab58d957f6a7b2072c43fc461",
+      "size": 4883,
+      "translations": {
+        "fr": {
+          "FTP accounts": "Comptes FTP",
+          "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice.": "Des comptes FTP pour les comptes d'hébergement (Pure-FTPd) : chacun ouvre un dossier choisi du compte, chiffré avec TLS. Pour les personnes et outils qui ont besoin de FTP ; SFTP reste le choix le plus sûr."
+        }
+      },
+      "url": "dist/ftp-1.0.0.tar.gz",
+      "version": "1.0.0"
     },
     {
       "author": "litePanel",
@@ -407,8 +436,8 @@
         "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
       ],
       "requires": [],
-      "sha256": "384188b07de76af005dc70b8d397e644c1159b6a94bfa51050b22ab8fc4a5a73",
-      "size": 8831,
+      "sha256": "409523893493792485968971ecb294a72c82b97c82252b8ef9ae2d9be0c77ef4",
+      "size": 9049,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -420,8 +449,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.1.1.tar.gz",
-      "version": "1.1.1"
+      "url": "dist/nginx-1.1.2.tar.gz",
+      "version": "1.1.2"
     },
     {
       "author": "litePanel",
@@ -688,6 +717,37 @@
     },
     {
       "author": "litePanel",
+      "category": "Monitoring",
+      "core": ">=0.13.0",
+      "description": "Visitors, page views and data used by each website, from its web server logs (last 30 days), plus a full GoAccess report on request. Nothing is added to the websites and no visitor data leaves the server.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/stats",
+      "id": "stats",
+      "name": "Visitor statistics",
+      "permissions": [
+        "Reads the websites' nginx access logs (/var/log/nginx/litepanel)",
+        "Installs GoAccess the first time a full report is asked for",
+        "Saves full reports in the account's stats folder"
+      ],
+      "requires": [
+        "nginx"
+      ],
+      "sha256": "4baddfd50afe4dc0d3a138c26b279135ebdec5294ccd5620cab7b575c4d3b538",
+      "size": 3980,
+      "translations": {
+        "fr": {
+          "Visitor statistics": "Statistiques de visites",
+          "Visitors, page views and data used by each website, from its web server logs (last 30 days), plus a full GoAccess report on request. Nothing is added to the websites and no visitor data leaves the server.": "Visiteurs, pages vues et données de chaque site, depuis les journaux du serveur web (30 derniers jours), plus un rapport GoAccess complet à la demande. Rien n'est ajouté aux sites et aucune donnée de visiteur ne quitte le serveur."
+        }
+      },
+      "url": "dist/stats-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Containers",
       "core": ">=0.5.0",
       "description": "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.",
@@ -756,6 +816,6 @@
       "version": "1.0.4"
     }
   ],
-  "generated": 1796094918,
+  "generated": 1796096749,
   "version": 1
 }
