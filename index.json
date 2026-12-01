@@ -11,11 +11,13 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/alerts",
       "id": "alerts",
+      "logo": null,
       "name": "Alerts",
       "permissions": [
         "Adds a timer (litepanel-alerts.timer) that runs a short check every 5 minutes",
         "Sends alerts to the email, Telegram chat or web address you set"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "7deba50fae9cbe4f716ba3b8b77e7721a00bbf56df3f900585638bb8795acc0b",
       "size": 3945,
@@ -42,18 +44,20 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/apps",
       "id": "apps",
+      "logo": null,
       "name": "One-click apps",
       "permissions": [
         "Downloads WordPress from wordpress.org (checked against its published checksum)",
         "Creates a database for each install, named like the account's other databases"
       ],
+      "publisher": null,
       "requires": [
         "nginx",
         "php",
         "mariadb"
       ],
-      "sha256": "b522e9182e3499e51d002d6a9f8d4cfda24bcd3018568884c5e968d2325d8aa4",
-      "size": 8106,
+      "sha256": "48df022b6bbcde2e629ca2a0438452a7bd8a0dc8e5bbe4098e58a2b3b3e3df60",
+      "size": 8111,
       "translations": {
         "fr": {
           "Creates a database for each install, named like the account's other databases": "Crée une base de données pour chaque installation, nommée comme les autres bases du compte",
@@ -63,8 +67,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/apps-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/apps-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -77,21 +81,23 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-7z",
       "id": "archive-7z",
+      "logo": null,
       "name": "7-Zip and RAR archives",
       "permissions": [
         "Installs 7-Zip (7zip, or p7zip on older systems; from EPEL on AlmaLinux and Rocky)"
       ],
+      "publisher": "7-Zip",
       "requires": [],
-      "sha256": "b927fa63dacb198a6f357e8a87ea7999b6e9b444a7e69fe587b1ac1c60d29b0e",
-      "size": 974,
+      "sha256": "63a5196e5f569bfcbd090ef16b13a97920f090004a9594d6c3201bb963cad838",
+      "size": 984,
       "translations": {
         "fr": {
           "7-Zip and RAR archives": "Archives 7-Zip et RAR",
           "Create .7z archives and open .7z and .rar archives in the file manager (7-Zip).": "Créer des archives .7z et ouvrir les archives .7z et .rar dans le gestionnaire de fichiers (7-Zip)."
         }
       },
-      "url": "dist/archive-7z-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/archive-7z-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -104,10 +110,12 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-tar",
       "id": "archive-tar",
+      "logo": null,
       "name": "TAR archives",
       "permissions": [
         "Installs tar, gzip, xz and bzip2 when missing"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "8130fe090e90137bcd476001ed05481a3562b1c46d458d6425897051a7a72dae",
       "size": 807,
@@ -131,10 +139,12 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/archive-zip",
       "id": "archive-zip",
+      "logo": null,
       "name": "ZIP archives",
       "permissions": [
         "Installs zip and unzip"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "9f8c0925df55232daa0e3ee5e07ee3a0833d6da2ee4d1518fb226c47e43bd56e",
       "size": 832,
@@ -158,12 +168,14 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup",
       "id": "backup",
+      "logo": null,
       "name": "Backups",
       "permissions": [
         "Saves backups in /var/backups/litepanel (root only)",
         "Adds a daily timer (litepanel-backup.timer)",
         "With a remote server set, copies backups there over SFTP with its own SSH key"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "46e67b0bd738a0ac9d8b2d25bfad4defba6fddaa79fa731ed44ad96f64887ed2",
       "size": 7117,
@@ -191,10 +203,12 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-databases",
       "id": "backup-databases",
+      "logo": null,
       "name": "Backup: databases",
       "permissions": [
         "Dumps and restores databases named after the account (<account>_...) with the database servers' admin access"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "c9d2cb08cfeb279a000ec623eb5b6d08a552fc851e7855ff0489523517a4c385",
       "size": 2751,
@@ -218,10 +232,12 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-dns",
       "id": "backup-dns",
+      "logo": null,
       "name": "Backup: DNS zones",
       "permissions": [
         "Reads and writes the account's zones in the DNS addon (PowerDNS)"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "1850d8e48c6407c04555bc0d6cded3d74328a97417df62f9faba588160a4b7af",
       "size": 1723,
@@ -245,11 +261,13 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-files",
       "id": "backup-files",
+      "logo": null,
       "name": "Backup: website files",
       "permissions": [
         "Reads accounts' home folders as root to back them up",
         "Restores as the account's own user, so a restore can never write where the account could not"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "56f5bdbdcf84ed55f8c67da7502f44f2d817c5a1ab9fa94dc2f0073e2a083269",
       "size": 1654,
@@ -273,10 +291,12 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-mail",
       "id": "backup-mail",
+      "logo": null,
       "name": "Backup: email",
       "permissions": [
         "Reads the mail addon's records and the account's mail folders"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "9e696fe6f615926732bb46b237fead6d3eaf742e87f3033f44ca10e3e31a41c1",
       "size": 2346,
@@ -300,22 +320,24 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-remote",
       "id": "backup-remote",
+      "logo": "rclone",
       "name": "Backup: remote copy",
       "permissions": [
         "Installs rclone (from the system's packages; EPEL on AlmaLinux and Rocky)",
         "Sends backups to the storage you set, with the key or credentials you give"
       ],
+      "publisher": "rclone",
       "requires": [],
-      "sha256": "1521b751b20fe07687648ad13ec48624df6a41f2365fd8c5de0bc79c7dbb8803",
-      "size": 3135,
+      "sha256": "fe824d87c8be7e1b978b5f3408797821057fa3a5ff5232ad5251deab421a7a8d",
+      "size": 3148,
       "translations": {
         "fr": {
           "Backup: remote copy": "Sauvegarde : copie distante",
           "Copies every new backup to another place: a server over SFTP, or S3-compatible storage (Amazon S3, Backblaze B2, Wasabi, MinIO...). Brings back the latest whole-panel backup on a new server.": "Copie chaque nouvelle sauvegarde ailleurs : un serveur en SFTP, ou un stockage compatible S3 (Amazon S3, Backblaze B2, Wasabi, MinIO...). Ramène la dernière sauvegarde du panneau sur un nouveau serveur."
         }
       },
-      "url": "dist/backup-remote-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/backup-remote-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -328,12 +350,14 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backups",
       "id": "backups",
+      "logo": null,
       "name": "Backups",
       "permissions": [
         "Saves backups in /var/backups/litepanel (root only)",
         "Runs backups and restores in the background as their own systemd units, so they can be stopped",
         "Recreates deleted accounts from their backups (with their own passwords)"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "73354f4c36bb05918d2413e1e6af1f1ea31adfff0910d9d286963d42b11aaa34",
       "size": 11020,
@@ -357,21 +381,23 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/code-editor",
       "id": "code-editor",
+      "logo": null,
       "name": "Code editor",
       "permissions": [
         "Nothing is installed on the server: the editor runs in the browser"
       ],
+      "publisher": "CodeMirror",
       "requires": [],
-      "sha256": "3f686d2ac79379dfc66335928698673612b4fba49715a594200b31bc7fb24279",
-      "size": 763,
+      "sha256": "a327974b210cf6d8589b14fec5ed04edd808db2ab03ff64cecddeede5480b7d9",
+      "size": 775,
       "translations": {
         "fr": {
           "Code editor": "Éditeur de code",
           "Edit files in the file manager with syntax highlighting for about 25 languages, search and replace, and a preview for Markdown and HTML.": "Modifier les fichiers dans le gestionnaire de fichiers avec la coloration syntaxique d'environ 25 langages, la recherche et le remplacement, et un aperçu pour Markdown et HTML."
         }
       },
-      "url": "dist/code-editor-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/code-editor-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -384,11 +410,13 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/cron",
       "id": "cron",
+      "logo": null,
       "name": "Cron jobs",
       "permissions": [
         "Installs the cron service (cron or cronie)",
         "Edits each account's own crontab when the account owner asks"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "6d85dae928983d8811b58491ab46838e6b7701889740ad0c203c28ce7b98ad6d",
       "size": 3428,
@@ -415,10 +443,12 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/disk-images",
       "id": "disk-images",
+      "logo": null,
       "name": "Disk images",
       "permissions": [
         "Installs 7-Zip to read the images (nothing is mounted)"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "6473d055e3c163e96421b6bb7625391d09a6ed37a7b47efe579542abdc9dc6b2",
       "size": 973,
@@ -442,15 +472,17 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/dns",
       "id": "dns",
+      "logo": null,
       "name": "DNS server",
       "permissions": [
         "Installs PowerDNS with a SQLite database (from EPEL on AlmaLinux and Rocky)",
         "Replaces the PowerDNS config file (the original is kept as .orig)",
         "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page"
       ],
+      "publisher": "PowerDNS",
       "requires": [],
-      "sha256": "d37ff52758ef52ddf3f432f1f363ab80b9bc416ad0a89ad95f1373d13964acd4",
-      "size": 7628,
+      "sha256": "977488c1a47017a7075a50f4aa12a8bf6242dd99c778f6da4ccc69405bd892ab",
+      "size": 7644,
       "translations": {
         "fr": {
           "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page": "Répond au DNS sur le port 53 des adresses de ce serveur : autorisez TCP et UDP 53 sur la page Pare-feu",
@@ -461,8 +493,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/dns-1.0.5.tar.gz",
-      "version": "1.0.5"
+      "url": "dist/dns-1.0.6.tar.gz",
+      "version": "1.0.6"
     },
     {
       "author": "litePanel",
@@ -475,15 +507,17 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/docker",
       "id": "docker",
+      "logo": "docker",
       "name": "Docker",
       "permissions": [
         "Adds Docker's official package repository and installs Docker Engine and the Compose plugin",
         "Docker manages its own firewall rules: ports published by containers are reachable even if the litePanel firewall doesn't list them",
         "Keeps stacks in /opt/litepanel-stacks"
       ],
+      "publisher": "Docker, Inc.",
       "requires": [],
-      "sha256": "d265a6ff6d932d9291cf9e1ea7f7d5d417faf94e405611d0c420b1468c0b00b0",
-      "size": 3993,
+      "sha256": "180c54d3e041f1c3f89bb3f179920ea18fab2a8b51770594966b241c3e378f6c",
+      "size": 4011,
       "translations": {
         "fr": {
           "Adds Docker's official package repository and installs Docker Engine and the Compose plugin": "Ajoute le dépôt officiel de Docker et installe Docker Engine et le plugin Compose",
@@ -493,8 +527,8 @@
           "Keeps stacks in /opt/litepanel-stacks": "Garde les stacks dans /opt/litepanel-stacks"
         }
       },
-      "url": "dist/docker-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/docker-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -507,15 +541,17 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/fail2ban",
       "id": "fail2ban",
+      "logo": null,
       "name": "Fail2ban",
       "permissions": [
         "Installs the fail2ban package (from EPEL on AlmaLinux and Rocky)",
         "Writes /etc/fail2ban/jail.d/litepanel.local and filter.d/litepanel.conf",
         "Adds nftables rules that block banned IP addresses"
       ],
+      "publisher": "Fail2ban",
       "requires": [],
-      "sha256": "4443b885d3a692a34468f8e541489a49cc9beaebd208489f601d925b561b9bd6",
-      "size": 2646,
+      "sha256": "cea297c2e613c1e8ddf50edadf89057c21b893f9b4e472c649893eb5f26d7ee2",
+      "size": 2654,
       "translations": {
         "fr": {
           "Adds nftables rules that block banned IP addresses": "Ajoute des règles nftables qui bloquent les adresses IP bannies",
@@ -525,8 +561,8 @@
           "Writes /etc/fail2ban/jail.d/litepanel.local and filter.d/litepanel.conf": "Écrit /etc/fail2ban/jail.d/litepanel.local et filter.d/litepanel.conf"
         }
       },
-      "url": "dist/fail2ban-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/fail2ban-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -539,11 +575,13 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/firewall",
       "id": "firewall",
+      "logo": null,
       "name": "Firewall",
       "permissions": [
         "Installs nftables and loads litePanel's rules at boot",
         "Removing it takes litePanel's rules away: the server is then open"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "b1b99db7931e3c4d66f421b7df043cfe0fcba5f05a0fb9b09da4c2c0fa36c4f8",
       "size": 1354,
@@ -567,23 +605,25 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ftp",
       "id": "ftp",
+      "logo": null,
       "name": "FTP accounts",
       "permissions": [
         "Installs Pure-FTPd (from EPEL on AlmaLinux and Rocky) with its own user list: Linux passwords cannot sign in to FTP",
         "Uses the panel's certificate for TLS (a self-signed one until the panel has HTTPS)",
         "Listens on port 21 and a passive port range: open them on the Firewall page"
       ],
+      "publisher": "Pure-FTPd",
       "requires": [],
-      "sha256": "4452f8a1c4d133d35323a391dd2f8d293ac234cab58d957f6a7b2072c43fc461",
-      "size": 4883,
+      "sha256": "b3363a23402866988dcae1c90b6fe1efa593371e0474260299ea9c22cd6e4c52",
+      "size": 5226,
       "translations": {
         "fr": {
           "FTP accounts": "Comptes FTP",
           "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice.": "Des comptes FTP pour les comptes d'hébergement (Pure-FTPd) : chacun ouvre un dossier choisi du compte, chiffré avec TLS. Pour les personnes et outils qui ont besoin de FTP ; SFTP reste le choix le plus sûr."
         }
       },
-      "url": "dist/ftp-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/ftp-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -596,17 +636,19 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/git",
       "id": "git",
+      "logo": "git",
       "name": "Git deploy",
       "permissions": [
         "Installs git",
         "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories",
         "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account"
       ],
+      "publisher": "Git project",
       "requires": [
         "nginx"
       ],
-      "sha256": "66dd60446b3f7eb43de0050c8443dc6c1baee966d8d1c8c5ada5b6fb333d8e14",
-      "size": 4272,
+      "sha256": "de082dd4f2e7f14b64f50e58b49f4ebd2528648b5c7388dc4ad649614cd9137e",
+      "size": 4298,
       "translations": {
         "fr": {
           "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key.": "Les comptes mettent un dépôt Git sur l'un de leurs domaines, le mettent à jour en un clic, ou le laissent se mettre à jour toutes les 10 minutes. Les dépôts privés fonctionnent avec une clé de déploiement.",
@@ -616,8 +658,8 @@
           "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account": "Lance toutes les 10 minutes une mise à jour des dépôts qui le demandent, avec leur compte"
         }
       },
-      "url": "dist/git-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/git-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -630,15 +672,17 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mail",
       "id": "mail",
+      "logo": null,
       "name": "Mail",
       "permissions": [
         "Installs Postfix, Dovecot and OpenDKIM (on AlmaLinux and Rocky from EPEL, with the CRB repository turned on) and replaces their main settings",
         "Stores mail in /home/<user>/mail, owned by each account",
         "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page"
       ],
+      "publisher": "Postfix, Dovecot",
       "requires": [],
-      "sha256": "2bc52caafdfa819f670d4f57e35089ebedbd39d311832c96fcf4061fbe8b17f9",
-      "size": 14635,
+      "sha256": "63956ee00b32cb65ecaf3207e45dfcc41b3c4b9e6118bce747290723ba49e345",
+      "size": 14650,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
@@ -648,8 +692,8 @@
           "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte"
         }
       },
-      "url": "dist/mail-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/mail-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -662,14 +706,16 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/malware",
       "id": "malware",
+      "logo": null,
       "name": "Malware scan",
       "permissions": [
         "Installs ClamAV and keeps its signatures up to date (freshclam)",
         "Adds a weekly scan timer (litepanel-malware.timer); a scan uses about 1 GB of memory while it runs, at low priority"
       ],
+      "publisher": "ClamAV",
       "requires": [],
-      "sha256": "e25f237188c907c3c1ee0fca279f726d819753674bec86a1929e1c33fcd7222a",
-      "size": 4507,
+      "sha256": "3989e48ff44c34a86dca562844234831cb5e8330c4a214c7b3638c330e1facbd",
+      "size": 4521,
       "translations": {
         "fr": {
           "Adds a weekly scan timer (litepanel-malware.timer); a scan uses about 1 GB of memory while it runs, at low priority": "Ajoute un minuteur d'analyse hebdomadaire (litepanel-malware.timer) ; une analyse utilise environ 1 Go de mémoire pendant qu'elle tourne, en basse priorité",
@@ -679,8 +725,8 @@
           "Security": "Sécurité"
         }
       },
-      "url": "dist/malware-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/malware-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -693,15 +739,17 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mariadb",
       "id": "mariadb",
+      "logo": "mariadb",
       "name": "MariaDB",
       "permissions": [
         "Installs MariaDB, listening on this server only (127.0.0.1)",
         "Writes its settings to the MariaDB config folder (litepanel.cnf)",
         "Creates databases and users named <account>_<name>"
       ],
+      "publisher": "MariaDB Foundation",
       "requires": [],
-      "sha256": "d2d5db75ef193693e24744bb1e19eb44cf68f45dcbaadf00a2a62f67b7e3654f",
-      "size": 4751,
+      "sha256": "ba91e837b013f62e9ba5234d3ce6f740d97849db264416ef04115d057860dd0f",
+      "size": 4776,
       "translations": {
         "fr": {
           "Creates databases and users named <account>_<name>": "Crée des bases et des utilisateurs nommés <compte>_<nom>",
@@ -711,8 +759,8 @@
           "Writes its settings to the MariaDB config folder (litepanel.cnf)": "Écrit ses réglages dans le dossier de configuration de MariaDB (litepanel.cnf)"
         }
       },
-      "url": "dist/mariadb-1.0.4.tar.gz",
-      "version": "1.0.4"
+      "url": "dist/mariadb-1.0.5.tar.gz",
+      "version": "1.0.5"
     },
     {
       "author": "litePanel",
@@ -725,10 +773,12 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/media-preview",
       "id": "media-preview",
+      "logo": null,
       "name": "Media preview",
       "permissions": [
         "Lets the file manager show files in the browser (served sandboxed: an uploaded page can never run inside the panel)"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "4889a5cd89fab6db5b82147bb51585a6110b6c09a598c756997686c84cc6daa8",
       "size": 769,
@@ -752,15 +802,17 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mongodb",
       "id": "mongodb",
+      "logo": "mongodb",
       "name": "MongoDB",
       "permissions": [
         "Adds MongoDB's official package repository (repo.mongodb.org, signed) and installs MongoDB 8.0",
         "Listens on this server only (127.0.0.1), with sign-in required",
         "Creates databases and users named <account>_<name>"
       ],
+      "publisher": "MongoDB, Inc.",
       "requires": [],
-      "sha256": "2d8ecd54182a8923fbe3638932dedd4f097ed97a5470e714ae8bc24a9d639a9a",
-      "size": 4711,
+      "sha256": "1e00cca454c8660306b87c6093a12c19f69c6bce33dd7c0023c8e418f4447e16",
+      "size": 4729,
       "translations": {
         "fr": {
           "Adds MongoDB's official package repository (repo.mongodb.org, signed) and installs MongoDB 8.0": "Ajoute le dépôt officiel de MongoDB (repo.mongodb.org, signé) et installe MongoDB 8.0",
@@ -770,8 +822,8 @@
           "MongoDB document databases. Each account creates its own databases, each with its own user.": "Bases de documents MongoDB. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
         }
       },
-      "url": "dist/mongodb-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/mongodb-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -784,6 +836,7 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nginx",
       "id": "nginx",
+      "logo": "nginx",
       "name": "nginx web server",
       "permissions": [
         "Installs nginx",
@@ -791,9 +844,10 @@
         "Creates each site's folder at /home/<user>/sites/<domain>/public",
         "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
       ],
+      "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "409523893493792485968971ecb294a72c82b97c82252b8ef9ae2d9be0c77ef4",
-      "size": 9049,
+      "sha256": "61848301b4c5732cdc4a56a8e1f241ae1fea168dc881d8cba4460718cb8620f5",
+      "size": 9066,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -805,8 +859,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.1.2.tar.gz",
-      "version": "1.1.2"
+      "url": "dist/nginx-1.1.3.tar.gz",
+      "version": "1.1.3"
     },
     {
       "author": "litePanel",
@@ -819,6 +873,7 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php",
       "id": "php",
+      "logo": "php",
       "name": "PHP",
       "permissions": [
         "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
@@ -826,11 +881,12 @@
         "Writes nginx snippets to /etc/nginx/litepanel/php",
         "On Ubuntu and Debian, when an account picks another PHP version, adds Ondřej Surý's PHP repository (ppa:ondrej/php or packages.sury.org) and installs that version; the server's own PHP stays the default"
       ],
+      "publisher": "The PHP Group",
       "requires": [
         "nginx"
       ],
-      "sha256": "0735be91308914f9af0c69d06fb7707fa25e3970383d7530681763d960579bb5",
-      "size": 6594,
+      "sha256": "d27ddddb936e22662224ec80ad3644164b009bf951e1a93709e0304457d35533",
+      "size": 6616,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
@@ -840,8 +896,8 @@
           "Writes nginx snippets to /etc/nginx/litepanel/php": "Écrit des extraits nginx dans /etc/nginx/litepanel/php"
         }
       },
-      "url": "dist/php-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/php-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -854,6 +910,7 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/phpmyadmin",
       "id": "phpmyadmin",
+      "logo": "phpmyadmin",
       "name": "phpMyAdmin",
       "permissions": [
         "Downloads phpMyAdmin from phpmyadmin.net (checked against its SHA-256) to /var/lib/litepanel-pma",
@@ -861,13 +918,14 @@
         "Serves it at https://<this server's hostname>/phpmyadmin/ (/etc/nginx/conf.d/litepanel-phpmyadmin.conf)",
         "Signing in as the MariaDB root user is not allowed"
       ],
+      "publisher": "phpMyAdmin project",
       "requires": [
         "nginx",
         "php",
         "mariadb"
       ],
-      "sha256": "c94a13f059d73333a740f29350cc4247f9f0be60ba2f168609ad30d96f24f912",
-      "size": 4534,
+      "sha256": "32a1c0de9f22ec6d73739763ef2edd4714a9bfae3a49e8999230c982c2c82068",
+      "size": 4557,
       "translations": {
         "fr": {
           "Databases": "Bases de données",
@@ -878,8 +936,8 @@
           "Signing in as the MariaDB root user is not allowed": "La connexion avec l'utilisateur root de MariaDB est interdite"
         }
       },
-      "url": "dist/phpmyadmin-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/phpmyadmin-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -892,15 +950,17 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/postgresql",
       "id": "postgresql",
+      "logo": "postgresql",
       "name": "PostgreSQL",
       "permissions": [
         "Installs PostgreSQL, listening on this server only (127.0.0.1)",
         "Creates databases and users (roles) named <account>_<name>",
         "Allows password sign-in from 127.0.0.1 (pg_hba.conf)"
       ],
+      "publisher": "PostgreSQL Global Development Group",
       "requires": [],
-      "sha256": "5b9ba4e09f95c55e9409e6c749d774846494091b5de0253ae7521dae6222afa6",
-      "size": 4389,
+      "sha256": "cad1fa7be06be94212f7b8c03b5a00875f2aabefb564205cc50c96b1ff413f74",
+      "size": 4424,
       "translations": {
         "fr": {
           "Allows password sign-in from 127.0.0.1 (pg_hba.conf)": "Autorise la connexion par mot de passe depuis 127.0.0.1 (pg_hba.conf)",
@@ -910,8 +970,8 @@
           "PostgreSQL databases. Each account creates its own databases, each with its own user.": "Bases de données PostgreSQL. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
         }
       },
-      "url": "dist/postgresql-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/postgresql-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -924,15 +984,17 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/redis",
       "id": "redis",
+      "logo": "redis",
       "name": "Redis",
       "permissions": [
         "Installs Redis, listening on this server only (127.0.0.1)",
         "Turns on Redis users (ACL): each account's user can only use keys that start with <account>:",
         "Writes its settings to /etc/redis (litepanel.conf and litepanel-users.acl)"
       ],
+      "publisher": "Redis Ltd.",
       "requires": [],
-      "sha256": "aa8f47bbf29e1b03ef871ff3c2d0e56b4dec31b2f2ac980a30094e3005d5e40c",
-      "size": 4057,
+      "sha256": "f9044f9be9f74b91d4721bdeff61fc41d91a43b627366794e23b3a1d9faabf80",
+      "size": 4081,
       "translations": {
         "fr": {
           "A Redis server for caching and queues. Each account gets its own Redis user, which can only use keys that start with its name.": "Un serveur Redis pour le cache et les files d'attente. Chaque compte a son propre utilisateur Redis, qui ne peut utiliser que les clés commençant par son nom.",
@@ -942,8 +1004,8 @@
           "Writes its settings to /etc/redis (litepanel.conf and litepanel-users.acl)": "Écrit ses réglages dans /etc/redis (litepanel.conf et litepanel-users.acl)"
         }
       },
-      "url": "dist/redis-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/redis-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -956,6 +1018,7 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/runtimes",
       "id": "runtimes",
+      "logo": "nodedotjs",
       "name": "Node.js and Python apps",
       "permissions": [
         "Installs Node.js (official builds from nodejs.org, checked against their SHA-256) in /opt/litepanel/node",
@@ -963,19 +1026,20 @@
         "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
         "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)"
       ],
+      "publisher": "OpenJS Foundation, Python Software Foundation",
       "requires": [
         "nginx"
       ],
-      "sha256": "866979195a8d9511bd07c33f828a7cebcceb420db02b1d22752560fa0982ec7a",
-      "size": 8801,
+      "sha256": "34b1ab7d56e2d69e15e9e2569210ba97f4cba421d7740d08380164e7ad2e9da4",
+      "size": 9175,
       "translations": {
         "fr": {
           "Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js et Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
           "Node.js and Python apps": "Applications Node.js et Python"
         }
       },
-      "url": "dist/runtimes-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/runtimes-1.2.0.tar.gz",
+      "version": "1.2.0"
     },
     {
       "author": "litePanel",
@@ -988,10 +1052,12 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/services",
       "id": "services",
+      "logo": null,
       "name": "Services",
       "permissions": [
         "Starts, stops and restarts systemd services, and reads their logs, when you ask"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "5da8b9febde32b5c8963cf6e9ee4d10470e1da676ba41823d930f73791c73049",
       "size": 661,
@@ -1015,11 +1081,13 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sftp",
       "id": "sftp",
+      "logo": null,
       "name": "SFTP access",
       "permissions": [
         "Adds /etc/ssh/sshd_config.d/40-litepanel-sftp.conf: hosting accounts get SFTP only (no shell, no tunnels)",
         "Sets account passwords and SSH keys when the account owner asks"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "21aacc0dadc509dd940406bf1a9f9d2caae9baa66c267b93dd40e6a051ac6b58",
       "size": 3609,
@@ -1046,13 +1114,15 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sqlite",
       "id": "sqlite",
+      "logo": "sqlite",
       "name": "SQLite",
       "permissions": [
         "Installs the sqlite3 tool, and the PHP SQLite driver when PHP is installed"
       ],
+      "publisher": "SQLite",
       "requires": [],
-      "sha256": "5eef0cdd59c5dfbb1e71edb64fedeb1424da6cfda1b8761f5ae0fb5e57353b39",
-      "size": 2493,
+      "sha256": "b87170ab872c9246e8b103241d1ccf2462f7335dec0942daa0c4e9861a6a8533",
+      "size": 2510,
       "translations": {
         "fr": {
           "Databases": "Bases de données",
@@ -1060,8 +1130,8 @@
           "SQLite: databases that are single files in an account's folder, with nothing running. Installs the sqlite3 tool and the PHP SQLite driver.": "SQLite : des bases qui sont de simples fichiers dans le dossier d'un compte, sans rien qui tourne. Installe l'outil sqlite3 et le pilote SQLite de PHP."
         }
       },
-      "url": "dist/sqlite-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/sqlite-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -1074,17 +1144,19 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ssl",
       "id": "ssl",
+      "logo": "letsencrypt",
       "name": "SSL certificates",
       "permissions": [
         "Asks Let's Encrypt for certificates (the domain must point to this server, port 80 open)",
         "Writes HTTPS snippets to /etc/nginx/litepanel/ssl",
         "Adds a daily renewal timer (litepanel-ssl-renew.timer)"
       ],
+      "publisher": "Let's Encrypt (ISRG)",
       "requires": [
         "nginx"
       ],
-      "sha256": "ab574596c9769e24cd3c6c73fdba2df4c423f0a30b4883908f44904cde6ed5fd",
-      "size": 5265,
+      "sha256": "784626e2af29e458ed32c8a51bcb081a263d110fe50b045f60e5565e55fe7032",
+      "size": 5301,
       "translations": {
         "fr": {
           "Adds a daily renewal timer (litepanel-ssl-renew.timer)": "Ajoute un minuteur de renouvellement quotidien (litepanel-ssl-renew.timer)",
@@ -1095,8 +1167,8 @@
           "Writes HTTPS snippets to /etc/nginx/litepanel/ssl": "Écrit des extraits HTTPS dans /etc/nginx/litepanel/ssl"
         }
       },
-      "url": "dist/ssl-1.0.5.tar.gz",
-      "version": "1.0.5"
+      "url": "dist/ssl-1.0.6.tar.gz",
+      "version": "1.0.6"
     },
     {
       "author": "litePanel",
@@ -1109,25 +1181,27 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/stats",
       "id": "stats",
+      "logo": null,
       "name": "Visitor statistics",
       "permissions": [
         "Reads the websites' nginx access logs (/var/log/nginx/litepanel)",
         "Installs GoAccess the first time a full report is asked for",
         "Saves full reports in the account's stats folder"
       ],
+      "publisher": "GoAccess",
       "requires": [
         "nginx"
       ],
-      "sha256": "4baddfd50afe4dc0d3a138c26b279135ebdec5294ccd5620cab7b575c4d3b538",
-      "size": 3980,
+      "sha256": "3fa019971687246fb36c1cdd6cbd787d5ab6c23a3bd21e8c545ca93b453e199b",
+      "size": 3992,
       "translations": {
         "fr": {
           "Visitor statistics": "Statistiques de visites",
           "Visitors, page views and data used by each website, from its web server logs (last 30 days), plus a full GoAccess report on request. Nothing is added to the websites and no visitor data leaves the server.": "Visiteurs, pages vues et données de chaque site, depuis les journaux du serveur web (30 derniers jours), plus un rapport GoAccess complet à la demande. Rien n'est ajouté aux sites et aucune donnée de visiteur ne quitte le serveur."
         }
       },
-      "url": "dist/stats-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/stats-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -1140,10 +1214,12 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/system-updates",
       "id": "system-updates",
+      "logo": null,
       "name": "System updates",
       "permissions": [
         "Runs the system's package manager (apt or dnf) when you check or install updates"
       ],
+      "publisher": null,
       "requires": [],
       "sha256": "49a33b31b0cc3ab508624d67a92e82281f7dc5c11cc35250af7f2fa34d993af2",
       "size": 860,
@@ -1167,21 +1243,23 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/terminal",
       "id": "terminal",
+      "logo": "gnubash",
       "name": "Web terminal",
       "permissions": [
         "Opens shells for accounts as their own Linux user (never root for them), and a root shell for admins"
       ],
+      "publisher": null,
       "requires": [],
-      "sha256": "eb9c21fc223acafb5832ef714aab4788fb842ab78b8572079dd8a5c2c642f7e1",
-      "size": 808,
+      "sha256": "c1a344b1c544b6d53c3bad7706aa5d92c841f005c66926c19d0c458b478c840b",
+      "size": 820,
       "translations": {
         "fr": {
           "A shell in the browser: hosting accounts get one as their own user with their limits, VPS owners a console for each server, admins a root shell. Give it or take it away per package and per account.": "Un shell dans le navigateur : les comptes d'hébergement l'ont avec leur propre utilisateur et leurs limites, les propriétaires de VPS une console par serveur, les admins un shell root. À donner ou retirer par forfait et par compte.",
           "Web terminal": "Terminal web"
         }
       },
-      "url": "dist/terminal-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/terminal-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -1194,15 +1272,17 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/vps",
       "id": "vps",
+      "logo": "linuxcontainers",
       "name": "VPS (containers)",
       "permissions": [
         "Installs Incus (on AlmaLinux and Rocky from the neil/incus COPR repository) and sets it up with a local storage pool and a private network (incusbr0)",
         "Forwards one SSH port per container from this server (from the start port up): open that range on the Firewall page",
         "Downloads container images from images.linuxcontainers.org"
       ],
+      "publisher": "Linux Containers (Incus)",
       "requires": [],
-      "sha256": "ebf0786b75820916309b4ceef71dfb0cc2990523c877bdc2efa1bbbcc895e745",
-      "size": 6438,
+      "sha256": "36876d49f1fbbd49a048ae23748e22de589f67aaf0cb00b17c999f4e9917c7a2",
+      "size": 6463,
       "translations": {
         "fr": {
           "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.": "Les comptes font tourner leurs propres serveurs Linux sous forme de conteneurs système Incus : Ubuntu, Debian ou AlmaLinux, chacun avec un accès root en SSH et ses propres limites de CPU et de mémoire.",
@@ -1213,8 +1293,8 @@
           "VPS (containers)": "VPS (conteneurs)"
         }
       },
-      "url": "dist/vps-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/vps-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -1227,19 +1307,21 @@
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/webmail",
       "id": "webmail",
+      "logo": null,
       "name": "Webmail",
       "permissions": [
         "Downloads SnappyMail from GitHub (checked against its published SHA-256)",
         "Adds the system user lpwebmail with its own PHP pool",
         "Serves webmail at the address you choose (/etc/nginx/conf.d/litepanel-webmail.conf)"
       ],
+      "publisher": "SnappyMail",
       "requires": [
         "nginx",
         "php",
         "mail"
       ],
-      "sha256": "fefe6c4a6b68ee0691d116d84e50b2188c52f360d80a5660b53e197410d013f9",
-      "size": 5113,
+      "sha256": "8a2df039e715aec2d1729e8921dae8e1d76e26b98f35cfb6f44657bbfb32d57d",
+      "size": 5126,
       "translations": {
         "fr": {
           "Adds the system user lpwebmail with its own PHP pool": "Ajoute l'utilisateur système lpwebmail avec son propre pool PHP",
@@ -1249,10 +1331,10 @@
           "Serves webmail at the address you choose (/etc/nginx/conf.d/litepanel-webmail.conf)": "Sert le webmail à l'adresse de votre choix (/etc/nginx/conf.d/litepanel-webmail.conf)"
         }
       },
-      "url": "dist/webmail-1.0.4.tar.gz",
-      "version": "1.0.4"
+      "url": "dist/webmail-1.0.5.tar.gz",
+      "version": "1.0.5"
     }
   ],
-  "generated": 1796140196,
+  "generated": 1796143530,
   "version": 1
 }
