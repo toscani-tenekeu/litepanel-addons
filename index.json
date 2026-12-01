@@ -418,8 +418,8 @@
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "6d85dae928983d8811b58491ab46838e6b7701889740ad0c203c28ce7b98ad6d",
-      "size": 3428,
+      "sha256": "34874a633706cfacd01bef1e6bde418e7048720a4868d740e76c29f00309cbf9",
+      "size": 3436,
       "translations": {
         "fr": {
           "Cron jobs": "Tâches planifiées",
@@ -429,8 +429,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/cron-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/cron-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -614,16 +614,16 @@
       ],
       "publisher": "Pure-FTPd",
       "requires": [],
-      "sha256": "b3363a23402866988dcae1c90b6fe1efa593371e0474260299ea9c22cd6e4c52",
-      "size": 5226,
+      "sha256": "722e5c8c58a1b328adca400fa20ce50a576afa95cd6f48113e73bd4b4a9676ca",
+      "size": 5231,
       "translations": {
         "fr": {
           "FTP accounts": "Comptes FTP",
           "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice.": "Des comptes FTP pour les comptes d'hébergement (Pure-FTPd) : chacun ouvre un dossier choisi du compte, chiffré avec TLS. Pour les personnes et outils qui ont besoin de FTP ; SFTP reste le choix le plus sûr."
         }
       },
-      "url": "dist/ftp-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/ftp-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -647,8 +647,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "de082dd4f2e7f14b64f50e58b49f4ebd2528648b5c7388dc4ad649614cd9137e",
-      "size": 4298,
+      "sha256": "e5e493fd1015640e7d28e9111cfb13a342974c93f3511566d5ce2a05ec23909a",
+      "size": 4304,
       "translations": {
         "fr": {
           "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key.": "Les comptes mettent un dépôt Git sur l'un de leurs domaines, le mettent à jour en un clic, ou le laissent se mettre à jour toutes les 10 minutes. Les dépôts privés fonctionnent avec une clé de déploiement.",
@@ -658,8 +658,8 @@
           "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account": "Lance toutes les 10 minutes une mise à jour des dépôts qui le demandent, avec leur compte"
         }
       },
-      "url": "dist/git-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/git-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -681,8 +681,8 @@
       ],
       "publisher": "Postfix, Dovecot",
       "requires": [],
-      "sha256": "63956ee00b32cb65ecaf3207e45dfcc41b3c4b9e6118bce747290723ba49e345",
-      "size": 14650,
+      "sha256": "aa312ef481895e978f3cdb4c8e6d506876432516cc6ec73d64273fad149ff82d",
+      "size": 14659,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
@@ -692,8 +692,8 @@
           "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte"
         }
       },
-      "url": "dist/mail-1.1.1.tar.gz",
-      "version": "1.1.1"
+      "url": "dist/mail-1.1.2.tar.gz",
+      "version": "1.1.2"
     },
     {
       "author": "litePanel",
@@ -748,8 +748,8 @@
       ],
       "publisher": "MariaDB Foundation",
       "requires": [],
-      "sha256": "ba91e837b013f62e9ba5234d3ce6f740d97849db264416ef04115d057860dd0f",
-      "size": 4776,
+      "sha256": "6b884c3e3ffe7686faf9c4d4e77ee8600045dc48eda254408600d77d41095685",
+      "size": 4779,
       "translations": {
         "fr": {
           "Creates databases and users named <account>_<name>": "Crée des bases et des utilisateurs nommés <compte>_<nom>",
@@ -759,8 +759,8 @@
           "Writes its settings to the MariaDB config folder (litepanel.cnf)": "Écrit ses réglages dans le dossier de configuration de MariaDB (litepanel.cnf)"
         }
       },
-      "url": "dist/mariadb-1.0.5.tar.gz",
-      "version": "1.0.5"
+      "url": "dist/mariadb-1.0.6.tar.gz",
+      "version": "1.0.6"
     },
     {
       "author": "litePanel",
@@ -811,8 +811,8 @@
       ],
       "publisher": "MongoDB, Inc.",
       "requires": [],
-      "sha256": "1e00cca454c8660306b87c6093a12c19f69c6bce33dd7c0023c8e418f4447e16",
-      "size": 4729,
+      "sha256": "5c757ab6a44810c3efba838506e8d7b0d732daa4d6ebf29273df9177fc9bce89",
+      "size": 4736,
       "translations": {
         "fr": {
           "Adds MongoDB's official package repository (repo.mongodb.org, signed) and installs MongoDB 8.0": "Ajoute le dépôt officiel de MongoDB (repo.mongodb.org, signé) et installe MongoDB 8.0",
@@ -822,8 +822,8 @@
           "MongoDB document databases. Each account creates its own databases, each with its own user.": "Bases de documents MongoDB. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
         }
       },
-      "url": "dist/mongodb-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/mongodb-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -924,8 +924,8 @@
         "php",
         "mariadb"
       ],
-      "sha256": "32a1c0de9f22ec6d73739763ef2edd4714a9bfae3a49e8999230c982c2c82068",
-      "size": 4557,
+      "sha256": "a2a914aac253f197222cbfcc6aecfc08359cfaab6829fa91ac18d7046fe5facb",
+      "size": 4577,
       "translations": {
         "fr": {
           "Databases": "Bases de données",
@@ -936,8 +936,8 @@
           "Signing in as the MariaDB root user is not allowed": "La connexion avec l'utilisateur root de MariaDB est interdite"
         }
       },
-      "url": "dist/phpmyadmin-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/phpmyadmin-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -959,8 +959,8 @@
       ],
       "publisher": "PostgreSQL Global Development Group",
       "requires": [],
-      "sha256": "cad1fa7be06be94212f7b8c03b5a00875f2aabefb564205cc50c96b1ff413f74",
-      "size": 4424,
+      "sha256": "42e59e52ba763bf94fb407657fa57fed480bacf4d430c2203f1bc3472e5bacac",
+      "size": 4431,
       "translations": {
         "fr": {
           "Allows password sign-in from 127.0.0.1 (pg_hba.conf)": "Autorise la connexion par mot de passe depuis 127.0.0.1 (pg_hba.conf)",
@@ -970,8 +970,8 @@
           "PostgreSQL databases. Each account creates its own databases, each with its own user.": "Bases de données PostgreSQL. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
         }
       },
-      "url": "dist/postgresql-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/postgresql-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -993,8 +993,8 @@
       ],
       "publisher": "Redis Ltd.",
       "requires": [],
-      "sha256": "f9044f9be9f74b91d4721bdeff61fc41d91a43b627366794e23b3a1d9faabf80",
-      "size": 4081,
+      "sha256": "bc3b9db9c639f511f4819fdaf0b5f2d6a85ba6e28bed3fedd228667f9af062ba",
+      "size": 4092,
       "translations": {
         "fr": {
           "A Redis server for caching and queues. Each account gets its own Redis user, which can only use keys that start with its name.": "Un serveur Redis pour le cache et les files d'attente. Chaque compte a son propre utilisateur Redis, qui ne peut utiliser que les clés commençant par son nom.",
@@ -1004,8 +1004,8 @@
           "Writes its settings to /etc/redis (litepanel.conf and litepanel-users.acl)": "Écrit ses réglages dans /etc/redis (litepanel.conf et litepanel-users.acl)"
         }
       },
-      "url": "dist/redis-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/redis-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -1089,8 +1089,8 @@
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "21aacc0dadc509dd940406bf1a9f9d2caae9baa66c267b93dd40e6a051ac6b58",
-      "size": 3609,
+      "sha256": "a5e15bd3ee247493a24546dac5f2e181a5f306e9d7bcd20ad182f3b499b2e2cc",
+      "size": 3618,
       "translations": {
         "fr": {
           "Adds /etc/ssh/sshd_config.d/40-litepanel-sftp.conf: hosting accounts get SFTP only (no shell, no tunnels)": "Ajoute /etc/ssh/sshd_config.d/40-litepanel-sftp.conf : les comptes d'hébergement n'ont que le SFTP (pas de shell, pas de tunnels)",
@@ -1100,8 +1100,8 @@
           "Sets account passwords and SSH keys when the account owner asks": "Définit les mots de passe et clés SSH des comptes à la demande de leur titulaire"
         }
       },
-      "url": "dist/sftp-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/sftp-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -1121,8 +1121,8 @@
       ],
       "publisher": "SQLite",
       "requires": [],
-      "sha256": "b87170ab872c9246e8b103241d1ccf2462f7335dec0942daa0c4e9861a6a8533",
-      "size": 2510,
+      "sha256": "3e3ccbe1320e8643f9e977177977acfd99a1594f3dc9cac7c62281e13e26a3b6",
+      "size": 2517,
       "translations": {
         "fr": {
           "Databases": "Bases de données",
@@ -1130,8 +1130,8 @@
           "SQLite: databases that are single files in an account's folder, with nothing running. Installs the sqlite3 tool and the PHP SQLite driver.": "SQLite : des bases qui sont de simples fichiers dans le dossier d'un compte, sans rien qui tourne. Installe l'outil sqlite3 et le pilote SQLite de PHP."
         }
       },
-      "url": "dist/sqlite-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/sqlite-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -1320,8 +1320,8 @@
         "php",
         "mail"
       ],
-      "sha256": "8a2df039e715aec2d1729e8921dae8e1d76e26b98f35cfb6f44657bbfb32d57d",
-      "size": 5126,
+      "sha256": "c52d3fceb16a94df364122e1969470a35118d4d7a190fa032960f66b64c50b31",
+      "size": 5156,
       "translations": {
         "fr": {
           "Adds the system user lpwebmail with its own PHP pool": "Ajoute l'utilisateur système lpwebmail avec son propre pool PHP",
@@ -1331,10 +1331,10 @@
           "Serves webmail at the address you choose (/etc/nginx/conf.d/litepanel-webmail.conf)": "Sert le webmail à l'adresse de votre choix (/etc/nginx/conf.d/litepanel-webmail.conf)"
         }
       },
-      "url": "dist/webmail-1.0.5.tar.gz",
-      "version": "1.0.5"
+      "url": "dist/webmail-1.0.6.tar.gz",
+      "version": "1.0.6"
     }
   ],
-  "generated": 1796152710,
+  "generated": 1796155513,
   "version": 1
 }
