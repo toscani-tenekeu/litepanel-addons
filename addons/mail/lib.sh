@@ -4,6 +4,8 @@ cd /
 
 MB="$LP_DATA_DIR/mailboxes"   # address|user|quota_mb|hash|suspended(0/1)
 FW="$LP_DATA_DIR/forwarders"  # address|user|destinations (comma separated)
+CA="$LP_DATA_DIR/catchall"    # domain|user|destination
+AR="$LP_DATA_DIR/autoresponders"  # autoresponders/<address>: subject, days, message
 PF=/etc/postfix/litepanel
 DV=/etc/dovecot/litepanel
 DKIM=/etc/opendkim/litepanel
@@ -31,7 +33,7 @@ dovecot24() {
 
 ensure_files() {
   install -d -m 700 "$LP_DATA_DIR"
-  touch "$MB" "$FW"; chmod 600 "$MB" "$FW"
+  touch "$MB" "$FW" "$CA"; chmod 600 "$MB" "$FW" "$CA"; install -d -m 700 "$AR"
   install -d -m 755 "$PF"
   install -d -m 750 -o root -g dovecot "$DV"
 }
@@ -50,6 +52,8 @@ regen() {
     echo "$d OK" >> "$tmpd/domains"
     echo "$addr OK" >> "$tmpd/mailboxes"
     echo "$addr $addr" >> "$tmpd/senders"
+    # Real mailboxes win over a catch-all of their domain.
+    echo "$addr $addr" >> "$tmpd/aliases"
     if dovecot24; then extra="userdb_quota_storage_size=${quota}M"; else extra="userdb_quota_rule=*:storage=${quota}M"; fi
     [ "$susp" = 1 ] && extra="$extra nologin=y reason=This_account_is_suspended"
     echo "$addr:{SHA512-CRYPT}$hash:$uid:$gid::/home/$user/mail/$d/$l::$extra" >> "$tmpd/users"
@@ -59,6 +63,11 @@ regen() {
     echo "${addr#*@} OK" >> "$tmpd/domains"
     echo "$addr $dest" >> "$tmpd/aliases"
   done < "$FW"
+  # Catch-all: anything else @domain goes to one address.
+  while IFS='|' read -r d user dest; do
+    [ -n "${d:-}" ] || continue
+    echo "@$d $dest" >> "$tmpd/aliases"
+  done < "$CA"
   sort -u -o "$tmpd/domains" "$tmpd/domains"
   for f in domains mailboxes senders aliases; do install -m 644 "$tmpd/$f" "$PF/$f"; done
   install -m 640 -o root -g dovecot "$tmpd/users" "$DV/users"
@@ -104,3 +113,29 @@ json() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
 
 # The DNS addon's helpers, when it is installed.
 dns_ready() { [ -f /var/lib/litepanel-addons/installed/dns/lib.sh ]; }
+
+# Sieve text: a quoted string, and a multi-line "text:" block (dot-stuffed).
+sieve_q() { printf '"%s"' "$(printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g')"; }
+sieve_text() { printf 'text:\n%s\n.\n' "$(printf '%s' "$1" | sed 's/^\./../')"; }
+
+# Writes (or removes) a mailbox's own Sieve script: its autoresponder, if any.
+write_sieve() { # address
+  local a=$1 user d l home f
+  user=$(mb_user "$a"); [ -n "$user" ] || return 0
+  d=${a#*@}; l=${a%@*}; home="/home/$user/mail/$d/$l"
+  f="$AR/$a"
+  runuser -u "$user" -- mkdir -p "$home/sieve"
+  if [ -f "$f" ]; then
+    local subj days msg
+    subj=$(sed -n 's/^subject=//p' "$f" | head -1); days=$(sed -n 's/^days=//p' "$f" | head -1)
+    msg=$(sed -n '/^message=/,$p' "$f" | sed '1s/^message=//')
+    {
+      echo '# Managed by litePanel (mail addon): autoresponder.'
+      echo 'require ["vacation"];'
+      printf 'vacation :days %s :addresses [%s] :subject %s %s\n;\n' "${days:-1}" "$(sieve_q "$a")" "$(sieve_q "$subj")" "$(sieve_text "$msg")"
+    } | runuser -u "$user" -- sh -c 'cat > "$1"' sh "$home/sieve/litepanel.sieve"
+    runuser -u "$user" -- ln -sfn sieve/litepanel.sieve "$home/.dovecot.sieve"
+  else
+    runuser -u "$user" -- rm -f "$home/.dovecot.sieve" "$home/sieve/litepanel.sieve" "$home/sieve/litepanel.svbin"
+  fi
+}

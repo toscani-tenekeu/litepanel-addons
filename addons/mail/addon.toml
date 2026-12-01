@@ -68,6 +68,13 @@ type = "bool"
 default = true
 help = "Uses zen.spamhaus.org. Free for small servers; check Spamhaus's terms for large ones."
 
+[[settings]]
+key = "spam_filter"
+label = "Spam filter (Rspamd)"
+type = "bool"
+default = false
+help = "Checks incoming mail; spam goes to each mailbox's Junk folder, and obvious spam is refused. Uses about 100 MB of memory."
+
 [[actions]]
 id = "status"
 label = "Status"
@@ -204,6 +211,83 @@ id = "add"
 label = "Add to DNS"
 script = "pages/dns-add.sh"
 
+[[resources]]
+id = "catchall"
+label = "Catch-all"
+icon = "mail"
+description = "Mail sent to an address that doesn't exist on your domain goes to one mailbox instead of bouncing. Catch-alls also collect spam, so use them only if you need them."
+list = "pages/catchall-list.sh"
+create = "pages/catchall-create.sh"
+create_label = "New catch-all"
+delete = "pages/catchall-delete.sh"
+delete_confirm = "Remove this catch-all? Mail to unknown addresses is refused again."
+columns = [
+  { key = "domain", label = "Domain" },
+  { key = "destination", label = "Goes to" },
+]
+
+[[resources.fields]]
+key = "domain"
+label = "Domain"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "destination"
+label = "Send to"
+type = "text"
+required = true
+max_length = 200
+help = "One email address, for example info@yourdomain.com."
+
+[[resources]]
+id = "autoresponders"
+label = "Autoresponders"
+icon = "mail"
+description = "Automatic replies, for example while you are away. Each sender gets the reply once per period, not for every message."
+list = "pages/auto-list.sh"
+create = "pages/auto-create.sh"
+create_label = "New autoresponder"
+delete = "pages/auto-delete.sh"
+delete_confirm = "Turn off this automatic reply?"
+columns = [
+  { key = "address", label = "Email account" },
+  { key = "subject", label = "Subject" },
+  { key = "days", label = "Once every (days)" },
+]
+
+[[resources.fields]]
+key = "address"
+label = "Email account"
+type = "text"
+required = true
+max_length = 200
+help = "One of your email accounts, for example info@yourdomain.com."
+
+[[resources.fields]]
+key = "subject"
+label = "Subject"
+type = "text"
+required = true
+max_length = 200
+default = "Out of office"
+
+[[resources.fields]]
+key = "message"
+label = "Message"
+type = "textarea"
+required = true
+max_length = 5000
+
+[[resources.fields]]
+key = "days"
+label = "Reply to the same sender once every (days)"
+type = "number"
+default = 1
+min = 1
+max = 30
+
+
 [translations.fr]
 "Mail" = "Messagerie"
 "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home." = "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte."
@@ -277,3 +361,28 @@ script = "pages/dns-add.sh"
 "Use at least 10 MB." = "Utilisez au moins 10 Mo."
 "{0} can now hold {1} MB." = "{0} peut maintenant contenir {1} Mo."
 "Warning: the mail server name \"{0}\" is not a full name, so other mail servers will refuse its mail. Set this server's hostname to a full name under Settings (for example mail.example.com), or set \"Mail server name\" in this addon's settings." = "Attention : le nom du serveur de messagerie « {0} » n'est pas un nom complet, donc les autres serveurs refuseront ses messages. Donnez à ce serveur un nom complet dans Paramètres (par exemple mail.example.com), ou renseignez « Nom du serveur de messagerie » dans les réglages de cet addon."
+"Spam filter (Rspamd)" = "Filtre anti-spam (Rspamd)"
+"Checks incoming mail; spam goes to each mailbox's Junk folder, and obvious spam is refused. Uses about 100 MB of memory." = "Vérifie le courrier entrant ; le spam va dans le dossier Indésirables de chaque boîte, et le spam évident est refusé. Utilise environ 100 Mo de mémoire."
+"Catch-all" = "Adresse fourre-tout"
+"Mail sent to an address that doesn't exist on your domain goes to one mailbox instead of bouncing. Catch-alls also collect spam, so use them only if you need them." = "Le courrier envoyé à une adresse qui n'existe pas sur votre domaine va dans une boîte au lieu d'être rejeté. Ces adresses reçoivent aussi du spam : ne les utilisez que si besoin."
+"New catch-all" = "Nouvelle adresse fourre-tout"
+"Remove this catch-all? Mail to unknown addresses is refused again." = "Supprimer cette adresse fourre-tout ? Le courrier vers des adresses inconnues sera de nouveau refusé."
+"Goes to" = "Va vers"
+"Send to" = "Envoyer à"
+"One email address, for example info@yourdomain.com." = "Une adresse e-mail, par exemple info@votredomaine.com."
+"Autoresponders" = "Réponses automatiques"
+"Automatic replies, for example while you are away. Each sender gets the reply once per period, not for every message." = "Réponses automatiques, par exemple pendant vos absences. Chaque expéditeur reçoit la réponse une fois par période, pas à chaque message."
+"New autoresponder" = "Nouvelle réponse automatique"
+"Turn off this automatic reply?" = "Désactiver cette réponse automatique ?"
+"Email account" = "Compte e-mail"
+"Subject" = "Objet"
+"Once every (days)" = "Une fois tous les (jours)"
+"One of your email accounts, for example info@yourdomain.com." = "Un de vos comptes e-mail, par exemple info@votredomaine.com."
+"Out of office" = "Absent du bureau"
+"Message" = "Message"
+"Reply to the same sender once every (days)" = "Répondre au même expéditeur une fois tous les (jours)"
+"Mail to any other address @{0} now goes to {1}." = "Le courrier vers toute autre adresse @{0} va maintenant vers {1}."
+"Mail to unknown addresses @{0} is refused again." = "Le courrier vers des adresses inconnues @{0} est de nouveau refusé."
+"{0} now answers automatically: {1}" = "{0} répond maintenant automatiquement : {1}"
+"Each sender gets the reply at most once every {0} day(s)." = "Chaque expéditeur reçoit la réponse au plus une fois tous les {0} jour(s)."
+"The automatic reply of {0} is off." = "La réponse automatique de {0} est désactivée."
