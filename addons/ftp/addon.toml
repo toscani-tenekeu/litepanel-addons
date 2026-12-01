@@ -1,0 +1,138 @@
+id = "ftp"
+name = "FTP accounts"
+version = "1.0.0"
+description = "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ftp"
+category = "Files"
+core = ">=0.13.0"
+families = ["debian", "rhel"]
+order = 41
+services = ["pure-ftpd.service"]
+permissions = [
+  "Installs Pure-FTPd (from EPEL on AlmaLinux and Rocky) with its own user list: Linux passwords cannot sign in to FTP",
+  "Uses the panel's certificate for TLS (a self-signed one until the panel has HTTPS)",
+  "Listens on port 21 and a passive port range: open them on the Firewall page",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.deleted" = "hooks/account-deleted.sh"
+"account.suspended" = "hooks/account-suspended.sh"
+"account.unsuspended" = "hooks/account-unsuspended.sh"
+"server.certificate_changed" = "hooks/certificate-changed.sh"
+
+[[settings]]
+key = "max_per_account"
+label = "FTP accounts per account"
+type = "number"
+default = 10
+min = 0
+max = 1000
+help = "0 means no limit."
+
+[[settings]]
+key = "passive_from"
+label = "First passive port"
+type = "number"
+default = 30000
+min = 1024
+max = 65000
+
+[[settings]]
+key = "passive_to"
+label = "Last passive port"
+type = "number"
+default = 30099
+min = 1024
+max = 65535
+
+[[settings]]
+key = "public_host"
+label = "Address shown to accounts"
+type = "text"
+default = ""
+help = "The name accounts connect to. Leave empty to use the hostname."
+
+[[settings]]
+key = "public_ip"
+label = "Public IP for passive mode"
+type = "text"
+default = ""
+help = "Only needed behind NAT, when the server's own IP is a private one."
+
+[[resources]]
+id = "ftp"
+label = "FTP accounts"
+icon = "folder"
+description = "Each FTP account opens one folder of your account, for example a website's folder for a designer. Use \"FTP over TLS\" in your client (FileZilla: \"Require explicit FTP over TLS\")."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New FTP account"
+delete = "pages/delete.sh"
+delete_confirm = "Remove this FTP account? Its files stay in your folder."
+columns = [
+  { key = "login", label = "User name" },
+  { key = "folder", label = "Folder" },
+  { key = "server", label = "Server" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 20
+help = "Your account name is added in front: alice_designer."
+
+[[resources.fields]]
+key = "folder"
+label = "Folder"
+type = "text"
+max_length = 200
+help = "In your home, like sites/example.com/public. Empty: your whole home."
+
+[[resources.fields]]
+key = "password"
+label = "Password"
+type = "password"
+required = true
+
+[[resources.row_actions]]
+id = "password"
+label = "Change password"
+script = "pages/password.sh"
+
+[[resources.row_actions.fields]]
+key = "password"
+label = "New password"
+type = "password"
+required = true
+
+[translations.fr]
+"FTP accounts" = "Comptes FTP"
+"FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice." = "Des comptes FTP pour les comptes d'hébergement (Pure-FTPd) : chacun ouvre un dossier choisi du compte, chiffré avec TLS. Pour les personnes et outils qui ont besoin de FTP ; SFTP reste le choix le plus sûr."
+"FTP accounts per account" = "Comptes FTP par compte"
+"0 means no limit." = "0 signifie sans limite."
+"First passive port" = "Premier port passif"
+"Last passive port" = "Dernier port passif"
+"Address shown to accounts" = "Adresse affichée aux comptes"
+"The name accounts connect to. Leave empty to use the hostname." = "Le nom auquel les comptes se connectent. Laissez vide pour utiliser le nom d'hôte."
+"Public IP for passive mode" = "IP publique pour le mode passif"
+"Only needed behind NAT, when the server's own IP is a private one." = "Seulement derrière un NAT, quand l'IP du serveur est privée."
+"Each FTP account opens one folder of your account, for example a website's folder for a designer. Use \"FTP over TLS\" in your client (FileZilla: \"Require explicit FTP over TLS\")." = "Chaque compte FTP ouvre un dossier de votre compte, par exemple le dossier d'un site pour un designer. Utilisez « FTP sur TLS » dans votre client (FileZilla : « Exiger FTP explicite sur TLS »)."
+"New FTP account" = "Nouveau compte FTP"
+"Remove this FTP account? Its files stay in your folder." = "Supprimer ce compte FTP ? Ses fichiers restent dans votre dossier."
+"User name" = "Nom d'utilisateur"
+"Folder" = "Dossier"
+"Server" = "Serveur"
+"Name" = "Nom"
+"Your account name is added in front: alice_designer." = "Le nom de votre compte est ajouté devant : alice_designer."
+"In your home, like sites/example.com/public. Empty: your whole home." = "Dans votre dossier personnel, comme sites/example.com/public. Vide : tout votre dossier."
+"Password" = "Mot de passe"
+"Change password" = "Changer le mot de passe"
+"New password" = "Nouveau mot de passe"

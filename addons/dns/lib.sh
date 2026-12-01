@@ -92,8 +92,16 @@ make_zone() { # zone
   local z=$1 ip6="${LP_SETTING_IPV6:-}" ip4
   zone_exists "$z" && return 0
   ip4=$(ipv4)
-  pu create-zone "$z" "$(ns1)" >/dev/null
-  [ -n "${LP_SETTING_NS2:-}" ] && pu add-record "$z" "$(rname "$z" @)" NS "$(ttl)" "${LP_SETTING_NS2%.}." >/dev/null
+  # A reseller's own name servers come with the domain.added event.
+  local n1="${LP_EVENT_NS1:-}" n2="${LP_EVENT_NS2:-}"
+  if [ -n "$n1" ]; then
+    pu create-zone "$z" "${n1%.}" >/dev/null
+    pu replace-rrset "$z" "$(rname "$z" @)" SOA "$(ttl)" "${n1%.}. hostmaster.$z. 0 10800 3600 604800 3600" >/dev/null 2>&1 || true
+    [ -n "$n2" ] && pu add-record "$z" "$(rname "$z" @)" NS "$(ttl)" "${n2%.}." >/dev/null
+  else
+    pu create-zone "$z" "$(ns1)" >/dev/null
+    [ -n "${LP_SETTING_NS2:-}" ] && pu add-record "$z" "$(rname "$z" @)" NS "$(ttl)" "${LP_SETTING_NS2%.}." >/dev/null
+  fi
   if valid_ip4 "$ip4"; then
     pu add-record "$z" "$(rname "$z" @)" A "$(ttl)" "$ip4" >/dev/null
     pu add-record "$z" "$(rname "$z" www)" A "$(ttl)" "$ip4" >/dev/null
