@@ -229,6 +229,40 @@
     },
     {
       "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.4.0",
+      "description": "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/git",
+      "id": "git",
+      "name": "Git deploy",
+      "permissions": [
+        "Installs git",
+        "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories",
+        "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account"
+      ],
+      "requires": [
+        "nginx"
+      ],
+      "sha256": "66dd60446b3f7eb43de0050c8443dc6c1baee966d8d1c8c5ada5b6fb333d8e14",
+      "size": 4272,
+      "translations": {
+        "fr": {
+          "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key.": "Les comptes mettent un dépôt Git sur l'un de leurs domaines, le mettent à jour en un clic, ou le laissent se mettre à jour toutes les 10 minutes. Les dépôts privés fonctionnent avec une clé de déploiement.",
+          "Git deploy": "Déploiement Git",
+          "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories": "Donne à chaque compte une clé de déploiement (~/.ssh/litepanel_deploy) pour lire les dépôts privés",
+          "Installs git": "Installe git",
+          "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account": "Lance toutes les 10 minutes une mise à jour des dépôts qui le demandent, avec leur compte"
+        }
+      },
+      "url": "dist/git-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Mail",
       "core": ">=0.10.0",
       "description": "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.",
@@ -245,8 +279,8 @@
         "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page"
       ],
       "requires": [],
-      "sha256": "17a37b4ce2308ef35cb7e491bd5fb1e3ec377f53c89887db1307faa027aefab5",
-      "size": 11081,
+      "sha256": "2bc52caafdfa819f670d4f57e35089ebedbd39d311832c96fcf4061fbe8b17f9",
+      "size": 14635,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
@@ -256,8 +290,8 @@
           "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte"
         }
       },
-      "url": "dist/mail-1.0.4.tar.gz",
-      "version": "1.0.4"
+      "url": "dist/mail-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -308,8 +342,8 @@
         "Creates databases and users named <account>_<name>"
       ],
       "requires": [],
-      "sha256": "ff3b102f049c0c904aa88a87ff3c2d6606d77d9e6deae94c58e141504f715aa8",
-      "size": 4752,
+      "sha256": "d2d5db75ef193693e24744bb1e19eb44cf68f45dcbaadf00a2a62f67b7e3654f",
+      "size": 4751,
       "translations": {
         "fr": {
           "Creates databases and users named <account>_<name>": "Crée des bases et des utilisateurs nommés <compte>_<nom>",
@@ -319,8 +353,40 @@
           "Writes its settings to the MariaDB config folder (litepanel.cnf)": "Écrit ses réglages dans le dossier de configuration de MariaDB (litepanel.cnf)"
         }
       },
-      "url": "dist/mariadb-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/mariadb-1.0.4.tar.gz",
+      "version": "1.0.4"
+    },
+    {
+      "author": "litePanel",
+      "category": "Databases",
+      "core": ">=0.4.0",
+      "description": "MongoDB document databases. Each account creates its own databases, each with its own user.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mongodb",
+      "id": "mongodb",
+      "name": "MongoDB",
+      "permissions": [
+        "Adds MongoDB's official package repository (repo.mongodb.org, signed) and installs MongoDB 8.0",
+        "Listens on this server only (127.0.0.1), with sign-in required",
+        "Creates databases and users named <account>_<name>"
+      ],
+      "requires": [],
+      "sha256": "2d8ecd54182a8923fbe3638932dedd4f097ed97a5470e714ae8bc24a9d639a9a",
+      "size": 4711,
+      "translations": {
+        "fr": {
+          "Adds MongoDB's official package repository (repo.mongodb.org, signed) and installs MongoDB 8.0": "Ajoute le dépôt officiel de MongoDB (repo.mongodb.org, signé) et installe MongoDB 8.0",
+          "Creates databases and users named <account>_<name>": "Crée des bases et des utilisateurs nommés <compte>_<nom>",
+          "Databases": "Bases de données",
+          "Listens on this server only (127.0.0.1), with sign-in required": "N'écoute que sur ce serveur (127.0.0.1), avec connexion obligatoire",
+          "MongoDB document databases. Each account creates its own databases, each with its own user.": "Bases de documents MongoDB. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
+        }
+      },
+      "url": "dist/mongodb-1.0.0.tar.gz",
+      "version": "1.0.0"
     },
     {
       "author": "litePanel",
@@ -341,8 +407,8 @@
         "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
       ],
       "requires": [],
-      "sha256": "bf2013590f0dfb294b65aaf255f02246d2ea1bf334800843d72dd78c62267464",
-      "size": 4456,
+      "sha256": "d5e1dc7a86eba38abbc0b7d4fafd0de9fc5b2f4c61e27e8b4a6e183786f4df89",
+      "size": 8650,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -354,8 +420,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.0.4.tar.gz",
-      "version": "1.0.4"
+      "url": "dist/nginx-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -463,6 +529,38 @@
     },
     {
       "author": "litePanel",
+      "category": "Databases",
+      "core": ">=0.4.0",
+      "description": "A Redis server for caching and queues. Each account gets its own Redis user, which can only use keys that start with its name.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/redis",
+      "id": "redis",
+      "name": "Redis",
+      "permissions": [
+        "Installs Redis, listening on this server only (127.0.0.1)",
+        "Turns on Redis users (ACL): each account's user can only use keys that start with <account>:",
+        "Writes its settings to /etc/redis (litepanel.conf and litepanel-users.acl)"
+      ],
+      "requires": [],
+      "sha256": "aa8f47bbf29e1b03ef871ff3c2d0e56b4dec31b2f2ac980a30094e3005d5e40c",
+      "size": 4057,
+      "translations": {
+        "fr": {
+          "A Redis server for caching and queues. Each account gets its own Redis user, which can only use keys that start with its name.": "Un serveur Redis pour le cache et les files d'attente. Chaque compte a son propre utilisateur Redis, qui ne peut utiliser que les clés commençant par son nom.",
+          "Databases": "Bases de données",
+          "Installs Redis, listening on this server only (127.0.0.1)": "Installe Redis, à l'écoute sur ce serveur uniquement (127.0.0.1)",
+          "Turns on Redis users (ACL): each account's user can only use keys that start with <account>:": "Active les utilisateurs Redis (ACL) : l'utilisateur de chaque compte ne peut utiliser que les clés commençant par <compte>:",
+          "Writes its settings to /etc/redis (litepanel.conf and litepanel-users.acl)": "Écrit ses réglages dans /etc/redis (litepanel.conf et litepanel-users.acl)"
+        }
+      },
+      "url": "dist/redis-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Web",
       "core": ">=0.10.0",
       "description": "Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.",
@@ -526,6 +624,34 @@
     },
     {
       "author": "litePanel",
+      "category": "Databases",
+      "core": ">=0.4.0",
+      "description": "SQLite: databases that are single files in an account's folder, with nothing running. Installs the sqlite3 tool and the PHP SQLite driver.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sqlite",
+      "id": "sqlite",
+      "name": "SQLite",
+      "permissions": [
+        "Installs the sqlite3 tool, and the PHP SQLite driver when PHP is installed"
+      ],
+      "requires": [],
+      "sha256": "5eef0cdd59c5dfbb1e71edb64fedeb1424da6cfda1b8761f5ae0fb5e57353b39",
+      "size": 2493,
+      "translations": {
+        "fr": {
+          "Databases": "Bases de données",
+          "Installs the sqlite3 tool, and the PHP SQLite driver when PHP is installed": "Installe l'outil sqlite3, et le pilote SQLite de PHP quand PHP est installé",
+          "SQLite: databases that are single files in an account's folder, with nothing running. Installs the sqlite3 tool and the PHP SQLite driver.": "SQLite : des bases qui sont de simples fichiers dans le dossier d'un compte, sans rien qui tourne. Installe l'outil sqlite3 et le pilote SQLite de PHP."
+        }
+      },
+      "url": "dist/sqlite-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Web",
       "core": ">=0.3.0",
       "description": "Free Let's Encrypt certificates for every site, issued when a domain is added and renewed automatically.",
@@ -544,8 +670,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "8a9db08c8a5d637afd4ec595e797a422f387b6c978c3e52007839eb29b8f7f66",
-      "size": 4344,
+      "sha256": "ab574596c9769e24cd3c6c73fdba2df4c423f0a30b4883908f44904cde6ed5fd",
+      "size": 5265,
       "translations": {
         "fr": {
           "Adds a daily renewal timer (litepanel-ssl-renew.timer)": "Ajoute un minuteur de renouvellement quotidien (litepanel-ssl-renew.timer)",
@@ -556,8 +682,8 @@
           "Writes HTTPS snippets to /etc/nginx/litepanel/ssl": "Écrit des extraits HTTPS dans /etc/nginx/litepanel/ssl"
         }
       },
-      "url": "dist/ssl-1.0.4.tar.gz",
-      "version": "1.0.4"
+      "url": "dist/ssl-1.0.5.tar.gz",
+      "version": "1.0.5"
     },
     {
       "author": "litePanel",
@@ -629,6 +755,6 @@
       "version": "1.0.4"
     }
   ],
-  "generated": 1796082872,
+  "generated": 1796090622,
   "version": 1
 }
