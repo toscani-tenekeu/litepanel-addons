@@ -17,7 +17,7 @@ else
   apt-get install -y -qq php-fpm php-cli php-mysql php-curl php-gd php-mbstring php-xml php-zip php-intl >/dev/null
 fi
 detect
-install -d -m 755 "$SNIP"
+install -d -m 755 "$SNIP" "$SNIP/by-domain"
 
 # The stock pool keeps no workers waiting either.
 for f in "$POOLD/www.conf"; do

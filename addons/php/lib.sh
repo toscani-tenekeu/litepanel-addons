@@ -3,21 +3,77 @@ set -euo pipefail
 
 SNIP=/etc/nginx/litepanel/php
 
+DOMV="${LP_DATA_DIR:-/var/lib/litepanel-addons/data/php}/domains"  # lines: domain user version
+SYSV_FILE="${LP_DATA_DIR:-/var/lib/litepanel-addons/data/php}/system-version"
+
+# The server's own PHP version (the one installed first), kept so that adding
+# other versions, which can move the "php" command, never changes it.
+system_version() {
+  local v=""
+  [ -s "$SYSV_FILE" ] && v=$(head -c 10 "$SYSV_FILE")
+  if ! [[ "$v" =~ ^[0-9]\.[0-9]+$ ]]; then
+    v=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
+    install -d -m 700 "$(dirname "$SYSV_FILE")"; echo "$v" > "$SYSV_FILE"
+  fi
+  echo "$v"
+}
+
 detect() {
   if [ "$LP_FAMILY" = rhel ]; then
     POOLD=/etc/php-fpm.d; SVC=php-fpm; SOCKDIR=/run/php-fpm; WEBUSER=nginx; FPM=php-fpm
   else
-    local v; v=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
+    local v; v=$(system_version)
     POOLD=/etc/php/$v/fpm/pool.d; SVC=php$v-fpm; SOCKDIR=/run/php; WEBUSER=www-data; FPM=php-fpm$v
   fi
 }
+
+# ---- other PHP versions (Ubuntu and Debian) ----
+offered() { local v="${LP_SETTING_PHP_VERSIONS:-8.4 8.3 8.2 8.1}"; echo "$v" | tr -cs '0-9.' ' '; }
+valid_v() { [[ "$1" =~ ^[0-9]\.[0-9]{1,2}$ ]]; }
+
+# Adds Ondřej Surý's PHP packages (the usual source for several PHP versions).
+add_php_repo() {
+  ls /etc/apt/sources.list.d/ 2>/dev/null | grep -qiE 'ondrej|sury' && return 0
+  . /etc/os-release
+  if [ "${ID:-}" = ubuntu ]; then
+    DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq software-properties-common >/dev/null 2>&1
+    add-apt-repository -y ppa:ondrej/php >/dev/null 2>&1
+  else
+    local deb; deb=$(mktemp --suffix=.deb)
+    curl -fsSL --max-time 60 -o "$deb" https://packages.sury.org/debsuryorg-archive-keyring.deb
+    dpkg -i "$deb" >/dev/null; rm -f -- "$deb"
+    echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ ${VERSION_CODENAME} main" > /etc/apt/sources.list.d/php-sury.list
+  fi
+  apt-get update -qq >/dev/null 2>&1 || true
+}
+
+# Installs one more PHP version next to the server's own.
+install_version() { # 8.2
+  local v=$1 sys
+  sys=$(system_version)
+  [ -x "/usr/sbin/php-fpm$v" ] && return 0
+  [ "$LP_FAMILY" = rhel ] && { echo "Other PHP versions are offered on Ubuntu and Debian only for now." >&2; return 1; }
+  add_php_repo
+  DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq "php$v-fpm" "php$v-cli" "php$v-mysql" "php$v-curl" "php$v-gd" \
+    "php$v-mbstring" "php$v-xml" "php$v-zip" "php$v-intl" >/dev/null 2>&1 || { echo "PHP $v could not be installed." >&2; return 1; }
+  # The "php" command stays the server's own version.
+  update-alternatives --set php "/usr/bin/php$sys" >/dev/null 2>&1 || true
+  [ -f "/etc/php/$v/fpm/pool.d/www.conf" ] && sed -i 's/^pm = dynamic/pm = ondemand/' "/etc/php/$v/fpm/pool.d/www.conf"
+  systemctl enable --now "php$v-fpm" >/dev/null 2>&1
+}
+
+# Version a domain uses ("" = the server's own).
+domain_version() { [ -f "$DOMV" ] || return 0; awk -v d="$1" '$1 == d {print $3; exit}' "$DOMV" 2>/dev/null; }
+# Versions an account uses on any of its domains.
+user_versions() { [ -f "$DOMV" ] || return 0; awk -v u="$1" '$2 == u {print $3}' "$DOMV" 2>/dev/null | sort -u; }
 
 num() { case "${1:-}" in ''|*[!0-9]*) echo "$2" ;; *) echo "$1" ;; esac; }
 
 members() { getent group litepanel-users | cut -d: -f4 | tr ',' '\n' | sed '/^$/d'; }
 
-write_pool() { # user
-  local u=$1 mem up kids disable=""
+write_pool() { # user [version]
+  local u=$1 ver="${2:-}" mem up kids disable="" POOLD=$POOLD SOCKDIR=$SOCKDIR name=$1
+  if [ -n "$ver" ]; then POOLD=/etc/php/$ver/fpm/pool.d; name="$u-$ver"; fi
   id "$u" >/dev/null 2>&1 || return 0
   mem=$(num "${LP_SETTING_MEMORY_LIMIT_MB:-}" 256)
   up=$(num "${LP_SETTING_UPLOAD_MB:-}" 64)
@@ -29,7 +85,7 @@ write_pool() { # user
 [lp-$u]
 user = $u
 group = $u
-listen = $SOCKDIR/lp-$u.sock
+listen = $SOCKDIR/lp-$name.sock
 listen.owner = $WEBUSER
 listen.group = $WEBUSER
 listen.mode = 0660
@@ -48,14 +104,14 @@ php_admin_value[post_max_size] = ${up}M
 php_admin_value[disable_functions] = $disable
 php_admin_flag[expose_php] = off
 CONF
-  cat > "$SNIP/$u.conf" <<CONF
+  cat > "$SNIP/$name.conf" <<CONF
 # Managed by litePanel (PHP addon).
 # Also /index.php/some/path (PATH_INFO), which apps like Nextcloud and Joomla use.
 location ~ \.php(?:$|/) {
     fastcgi_split_path_info ^(.+?\.php)(/.*)$;
     set \$lp_path_info \$fastcgi_path_info;
     try_files \$fastcgi_script_name =404;
-    fastcgi_pass unix:$SOCKDIR/lp-$u.sock;
+    fastcgi_pass unix:$SOCKDIR/lp-$name.sock;
     fastcgi_index index.php;
     include fastcgi_params;
     fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
@@ -63,18 +119,47 @@ location ~ \.php(?:$|/) {
     fastcgi_read_timeout 300;
 }
 CONF
-  echo 'rewrite ^ /index.php last;' > "$SNIP/$u-front.conf"
+  echo 'rewrite ^ /index.php last;' > "$SNIP/$name-front.conf"
 }
 
-remove_pool() { # user
-  rm -f "$POOLD/lp-$1.conf" "$SNIP/$1.conf" "$SNIP/$1-front.conf"
+# Pools of the other versions this account uses; drops the ones it no longer uses.
+sync_user_versions() { # user
+  local u=$1 f v used
+  used=" $(user_versions "$u" | tr '\n' ' ') "
+  for f in /etc/php/*/fpm/pool.d/lp-"$u".conf; do
+    [ -e "$f" ] || continue
+    v=$(echo "$f" | cut -d/ -f4)
+    [ "$v" = "$(system_version)" ] && continue
+    case "$used" in *" $v "*) ;; *) rm -f -- "$f" "$SNIP/$u-$v.conf" "$SNIP/$u-$v-front.conf" ;; esac
+  done
+  for v in $(user_versions "$u"); do write_pool "$u" "$v"; done
+}
+
+remove_pool() { # user (every version)
+  rm -f "$POOLD/lp-$1.conf" "$SNIP/$1.conf" "$SNIP/$1-front.conf" /etc/php/*/fpm/pool.d/lp-"$1".conf "$SNIP/$1"-[0-9]*.conf
 }
 
 # Checks PHP-FPM and nginx, then reloads both.
 apply() {
-  local out
+  local out v
   if ! out=$($FPM -t 2>&1); then echo "$out" >&2; return 1; fi
   systemctl reload "$SVC" 2>/dev/null || systemctl restart "$SVC"
+  if [ "$LP_FAMILY" != rhel ]; then
+    for v in $(ls /etc/php 2>/dev/null); do
+      [ "$v" = "$(system_version)" ] && continue
+      [ -x "/usr/sbin/php-fpm$v" ] || continue
+      if ! out=$("php-fpm$v" -t 2>&1); then echo "$out" >&2; return 1; fi
+      systemctl reload "php$v-fpm" 2>/dev/null || systemctl restart "php$v-fpm"
+    done
+  fi
   if ! out=$(nginx -t 2>&1); then echo "$out" >&2; return 1; fi
   systemctl reload nginx
+}
+
+# Asks the nginx addon to redraw one site.
+nginx_render() {
+  ( export LP_ADDON_DIR=/var/lib/litepanel-addons/installed/nginx LP_DATA_DIR=/var/lib/litepanel-addons/data/nginx
+    . "$LP_ADDON_DIR/lib.sh"
+    render "$1"
+    apply )
 }

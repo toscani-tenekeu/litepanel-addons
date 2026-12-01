@@ -1,6 +1,6 @@
 id = "php"
 name = "PHP"
-version = "1.0.2"
+version = "1.1.0"
 description = "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php"
@@ -13,6 +13,7 @@ permissions = [
   "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
   "Adds one PHP-FPM pool per account, running as that account's Linux user",
   "Writes nginx snippets to /etc/nginx/litepanel/php",
+  "On Ubuntu and Debian, when an account picks another PHP version, adds Ondřej Surý's PHP repository (ppa:ondrej/php or packages.sury.org) and installs that version; the server's own PHP stays the default",
 ]
 
 [scripts]
@@ -25,6 +26,7 @@ uninstall = "uninstall.sh"
 "account.suspended" = "hooks/account-suspended.sh"
 "account.unsuspended" = "hooks/account-created.sh"
 "account.deleted" = "hooks/account-deleted.sh"
+"domain.removed" = "hooks/domain-removed.sh"
 
 [[settings]]
 key = "memory_limit_mb"
@@ -57,6 +59,37 @@ label = "Block shell functions (exec, system, passthru...)"
 type = "bool"
 default = true
 
+[[settings]]
+key = "php_versions"
+label = "Other PHP versions"
+type = "text"
+default = "8.4 8.3 8.2 8.1"
+help = "Versions accounts can pick per website, besides the server's own, separated by spaces. Each one installs the first time a website picks it (Ubuntu and Debian). Empty: only the server's own."
+
+[[resources]]
+id = "versions"
+label = "PHP version"
+icon = "file"
+description = "The PHP version each of your websites runs. Changing it takes a few seconds the first time a version is used."
+list = "pages/list.sh"
+columns = [
+  { key = "domain", label = "Website" },
+  { key = "version", label = "PHP" },
+]
+
+[[resources.row_actions]]
+id = "set"
+label = "Change version"
+script = "pages/set.sh"
+confirm = "The website switches PHP version right away. Some apps and plugins only work with certain versions: check the site afterwards."
+
+[[resources.row_actions.fields]]
+key = "version"
+label = "PHP version"
+type = "select"
+options = ["Server default", "PHP 8.5", "PHP 8.4", "PHP 8.3", "PHP 8.2", "PHP 8.1", "PHP 8.0", "PHP 7.4"]
+default = "Server default"
+
 [[actions]]
 id = "info"
 label = "PHP version and pools"
@@ -74,3 +107,11 @@ script = "actions/info.sh"
 "PHP processes per account at most" = "Processus PHP maximum par compte"
 "Block shell functions (exec, system, passthru...)" = "Bloquer les fonctions shell (exec, system, passthru...)"
 "PHP version and pools" = "Version de PHP et pools"
+"Other PHP versions" = "Autres versions de PHP"
+"Versions accounts can pick per website, besides the server's own, separated by spaces. Each one installs the first time a website picks it (Ubuntu and Debian). Empty: only the server's own." = "Versions que les comptes peuvent choisir par site, en plus de celle du serveur, séparées par des espaces. Chacune s'installe la première fois qu'un site la choisit (Ubuntu et Debian). Vide : seulement celle du serveur."
+"PHP version" = "Version de PHP"
+"The PHP version each of your websites runs. Changing it takes a few seconds the first time a version is used." = "La version de PHP de chacun de vos sites. Le changement prend quelques secondes la première fois qu'une version est utilisée."
+"Website" = "Site web"
+"Change version" = "Changer de version"
+"The website switches PHP version right away. Some apps and plugins only work with certain versions: check the site afterwards." = "Le site change de version de PHP tout de suite. Certaines apps et extensions ne fonctionnent qu'avec certaines versions : vérifiez le site ensuite."
+"Server default" = "Par défaut du serveur"
