@@ -182,6 +182,172 @@
     },
     {
       "author": "litePanel",
+      "category": "Backups",
+      "core": ">=0.17.0",
+      "description": "Backs up an account's MariaDB, PostgreSQL and MongoDB databases with their users and passwords, and restores all of them or one database.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-databases",
+      "id": "backup-databases",
+      "name": "Backup: databases",
+      "permissions": [
+        "Dumps and restores databases named after the account (<account>_...) with the database servers' admin access"
+      ],
+      "requires": [],
+      "sha256": "c9d2cb08cfeb279a000ec623eb5b6d08a552fc851e7855ff0489523517a4c385",
+      "size": 2751,
+      "translations": {
+        "fr": {
+          "Backs up an account's MariaDB, PostgreSQL and MongoDB databases with their users and passwords, and restores all of them or one database.": "Sauvegarde les bases MariaDB, PostgreSQL et MongoDB d'un compte avec leurs utilisateurs et mots de passe, et les restaure toutes ou une seule.",
+          "Backup: databases": "Sauvegarde : bases de données"
+        }
+      },
+      "url": "dist/backup-databases-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Backups",
+      "core": ">=0.17.0",
+      "description": "Backs up the DNS records of an account's domains, including the ones added by hand, and puts them back.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-dns",
+      "id": "backup-dns",
+      "name": "Backup: DNS zones",
+      "permissions": [
+        "Reads and writes the account's zones in the DNS addon (PowerDNS)"
+      ],
+      "requires": [],
+      "sha256": "1850d8e48c6407c04555bc0d6cded3d74328a97417df62f9faba588160a4b7af",
+      "size": 1723,
+      "translations": {
+        "fr": {
+          "Backs up the DNS records of an account's domains, including the ones added by hand, and puts them back.": "Sauvegarde les enregistrements DNS des domaines d'un compte, y compris ceux ajoutés à la main, et les remet.",
+          "Backup: DNS zones": "Sauvegarde : zones DNS"
+        }
+      },
+      "url": "dist/backup-dns-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Backups",
+      "core": ">=0.17.0",
+      "description": "Backs up an account's files (its home folder, websites included; mail and temporary files are left to their own parts) and restores all of them or one folder.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-files",
+      "id": "backup-files",
+      "name": "Backup: website files",
+      "permissions": [
+        "Reads accounts' home folders as root to back them up",
+        "Restores as the account's own user, so a restore can never write where the account could not"
+      ],
+      "requires": [],
+      "sha256": "56f5bdbdcf84ed55f8c67da7502f44f2d817c5a1ab9fa94dc2f0073e2a083269",
+      "size": 1654,
+      "translations": {
+        "fr": {
+          "Backs up an account's files (its home folder, websites included; mail and temporary files are left to their own parts) and restores all of them or one folder.": "Sauvegarde les fichiers d'un compte (son dossier, sites compris ; le mail et les fichiers temporaires ont leurs propres parties) et les restaure en entier ou un dossier.",
+          "Backup: website files": "Sauvegarde : fichiers des sites"
+        }
+      },
+      "url": "dist/backup-files-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Backups",
+      "core": ">=0.17.0",
+      "description": "Backs up an account's email: its mailboxes (with their passwords), forwarders, catch-all, autoresponders and every message, and restores them all or one mailbox.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-mail",
+      "id": "backup-mail",
+      "name": "Backup: email",
+      "permissions": [
+        "Reads the mail addon's records and the account's mail folders"
+      ],
+      "requires": [],
+      "sha256": "9e696fe6f615926732bb46b237fead6d3eaf742e87f3033f44ca10e3e31a41c1",
+      "size": 2346,
+      "translations": {
+        "fr": {
+          "Backs up an account's email: its mailboxes (with their passwords), forwarders, catch-all, autoresponders and every message, and restores them all or one mailbox.": "Sauvegarde l'email d'un compte : ses boîtes (avec leurs mots de passe), redirections, catch-all, réponses automatiques et tous les messages, et les restaure toutes ou une seule boîte.",
+          "Backup: email": "Sauvegarde : email"
+        }
+      },
+      "url": "dist/backup-mail-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Backups",
+      "core": ">=0.17.0",
+      "description": "Copies every new backup to another place: a server over SFTP, or S3-compatible storage (Amazon S3, Backblaze B2, Wasabi, MinIO...). Brings back the latest whole-panel backup on a new server.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-remote",
+      "id": "backup-remote",
+      "name": "Backup: remote copy",
+      "permissions": [
+        "Installs rclone (from the system's packages; EPEL on AlmaLinux and Rocky)",
+        "Sends backups to the storage you set, with the key or credentials you give"
+      ],
+      "requires": [],
+      "sha256": "1521b751b20fe07687648ad13ec48624df6a41f2365fd8c5de0bc79c7dbb8803",
+      "size": 3135,
+      "translations": {
+        "fr": {
+          "Backup: remote copy": "Sauvegarde : copie distante",
+          "Copies every new backup to another place: a server over SFTP, or S3-compatible storage (Amazon S3, Backblaze B2, Wasabi, MinIO...). Brings back the latest whole-panel backup on a new server.": "Copie chaque nouvelle sauvegarde ailleurs : un serveur en SFTP, ou un stockage compatible S3 (Amazon S3, Backblaze B2, Wasabi, MinIO...). Ramène la dernière sauvegarde du panneau sur un nouveau serveur."
+        }
+      },
+      "url": "dist/backup-remote-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Backups",
+      "core": ">=0.17.0",
+      "description": "Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backups",
+      "id": "backups",
+      "name": "Backups",
+      "permissions": [
+        "Saves backups in /var/backups/litepanel (root only)",
+        "Runs backups and restores in the background as their own systemd units, so they can be stopped",
+        "Recreates deleted accounts from their backups (with their own passwords)"
+      ],
+      "requires": [],
+      "sha256": "73354f4c36bb05918d2413e1e6af1f1ea31adfff0910d9d286963d42b11aaa34",
+      "size": 11020,
+      "translations": {
+        "fr": {
+          "Backups": "Sauvegardes",
+          "Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server.": "Des sauvegardes que les comptes choisissent eux-mêmes (fichiers des sites, bases de données, email, DNS : chaque partie est son propre addon), planifiées ou à la demande, et la restauration de tout ou d'un dossier, d'une base ou d'une boîte mail. Les admins sauvegardent et restaurent un compte entier, un revendeur avec ses comptes, ou tout le panneau, ici ou sur un autre serveur."
+        }
+      },
+      "url": "dist/backups-2.0.0.tar.gz",
+      "version": "2.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Files",
       "core": ">=0.16.0",
       "description": "Edit files in the file manager with syntax highlighting for about 25 languages, search and replace, and a preview for Markdown and HTML.",
@@ -978,6 +1144,6 @@
       "version": "1.0.4"
     }
   ],
-  "generated": 1796107933,
+  "generated": 1796137691,
   "version": 1
 }
