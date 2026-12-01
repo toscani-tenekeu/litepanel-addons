@@ -7,7 +7,7 @@ if [ "$LP_EVENT_KIND" = alias ]; then
   render "$LP_EVENT_PARENT"
 else
   echo "$u $LP_EVENT_KIND" > "$REG/$d"
-  make_site_dir "$d" "$u"
+  make_site_dir "$d" "$u" "$LP_EVENT_KIND"
   render "$d"
 fi
 # A www.<name> site of its own: <name> stops answering for it, or answers again.

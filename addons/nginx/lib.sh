@@ -27,8 +27,8 @@ CONF
 }
 
 # Creates the site folder with a placeholder page, owned by the account.
-make_site_dir() { # domain user
-  local d=$1 u=$2 base="/home/$2/sites"
+make_site_dir() { # domain user [kind]
+  local d=$1 u=$2 kind=${3:-domain} base="/home/$2/sites"
   id "$u" >/dev/null 2>&1 || return 0
   install -d -m 711 -o "$u" -g "$u" "$base"
   install -d -m 755 -o "$u" -g "$u" "$base/$d" "$base/$d/public"
@@ -39,6 +39,10 @@ make_site_dir() { # domain user
 </head><body><main><h1>$d is ready</h1><p>Upload your website to replace this page.</p></main></body></html>
 HTML
     chown "$u:$u" "$base/$d/public/index.html"
+  fi
+  # public_html, like other panels: a link in the home folder to the first website's folder.
+  if [ "$kind" = domain ] && [ ! -e "/home/$u/public_html" ] && [ ! -L "/home/$u/public_html" ]; then
+    runuser -u "$u" -- ln -s "sites/$d/public" "/home/$u/public_html" 2>/dev/null || true
   fi
   if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then
     chcon -R -t httpd_sys_rw_content_t "$base" 2>/dev/null || true

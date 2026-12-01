@@ -103,6 +103,31 @@ userdb litepanel {
   driver = passwd-file
   passwd_file_path = $DV/users
 }
+# Every mailbox gets the usual folders, created and subscribed, so webmail and mail apps
+# find Sent, Drafts, Junk, Trash and Archive without asking.
+namespace inbox {
+  inbox = yes
+  mailbox Drafts {
+    special_use = \\Drafts
+    auto = subscribe
+  }
+  mailbox Sent {
+    special_use = \\Sent
+    auto = subscribe
+  }
+  mailbox Junk {
+    special_use = \\Junk
+    auto = subscribe
+  }
+  mailbox Trash {
+    special_use = \\Trash
+    auto = subscribe
+  }
+  mailbox Archive {
+    special_use = \\Archive
+    auto = subscribe
+  }
+}
 service lmtp {
   unix_listener /var/spool/postfix/private/dovecot-lmtp {
     mode = 0600
@@ -144,6 +169,31 @@ protocol imap {
 plugin {
   quota = maildir:Mailbox
   quota_grace = 5%%
+}
+# Every mailbox gets the usual folders, created and subscribed, so webmail and mail apps
+# find Sent, Drafts, Junk, Trash and Archive without asking.
+namespace inbox {
+  inbox = yes
+  mailbox Drafts {
+    special_use = \\Drafts
+    auto = subscribe
+  }
+  mailbox Sent {
+    special_use = \\Sent
+    auto = subscribe
+  }
+  mailbox Junk {
+    special_use = \\Junk
+    auto = subscribe
+  }
+  mailbox Trash {
+    special_use = \\Trash
+    auto = subscribe
+  }
+  mailbox Archive {
+    special_use = \\Archive
+    auto = subscribe
+  }
 }
 service lmtp {
   unix_listener /var/spool/postfix/private/dovecot-lmtp {
