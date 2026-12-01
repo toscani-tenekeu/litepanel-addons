@@ -1,0 +1,112 @@
+id = "backup-remote"
+name = "Backup: remote copy"
+version = "1.0.0"
+description = "Copies every new backup to another place: a server over SFTP, or S3-compatible storage (Amazon S3, Backblaze B2, Wasabi, MinIO...). Brings back the latest whole-panel backup on a new server."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-remote"
+category = "Backups"
+core = ">=0.17.0"
+families = ["debian", "rhel"]
+order = 74
+permissions = [
+  "Installs rclone (from the system's packages; EPEL on AlmaLinux and Rocky)",
+  "Sends backups to the storage you set, with the key or credentials you give",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[[settings]]
+key = "kind"
+label = "Storage"
+type = "select"
+options = ["SFTP", "S3-compatible"]
+default = "SFTP"
+
+[[settings]]
+key = "host"
+label = "SFTP server"
+type = "text"
+default = ""
+
+[[settings]]
+key = "port"
+label = "SFTP port"
+type = "number"
+default = 22
+min = 1
+max = 65535
+
+[[settings]]
+key = "user"
+label = "SFTP user"
+type = "text"
+default = ""
+help = "It signs in with this server's key (Show SSH key)."
+
+[[settings]]
+key = "endpoint"
+label = "S3 endpoint"
+type = "text"
+default = ""
+help = "Like s3.eu-central-003.backblazeb2.com or s3.amazonaws.com."
+
+[[settings]]
+key = "region"
+label = "S3 region"
+type = "text"
+default = ""
+
+[[settings]]
+key = "key_id"
+label = "S3 access key"
+type = "text"
+default = ""
+
+[[settings]]
+key = "secret"
+label = "S3 secret key"
+type = "password"
+default = ""
+
+[[settings]]
+key = "path"
+label = "Folder (SFTP) or bucket/folder (S3)"
+type = "text"
+default = "litepanel-backups"
+
+[[actions]]
+id = "test"
+label = "Test"
+script = "actions/test.sh"
+
+[[actions]]
+id = "key"
+label = "Show SSH key"
+script = "actions/key.sh"
+
+[[actions]]
+id = "fetch-panel"
+label = "Bring back the latest whole-panel backup"
+script = "actions/fetch-panel.sh"
+confirm = "Download the newest whole-panel backup from the remote storage to this server?"
+
+[translations.fr]
+"Backup: remote copy" = "Sauvegarde : copie distante"
+"Copies every new backup to another place: a server over SFTP, or S3-compatible storage (Amazon S3, Backblaze B2, Wasabi, MinIO...). Brings back the latest whole-panel backup on a new server." = "Copie chaque nouvelle sauvegarde ailleurs : un serveur en SFTP, ou un stockage compatible S3 (Amazon S3, Backblaze B2, Wasabi, MinIO...). Ramène la dernière sauvegarde du panneau sur un nouveau serveur."
+"Storage" = "Stockage"
+"SFTP server" = "Serveur SFTP"
+"SFTP port" = "Port SFTP"
+"SFTP user" = "Utilisateur SFTP"
+"It signs in with this server's key (Show SSH key)." = "Il se connecte avec la clé de ce serveur (Afficher la clé SSH)."
+"S3 endpoint" = "Point d'accès S3"
+"S3 region" = "Région S3"
+"S3 access key" = "Clé d'accès S3"
+"S3 secret key" = "Clé secrète S3"
+"Folder (SFTP) or bucket/folder (S3)" = "Dossier (SFTP) ou bucket/dossier (S3)"
+"Test" = "Tester"
+"Show SSH key" = "Afficher la clé SSH"
+"Bring back the latest whole-panel backup" = "Ramener la dernière sauvegarde du panneau"
+"Download the newest whole-panel backup from the remote storage to this server?" = "Télécharger sur ce serveur la sauvegarde du panneau la plus récente du stockage distant ?"

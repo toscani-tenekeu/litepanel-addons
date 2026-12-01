@@ -1,0 +1,24 @@
+id = "backup-databases"
+name = "Backup: databases"
+version = "1.0.0"
+description = "Backs up an account's MariaDB, PostgreSQL and MongoDB databases with their users and passwords, and restores all of them or one database."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-databases"
+category = "Backups"
+core = ">=0.17.0"
+families = ["debian", "rhel"]
+order = 71
+permissions = [
+  "Dumps and restores databases named after the account (<account>_...) with the database servers' admin access",
+]
+
+[scripts]
+install = "install.sh"
+
+[hooks]
+"backup.export" = "hooks/export.sh"
+"backup.import" = "hooks/import.sh"
+
+[translations.fr]
+"Backup: databases" = "Sauvegarde : bases de données"
+"Backs up an account's MariaDB, PostgreSQL and MongoDB databases with their users and passwords, and restores all of them or one database." = "Sauvegarde les bases MariaDB, PostgreSQL et MongoDB d'un compte avec leurs utilisateurs et mots de passe, et les restaure toutes ou une seule."

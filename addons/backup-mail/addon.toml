@@ -1,0 +1,24 @@
+id = "backup-mail"
+name = "Backup: email"
+version = "1.0.0"
+description = "Backs up an account's email: its mailboxes (with their passwords), forwarders, catch-all, autoresponders and every message, and restores them all or one mailbox."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-mail"
+category = "Backups"
+core = ">=0.17.0"
+families = ["debian", "rhel"]
+order = 72
+permissions = [
+  "Reads the mail addon's records and the account's mail folders",
+]
+
+[scripts]
+install = "install.sh"
+
+[hooks]
+"backup.export" = "hooks/export.sh"
+"backup.import" = "hooks/import.sh"
+
+[translations.fr]
+"Backup: email" = "Sauvegarde : email"
+"Backs up an account's email: its mailboxes (with their passwords), forwarders, catch-all, autoresponders and every message, and restores them all or one mailbox." = "Sauvegarde l'email d'un compte : ses boîtes (avec leurs mots de passe), redirections, catch-all, réponses automatiques et tous les messages, et les restaure toutes ou une seule boîte."
