@@ -48,5 +48,20 @@ background() { # unit script args...
   systemd-run --quiet --unit="$unit" --collect --property=Nice=10 --property=IOSchedulingClass=idle \
     --setenv=LP_ADDON_DIR="$LP_ADDON_DIR" --setenv=LP_DATA_DIR="$LP_DATA_DIR" --setenv=LP_SETTING_KEEP="${LP_SETTING_KEEP:-}" \
     --setenv=LP_SETTING_PANEL_KEEP="${LP_SETTING_PANEL_KEEP:-}" /bin/bash "$@"
+  task_of "$unit"
+}
+# Shows the job in the panel's tasks (the account's, or the admin's), where it can be stopped.
+task_of() { # unit
+  local unit=$1 who title
+  case "$unit" in
+    lp-backup-panel) title="Whole-panel backup" ;;
+    lp-backup-all) title="Scheduled backups" ;;
+    lp-backup-*) title="Backup of ${unit#lp-backup-}" ;;
+    lp-restore-panel) title="Restore from a whole-panel backup" ;;
+    lp-restore-*) title="Restore for ${unit#lp-restore-}" ;;
+    *) title="$unit" ;;
+  esac
+  who="${LP_USER:-}"
+  litepanel task register --user "${who:-admin}" --title "$title" --unit "$unit" >/dev/null 2>&1 || true
 }
 running() { systemctl is-active --quiet "lp-backup-$1" || systemctl is-active --quiet "lp-restore-$1"; }
