@@ -664,7 +664,7 @@
     {
       "author": "litePanel",
       "category": "Mail",
-      "core": ">=0.10.0",
+      "core": ">=0.19.5",
       "description": "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.",
       "families": [
         "debian",
@@ -681,8 +681,8 @@
       ],
       "publisher": "Postfix, Dovecot",
       "requires": [],
-      "sha256": "aa312ef481895e978f3cdb4c8e6d506876432516cc6ec73d64273fad149ff82d",
-      "size": 14659,
+      "sha256": "98e11cddd0a68f35bfd1671e9f6e9680583e2200addbd0a60e4db9a8e39a3e54",
+      "size": 15468,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
@@ -692,8 +692,8 @@
           "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte"
         }
       },
-      "url": "dist/mail-1.1.2.tar.gz",
-      "version": "1.1.2"
+      "url": "dist/mail-1.2.0.tar.gz",
+      "version": "1.2.0"
     },
     {
       "author": "litePanel",
@@ -902,7 +902,7 @@
     {
       "author": "litePanel",
       "category": "Databases",
-      "core": ">=0.10.0",
+      "core": ">=0.19.5",
       "description": "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password.",
       "families": [
         "debian",
@@ -924,8 +924,8 @@
         "php",
         "mariadb"
       ],
-      "sha256": "a2a914aac253f197222cbfcc6aecfc08359cfaab6829fa91ac18d7046fe5facb",
-      "size": 4577,
+      "sha256": "fc60e75a5e1925d4e8c014f21de9c20ba1091016d535635adbc8081837dcb5ae",
+      "size": 6357,
       "translations": {
         "fr": {
           "Databases": "Bases de données",
@@ -936,8 +936,8 @@
           "Signing in as the MariaDB root user is not allowed": "La connexion avec l'utilisateur root de MariaDB est interdite"
         }
       },
-      "url": "dist/phpmyadmin-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/phpmyadmin-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -1335,6 +1335,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796155513,
+  "generated": 1796156808,
   "version": 1
 }
