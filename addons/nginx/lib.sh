@@ -13,6 +13,28 @@ web_user() { if [ "$LP_FAMILY" = rhel ]; then echo nginx; else echo www-data; fi
 ensure_dirs() {
   install -d -m 755 "$SNIP" "$SITES" "$SNIP/php" "$SNIP/ssl" "$SNIP/app" "$SNIP/extra" /var/log/nginx/litepanel "$ACME"
   install -d -m 700 "$REG" "$ALIASES" "$SUSP"
+  write_logrotate
+}
+
+# Site logs: one file per day, kept 31 days (visitor statistics read them).
+write_logrotate() {
+  cat > /etc/logrotate.d/litepanel-sites <<'ROT'
+# Managed by litePanel (nginx addon).
+/var/log/nginx/litepanel/*.log {
+    daily
+    rotate 31
+    missingok
+    notifempty
+    compress
+    delaycompress
+    dateext
+    dateyesterday
+    sharedscripts
+    postrotate
+        [ -s /run/nginx.pid ] && kill -USR1 "$(cat /run/nginx.pid)" || true
+    endscript
+}
+ROT
 }
 
 write_global() {

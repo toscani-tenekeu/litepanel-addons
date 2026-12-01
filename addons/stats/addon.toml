@@ -1,0 +1,57 @@
+id = "stats"
+name = "Visitor statistics"
+version = "1.0.0"
+description = "Visitors, page views and data used by each website, from its web server logs (last 30 days), plus a full GoAccess report on request. Nothing is added to the websites and no visitor data leaves the server."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/stats"
+category = "Monitoring"
+core = ">=0.13.0"
+families = ["debian", "rhel"]
+requires = ["nginx"]
+order = 72
+permissions = [
+  "Reads the websites' nginx access logs (/var/log/nginx/litepanel)",
+  "Installs GoAccess the first time a full report is asked for",
+  "Saves full reports in the account's stats folder",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[[resources]]
+id = "visitors"
+label = "Visitors"
+icon = "dashboard"
+description = "Last 30 days, from the web server's logs. Visitors count each device once per period; robots, errors and files like images are left out. Numbers refresh every 10 minutes."
+list = "pages/list.sh"
+columns = [
+  { key = "domain", label = "Website" },
+  { key = "today", label = "Today" },
+  { key = "week", label = "7 days" },
+  { key = "month", label = "30 days" },
+  { key = "views", label = "Page views" },
+  { key = "data", label = "Data sent" },
+  { key = "top", label = "Top page" },
+]
+
+[[resources.row_actions]]
+id = "report"
+label = "Full report"
+script = "pages/report.sh"
+confirm = "Make a full report of the last 30 days (pages, visitors, countries, browsers, referrers)? It is saved in your stats folder."
+
+[translations.fr]
+"Visitor statistics" = "Statistiques de visites"
+"Visitors, page views and data used by each website, from its web server logs (last 30 days), plus a full GoAccess report on request. Nothing is added to the websites and no visitor data leaves the server." = "Visiteurs, pages vues et données de chaque site, depuis les journaux du serveur web (30 derniers jours), plus un rapport GoAccess complet à la demande. Rien n'est ajouté aux sites et aucune donnée de visiteur ne quitte le serveur."
+"Visitors" = "Visiteurs"
+"Last 30 days, from the web server's logs. Visitors count each device once per period; robots, errors and files like images are left out. Numbers refresh every 10 minutes." = "30 derniers jours, depuis les journaux du serveur web. Chaque appareil compte une fois par période ; les robots, les erreurs et les fichiers comme les images sont exclus. Les chiffres se mettent à jour toutes les 10 minutes."
+"Website" = "Site web"
+"Today" = "Aujourd'hui"
+"7 days" = "7 jours"
+"30 days" = "30 jours"
+"Page views" = "Pages vues"
+"Data sent" = "Données envoyées"
+"Top page" = "Page la plus vue"
+"Full report" = "Rapport complet"
+"Make a full report of the last 30 days (pages, visitors, countries, browsers, referrers)? It is saved in your stats folder." = "Créer un rapport complet des 30 derniers jours (pages, visiteurs, pays, navigateurs, sites référents) ? Il est enregistré dans votre dossier stats."
