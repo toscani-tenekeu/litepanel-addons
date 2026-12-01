@@ -1,6 +1,6 @@
 id = "runtimes"
 name = "Node.js and Python apps"
-version = "1.0.0"
+version = "1.1.0"
 description = "Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/runtimes"
@@ -31,8 +31,15 @@ uninstall = "uninstall.sh"
 key = "node_versions"
 label = "Node.js versions"
 type = "text"
-default = "22 20"
-help = "Major versions accounts can choose from, separated by spaces. The first is the default."
+default = "24 26 22"
+help = "Major versions accounts can choose from (20, 22, 24, 26), separated by spaces. The first is the default. Each one installs the first time an app uses it."
+
+[[settings]]
+key = "python_versions"
+label = "Python versions"
+type = "text"
+default = "3.13 3.14 3.12"
+help = "Versions accounts can choose from (3.11 to 3.15), separated by spaces. The first is the default. They come from python-build-standalone, checked against their SHA-256, and install the first time an app uses them."
 
 [[settings]]
 key = "max_apps"
@@ -80,8 +87,9 @@ required = true
 key = "runtime"
 label = "Runtime"
 type = "select"
-options = ["Node.js", "Python"]
-default = "Node.js"
+options = ["Node.js 24", "Node.js 26", "Node.js 22", "Node.js 20", "Python 3.13", "Python 3.14", "Python 3.15", "Python 3.12", "Python 3.11"]
+default = "Node.js 24"
+help = "The server offers some of these; the others are refused with the list of what is offered."
 required = true
 
 [[resources.fields]]
@@ -97,6 +105,19 @@ label = "Start command"
 type = "text"
 max_length = 300
 help = "Leave empty for \"npm start\" (Node.js) or \"python app.py\" (Python)."
+
+[[resources.row_actions]]
+id = "version"
+label = "Change version"
+script = "pages/version.sh"
+confirm = "The app stops, its packages are installed again for the new version, then it starts."
+
+[[resources.row_actions.fields]]
+key = "version"
+label = "Version"
+type = "select"
+options = ["Node.js 24", "Node.js 26", "Node.js 22", "Node.js 20", "Python 3.13", "Python 3.14", "Python 3.15", "Python 3.12", "Python 3.11"]
+default = "Node.js 24"
 
 [[resources.row_actions]]
 id = "restart"
@@ -155,3 +176,10 @@ script = "pages/logs.sh"
 "{0} did not start. Open Logs to see why." = "{0} n'a pas démarré. Ouvrez les journaux pour voir pourquoi."
 "{0} is stopped. Restart starts it again." = "{0} est arrêtée. Redémarrer la relance."
 "Removed {0}. Its files are still in your folder." = "{0} supprimée. Ses fichiers sont toujours dans votre dossier."
+"Python versions" = "Versions de Python"
+"Major versions accounts can choose from (20, 22, 24, 26), separated by spaces. The first is the default. Each one installs the first time an app uses it." = "Versions majeures proposées aux comptes (20, 22, 24, 26), séparées par des espaces. La première est celle par défaut. Chacune s'installe la première fois qu'une app l'utilise."
+"Versions accounts can choose from (3.11 to 3.15), separated by spaces. The first is the default. They come from python-build-standalone, checked against their SHA-256, and install the first time an app uses them." = "Versions proposées aux comptes (3.11 à 3.15), séparées par des espaces. La première est celle par défaut. Elles viennent de python-build-standalone, vérifiées par leur SHA-256, et s'installent la première fois qu'une app les utilise."
+"The server offers some of these; the others are refused with the list of what is offered." = "Le serveur en propose certaines ; les autres sont refusées avec la liste de celles proposées."
+"Change version" = "Changer de version"
+"The app stops, its packages are installed again for the new version, then it starts." = "L'app s'arrête, ses paquets sont réinstallés pour la nouvelle version, puis elle redémarre."
+"Version" = "Version"

@@ -3,7 +3,7 @@
 u="$LP_USER"; n="${LP_INPUT_NAME:-}"; d="${LP_INPUT_DOMAIN:-}"; rt="${LP_INPUT_RUNTIME:-Node.js}"
 [[ "$n" =~ ^[a-z][a-z0-9-]{0,29}$ ]] || { echo "Use lowercase letters, digits and - for the name, starting with a letter." >&2; exit 1; }
 case " ${LP_DOMAINS:-} " in *" $d "*) ;; *) echo "Pick one of your domains." >&2; exit 1 ;; esac
-case "$rt" in Node.js|Python) ;; *) echo "Pick Node.js or Python." >&2; exit 1 ;; esac
+rt=$(check_runtime "$rt") || exit 1
 install -d -m 700 "$APPS/$u"
 [ ! -e "$APPS/$u/$n" ] || { echo "You already have an app named $n." >&2; exit 1; }
 for f in "$APPS"/*/*; do [ -f "$f" ] && [ "$(get "$f" domain)" = "$d" ] && { echo "$d already runs an app." >&2; exit 1; }; done
@@ -12,13 +12,14 @@ if [ "$max" -gt 0 ] && [ "$(apps_of "$u" | grep -c . || true)" -ge "$max" ]; the
 folder="${LP_INPUT_FOLDER:-}"; folder="${folder#/}"; folder="${folder%/}"; [ -n "$folder" ] || folder="apps/$n"
 [[ "$folder" =~ ^[A-Za-z0-9._/-]{1,200}$ ]] && [[ "/$folder/" != *"/../"* ]] && [[ "/$folder/" != *"/./"* ]] || { echo "Use a folder inside your home, like apps/myapp." >&2; exit 1; }
 cmd="${LP_INPUT_COMMAND:-}"
-if [ -z "$cmd" ]; then if [ "$rt" = Python ]; then cmd="python app.py"; else cmd="npm start"; fi; fi
+if [ -z "$cmd" ]; then if [ "$(rt_kind "$rt")" = python ]; then cmd="python app.py"; else cmd="npm start"; fi; fi
+ensure_runtime "$rt" >/dev/null || exit 1
 port=$(free_port) || { echo "No free port for a new app." >&2; exit 1; }
 dir="/home/$u/$folder"
 # The folder belongs to the account; create it (and parents) as the account.
 as_user "$u" mkdir -p "$dir"
 if [ -z "$(ls -A "$dir")" ]; then
-  if [ "$rt" = Python ]; then
+  if [ "$(rt_kind "$rt")" = python ]; then
     as_user "$u" tee "$dir/app.py" >/dev/null <<'PY'
 # A starter app from litePanel. Replace it with your own; listen on the PORT variable.
 import os
@@ -52,5 +53,5 @@ nginx_render "$d"
 systemctl enable --now "$(unit "$u" "$n")" >/dev/null 2>&1
 sleep 2
 st=$(systemctl is-active "$(unit "$u" "$n")" || true)
-echo "App $n is set up on $d (folder $folder, port $port)."
+echo "App $n is set up on $d with $rt (folder $folder, port $port)."
 if [ "$st" = active ]; then echo "It is running."; else echo "It did not start yet. Open Logs to see why."; fi

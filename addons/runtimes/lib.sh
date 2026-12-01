@@ -2,14 +2,67 @@
 set -euo pipefail
 cd /
 NODE_ROOT=/opt/litepanel/node
+PY_ROOT=/opt/litepanel/python
 APPS="$LP_DATA_DIR/apps"        # apps/<user>/<name>: key=value lines
 RUN=/var/lib/litepanel-apps/run  # <user>-<name>.sh: the start script, readable by that account only
 SNIPAPP=/etc/nginx/litepanel/app
 NGINX_DIR=/var/lib/litepanel-addons/installed/nginx
 NGINX_DATA=/var/lib/litepanel-addons/data/nginx
 
-node_versions() { local v="${LP_SETTING_NODE_VERSIONS:-22 20}"; echo "$v" | tr -cs '0-9' ' '; }
-default_node() { set -- $(node_versions); echo "${1:-22}"; }
+node_versions() { local v="${LP_SETTING_NODE_VERSIONS:-24 26 22}"; echo "$v" | tr -cs '0-9' ' '; }
+default_node() { set -- $(node_versions); echo "${1:-24}"; }
+py_versions() { local v="${LP_SETTING_PYTHON_VERSIONS:-3.13 3.14 3.12}"; echo "$v" | tr -cs '0-9.' ' '; }
+default_py() { set -- $(py_versions); echo "${1:-3.13}"; }
+
+# "Node.js 22" / "Python 3.12" / old values "Node.js" and "Python" -> kind and version.
+rt_kind() { case "$1" in Node.js*) echo node ;; *) echo python ;; esac; }
+rt_ver() {
+  case "$1" in
+    "Node.js") default_node ;; "Node.js "*) echo "${1#Node.js }" ;;
+    "Python") echo system ;; "Python "*) echo "${1#Python }" ;;
+  esac
+}
+# Checks a choice against the versions the admin offers. Prints the normalised runtime.
+check_runtime() { # "Node.js 22"
+  local k v; k=$(rt_kind "$1"); v=$(rt_ver "$1")
+  if [ "$k" = node ]; then
+    case " $(node_versions) " in *" $v "*) echo "Node.js $v" ;; *) echo "Node.js $v is not offered on this server. Choose one of: $(node_versions)" >&2; return 1 ;; esac
+  else
+    [ "$v" = system ] && { echo "Python"; return 0; }
+    case " $(py_versions) " in *" $v "*) echo "Python $v" ;; *) echo "Python $v is not offered on this server. Choose one of: $(py_versions)" >&2; return 1 ;; esac
+  fi
+}
+# Installs what a runtime needs, the first time an app uses it.
+ensure_runtime() { # "Node.js 22" | "Python 3.12" | "Python"
+  local v; v=$(rt_ver "$1")
+  if [ "$(rt_kind "$1")" = node ]; then install_node "$v"; elif [ "$v" != system ]; then install_python "$v"; fi
+}
+python_bin() { local v; v=$(rt_ver "$1"); if [ "$v" = system ]; then echo python3; else echo "$PY_ROOT/$v/bin/python3"; fi; }
+
+# Installs a Python version from python-build-standalone (the builds uv uses), checked against the release's SHA-256.
+install_python() { # 3.12
+  local v=$1 meta url want tmp got
+  [[ "$v" =~ ^3\.[0-9]{1,2}$ ]] || { echo "Unknown Python version." >&2; return 1; }
+  [ -x "$PY_ROOT/$v/bin/python3" ] && return 0
+  meta=$(curl -fsSL --max-time 30 https://api.github.com/repos/astral-sh/python-build-standalone/releases/latest)
+  read -r url want < <(printf '%s' "$meta" | python3 -c '
+import json, re, sys
+v = sys.argv[1]
+for a in json.load(sys.stdin)["assets"]:
+    if re.fullmatch(r"cpython-" + re.escape(v) + r"\.[0-9]+\+[0-9]+-x86_64-unknown-linux-gnu-install_only_stripped\.tar\.gz", a["name"]):
+        print(a["browser_download_url"], (a.get("digest") or "").removeprefix("sha256:")); break' "$v")
+  [ -n "${url:-}" ] && [ -n "${want:-}" ] || { echo "Python $v was not found in the prebuilt releases." >&2; return 1; }
+  tmp=$(mktemp)
+  curl -fsSL --proto =https --max-time 600 -o "$tmp" "$url"
+  got=$(sha256sum "$tmp" | cut -d' ' -f1)
+  [ "$got" = "$want" ] || { rm -f -- "$tmp"; echo "The Python download didn't match its checksum." >&2; return 1; }
+  install -d -m 755 "$PY_ROOT" "$PY_ROOT/$v.new"
+  tar -xzf "$tmp" -C "$PY_ROOT/$v.new" --strip-components=1 --no-same-owner
+  rm -f -- "$tmp"
+  chmod -R go+rX "$PY_ROOT/$v.new"
+  rm -rf -- "${PY_ROOT:?}/${v:?}"; mv "$PY_ROOT/$v.new" "$PY_ROOT/$v"
+  echo "Python $("$PY_ROOT/$v/bin/python3" --version | cut -d' ' -f2) installed."
+}
 
 unit() { echo "lp-app-$1-$2"; }  # user name
 get() { sed -n "s/^$2=//p" "$1" | head -1; }  # file key
@@ -44,7 +97,7 @@ install_node() { # major
 # PATH for an app of a runtime ("Node.js 22", "Python").
 app_path() { # runtime folder
   case "$1" in
-    Node.js*) local m="${1#Node.js }"; [ "$m" = "Node.js" ] && m=$(default_node); echo "$NODE_ROOT/$m/bin:/usr/local/bin:/usr/bin:/bin" ;;
+    Node.js*) echo "$NODE_ROOT/$(rt_ver "$1")/bin:/usr/local/bin:/usr/bin:/bin" ;;
     *) echo "$2/.venv/bin:/usr/local/bin:/usr/bin:/bin" ;;
   esac
 }
@@ -116,7 +169,7 @@ install_deps() { # user name
   case "$runtime" in
     Node.js*) [ -f "$dir/package.json" ] && ( cd "$dir" && as_user "$u" PATH="$p" npm install --no-audit --no-fund 2>&1 | tail -5 ) ;;
     *)
-      [ -x "$dir/.venv/bin/python" ] || as_user "$u" python3 -m venv "$dir/.venv"
+      [ -x "$dir/.venv/bin/python" ] || as_user "$u" "$(python_bin "$runtime")" -m venv "$dir/.venv"
       [ -f "$dir/requirements.txt" ] && ( cd "$dir" && as_user "$u" "$dir/.venv/bin/pip" install -q -r requirements.txt 2>&1 | tail -5 )
       ;;
   esac
