@@ -49,6 +49,17 @@ HTML
   fi
 }
 
+# The PHP snippet a site uses: the account's own ("alice"), or the PHP addon's
+# choice for this domain ("alice-8.2", written in $SNIP/php/by-domain/<domain>).
+php_snip() { # user domain
+  local f="$SNIP/php/by-domain/$2" v
+  if [ -s "$f" ]; then
+    v=$(head -c 40 "$f")
+    if [[ "$v" =~ ^$1-[0-9]\.[0-9]+$ ]]; then echo "$v"; return 0; fi
+  fi
+  echo "$1"
+}
+
 render() { # domain
   local d=$1 user kind names root conf
   [ -f "$REG/$d" ] || return 0
@@ -66,6 +77,7 @@ render() { # domain
   done
   root="/home/$user/sites/$d/public"
   conf="$SITES/$d.conf"
+  local php; php=$(php_snip "$user" "$d")
   write_extra "$d" 2>/dev/null || true
   if [ -e "$SUSP/$user" ]; then
     cat > "$conf.new" <<CONF
@@ -114,12 +126,12 @@ server {
     location ^~ /.well-known/acme-challenge/ { root $ACME; default_type text/plain; try_files \$uri =404; }
     include $SNIP/ssl/$d[.]conf;
     include $SNIP/extra/$d[.]conf;
-    include $SNIP/php/$user[.]conf;
+    include $SNIP/php/$php[.]conf;
     location ~ \.php$ { return 403; }
     location ~ /\.(?!well-known) { deny all; }
     location / { try_files \$uri \$uri/ @lp_front; }
     location @lp_front {
-        include $SNIP/php/$user-front[.]conf;
+        include $SNIP/php/$php-front[.]conf;
         return 404;
     }
 }
@@ -171,7 +183,7 @@ write_extra() { # domain
       echo "location ^~ ${path%/}/ {"
       echo "    auth_basic \"Private area\";"
       echo "    auth_basic_user_file $HTP/$id;"
-      echo "    include $SNIP/php/$user[.]conf;"
+      echo "    include $SNIP/php/$(php_snip "$user" "$d")[.]conf;"
       echo "    try_files \$uri \$uri/ =404;"
       echo "}"
     done < "$PR"
