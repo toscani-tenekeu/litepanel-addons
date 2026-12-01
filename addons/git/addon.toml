@@ -1,13 +1,13 @@
 id = "git"
 name = "Git deploy"
-version = "1.0.2"
+version = "1.1.0"
 description = "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/git"
 category = "Web"
 logo = "git"
 publisher = "Git project"
-core = ">=0.4.0"
+core = ">=0.20.5"
 families = ["debian", "rhel"]
 requires = ["nginx"]
 order = 26
@@ -81,11 +81,24 @@ label = "Deploy key"
 script = "pages/key.sh"
 
 [[resources.row_actions]]
-id = "auto"
-label = "Auto update on/off"
+id = "auto-on"
+label = "Turn on auto update"
 script = "pages/auto.sh"
+when = "auto_on=0"
+confirm = "The site will pull new commits by itself every 10 minutes."
+
+[[resources.row_actions]]
+id = "auto-off"
+label = "Turn off auto update"
+script = "pages/auto.sh"
+when = "auto_on=1"
+confirm = "The site will update only when you press Pull now."
 
 [translations.fr]
+"Turn on auto update" = "Activer la mise à jour auto"
+"Turn off auto update" = "Couper la mise à jour auto"
+"The site will pull new commits by itself every 10 minutes." = "Le site récupérera les nouveaux commits tout seul toutes les 10 minutes."
+"The site will update only when you press Pull now." = "Le site ne se mettra à jour que quand vous appuyez sur Récupérer."
 "Git deploy" = "Déploiement Git"
 "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key." = "Les comptes mettent un dépôt Git sur l'un de leurs domaines, le mettent à jour en un clic, ou le laissent se mettre à jour toutes les 10 minutes. Les dépôts privés fonctionnent avec une clé de déploiement."
 "Installs git" = "Installe git"
