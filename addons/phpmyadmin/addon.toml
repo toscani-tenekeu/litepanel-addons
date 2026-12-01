@@ -1,6 +1,6 @@
 id = "phpmyadmin"
 name = "phpMyAdmin"
-version = "1.0.1"
+version = "1.0.2"
 description = "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/phpmyadmin"
@@ -51,8 +51,10 @@ columns = [
   { key = "url", label = "Address" },
   { key = "how", label = "Sign in with" },
 ]
+open = { key = "url", label = "Open phpMyAdmin" }
 
 [translations.fr]
+"Open phpMyAdmin" = "Ouvrir phpMyAdmin"
 "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password." = "Gérez les bases MariaDB dans le navigateur. Les comptes se connectent avec un utilisateur de base et son mot de passe."
 "Databases" = "Bases de données"
 "Downloads phpMyAdmin from phpmyadmin.net (checked against its SHA-256) to /var/lib/litepanel-pma" = "Télécharge phpMyAdmin depuis phpmyadmin.net (vérifié avec son SHA-256) dans /var/lib/litepanel-pma"

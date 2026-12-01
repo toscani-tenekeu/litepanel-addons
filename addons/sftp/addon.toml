@@ -1,6 +1,6 @@
 id = "sftp"
 name = "SFTP access"
-version = "1.0.2"
+version = "1.0.3"
 description = "Lets accounts upload files with any SFTP client (FileZilla, WinSCP, Cyberduck) using a password or an SSH key. No shell access."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sftp"
@@ -35,9 +35,9 @@ icon = "terminal"
 description = "Connect with any SFTP client to your server on port 22, with your account name. You start in your home folder."
 list = "pages/list.sh"
 columns = [
-  { key = "user", label = "Username" },
-  { key = "host", label = "Server" },
-  { key = "port", label = "Port" },
+  { key = "user", label = "Username", copy = true },
+  { key = "host", label = "Server", copy = true },
+  { key = "port", label = "Port", copy = true },
   { key = "password", label = "Password" },
   { key = "keys", label = "SSH keys" },
 ]

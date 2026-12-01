@@ -1,6 +1,6 @@
 id = "redis"
 name = "Redis"
-version = "1.0.1"
+version = "1.0.2"
 description = "A Redis server for caching and queues. Each account gets its own Redis user, which can only use keys that start with its name."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/redis"
@@ -48,7 +48,7 @@ create_label = "Turn on Redis"
 delete = "pages/delete.sh"
 delete_confirm = "Turn off Redis for this account? Its user is removed and its keys are deleted."
 columns = [
-  { key = "user", label = "User" },
+  { key = "user", label = "User", copy = true },
   { key = "prefix", label = "Keys" },
   { key = "keys", label = "Number of keys" },
   { key = "engine", label = "Engine" },

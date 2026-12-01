@@ -1,6 +1,6 @@
 id = "ftp"
 name = "FTP accounts"
-version = "1.0.2"
+version = "1.0.3"
 description = "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ftp"
@@ -77,9 +77,9 @@ create_label = "New FTP account"
 delete = "pages/delete.sh"
 delete_confirm = "Remove this FTP account? Its files stay in your folder."
 columns = [
-  { key = "login", label = "User name" },
+  { key = "login", label = "User name", copy = true },
   { key = "folder", label = "Folder" },
-  { key = "server", label = "Server" },
+  { key = "server", label = "Server", copy = true },
 ]
 
 [[resources.fields]]

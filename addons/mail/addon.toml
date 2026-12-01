@@ -1,6 +1,6 @@
 id = "mail"
 name = "Mail"
-version = "1.1.1"
+version = "1.1.2"
 description = "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mail"
@@ -97,10 +97,10 @@ create_label = "New email account"
 delete = "pages/mailboxes-delete.sh"
 delete_confirm = "Delete this email account and all its mail? This cannot be undone."
 columns = [
-  { key = "address", label = "Address" },
+  { key = "address", label = "Address", copy = true },
   { key = "quota", label = "Size limit" },
   { key = "used", label = "Used" },
-  { key = "server", label = "Mail server" },
+  { key = "server", label = "Mail server", copy = true },
 ]
 
 [[resources.fields]]
@@ -252,7 +252,7 @@ create_label = "New autoresponder"
 delete = "pages/auto-delete.sh"
 delete_confirm = "Turn off this automatic reply?"
 columns = [
-  { key = "address", label = "Email account" },
+  { key = "address", label = "Email account", copy = true },
   { key = "subject", label = "Subject" },
   { key = "days", label = "Once every (days)" },
 ]
