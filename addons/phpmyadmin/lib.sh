@@ -67,7 +67,46 @@ write_config() {
 \$cfg['LoginCookieValidity'] = 3600;
 PHP
   fi
+  # Server 2: one-click sign-in from the panel (lp-sso.php puts a temporary user in the session).
+  if ! grep -q "'signon'" "$f"; then
+    cat >> "$f" <<'PHP'
+$i = 2;
+$cfg['Servers'][$i]['auth_type'] = 'signon';
+$cfg['Servers'][$i]['host'] = 'localhost';
+$cfg['Servers'][$i]['verbose'] = 'Signed in from the panel';
+$cfg['Servers'][$i]['SignonSession'] = 'LPSSO';
+$cfg['Servers'][$i]['SignonURL'] = 'lp-sso.php';
+$cfg['Servers'][$i]['LogoutURL'] = 'index.php?server=1';
+$cfg['ServerDefault'] = 1;
+PHP
+  fi
   chown root:"$PUSER" "$f"; chmod 640 "$f"
+  write_sso
+}
+
+# The page behind "Open" on a database: takes a one-time token, signs in, opens the database.
+SSOD=$BASE/sso
+write_sso() {
+  install -d -m 770 -o root -g "$PUSER" "$SSOD"
+  cat > "$WWW/lp-sso.php" <<'PHP'
+<?php
+// Managed by litePanel (phpMyAdmin addon): one-click sign-in with a one-time token.
+$t = $_GET['t'] ?? '';
+if (!preg_match('/^[A-Za-z0-9]{40}$/', $t)) { http_response_code(400); exit('This sign-in link is not valid. Open the database again from the panel.'); }
+$f = '/var/lib/litepanel-pma/sso/' . $t;
+$d = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
+@unlink($f);
+if (!is_array($d) || ($d['exp'] ?? 0) < time()) { http_response_code(410); exit('This sign-in link has expired. Open the database again from the panel.'); }
+session_set_cookie_params(['path' => dirname($_SERVER['SCRIPT_NAME']) . '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
+session_name('LPSSO');
+session_start();
+$_SESSION['PMA_single_signon_user'] = $d['user'];
+$_SESSION['PMA_single_signon_password'] = $d['pass'];
+$_SESSION['PMA_single_signon_host'] = 'localhost';
+session_write_close();
+header('Location: index.php?route=/database/structure&server=2&db=' . rawurlencode($d['db']));
+PHP
+  chown root:"$PUSER" "$WWW/lp-sso.php"; chmod 644 "$WWW/lp-sso.php"
 }
 
 write_pool() {

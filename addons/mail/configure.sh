@@ -147,6 +147,11 @@ passdb litepanel {
   driver = passwd-file
   passwd_file_path = $DV/users
 }
+# One-click webmail sign-in from the panel: short-lived extra passwords (mailboxes-login.sh).
+passdb litepanel-sso {
+  driver = passwd-file
+  passwd_file_path = $DV/sso
+}
 userdb litepanel {
   driver = passwd-file
   passwd_file_path = $DV/users
@@ -206,6 +211,10 @@ mail_plugins = \$mail_plugins quota
 passdb {
   driver = passwd-file
   args = scheme=SHA512-CRYPT username_format=%Lu $DV/users
+}
+passdb {
+  driver = passwd-file
+  args = username_format=%Lu $DV/sso
 }
 userdb {
   driver = passwd-file
