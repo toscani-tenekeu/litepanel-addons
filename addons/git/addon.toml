@@ -1,0 +1,106 @@
+id = "git"
+name = "Git deploy"
+version = "1.0.0"
+description = "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/git"
+category = "Web"
+core = ">=0.4.0"
+families = ["debian", "rhel"]
+requires = ["nginx"]
+order = 26
+permissions = [
+  "Installs git",
+  "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories",
+  "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[resources]]
+id = "repos"
+label = "Git"
+icon = "download"
+description = "Put a Git repository on one of your domains. For a private repository, add the deploy key (Deploy key button) to it first, with read access, and use its SSH address (git@...)."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "Add a repository"
+delete = "pages/delete.sh"
+delete_confirm = "Stop deploying this repository? Its files stay in the folder."
+columns = [
+  { key = "domain", label = "Domain" },
+  { key = "url", label = "Repository" },
+  { key = "branch", label = "Branch" },
+  { key = "commit", label = "Last commit" },
+  { key = "auto", label = "Updates" },
+]
+
+[[resources.fields]]
+key = "domain"
+label = "Domain"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "url"
+label = "Repository address"
+type = "text"
+required = true
+max_length = 300
+help = "https://github.com/you/site.git, or git@github.com:you/site.git for a private one."
+
+[[resources.fields]]
+key = "branch"
+label = "Branch"
+type = "text"
+default = "main"
+max_length = 100
+
+[[resources.fields]]
+key = "auto"
+label = "Update every 10 minutes"
+type = "bool"
+default = false
+
+[[resources.row_actions]]
+id = "pull"
+label = "Pull now"
+script = "pages/pull.sh"
+
+[[resources.row_actions]]
+id = "key"
+label = "Deploy key"
+script = "pages/key.sh"
+
+[[resources.row_actions]]
+id = "auto"
+label = "Auto update on/off"
+script = "pages/auto.sh"
+
+[translations.fr]
+"Git deploy" = "Déploiement Git"
+"Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key." = "Les comptes mettent un dépôt Git sur l'un de leurs domaines, le mettent à jour en un clic, ou le laissent se mettre à jour toutes les 10 minutes. Les dépôts privés fonctionnent avec une clé de déploiement."
+"Installs git" = "Installe git"
+"Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories" = "Donne à chaque compte une clé de déploiement (~/.ssh/litepanel_deploy) pour lire les dépôts privés"
+"Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account" = "Lance toutes les 10 minutes une mise à jour des dépôts qui le demandent, avec leur compte"
+"Put a Git repository on one of your domains. For a private repository, add the deploy key (Deploy key button) to it first, with read access, and use its SSH address (git@...)." = "Mettez un dépôt Git sur l'un de vos domaines. Pour un dépôt privé, ajoutez-y d'abord la clé de déploiement (bouton Clé de déploiement), en lecture, et utilisez son adresse SSH (git@...)."
+"Add a repository" = "Ajouter un dépôt"
+"Stop deploying this repository? Its files stay in the folder." = "Arrêter de déployer ce dépôt ? Ses fichiers restent dans le dossier."
+"Domain" = "Domaine"
+"Repository" = "Dépôt"
+"Branch" = "Branche"
+"Last commit" = "Dernier commit"
+"Updates" = "Mises à jour"
+"Repository address" = "Adresse du dépôt"
+"https://github.com/you/site.git, or git@github.com:you/site.git for a private one." = "https://github.com/vous/site.git, ou git@github.com:vous/site.git pour un dépôt privé."
+"Update every 10 minutes" = "Mettre à jour toutes les 10 minutes"
+"Pull now" = "Mettre à jour"
+"Deploy key" = "Clé de déploiement"
+"Auto update on/off" = "Mise à jour auto oui/non"
+"Every 10 minutes" = "Toutes les 10 minutes"
+"By hand" = "À la main"

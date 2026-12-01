@@ -19,6 +19,43 @@ elif [ ! -s "$cert" ] || ! openssl x509 -in "$cert" -noout -subject 2>/dev/null 
   chmod 600 "$key"
 fi
 
+# Spam filter (Rspamd): checks incoming mail; mail it marks goes to the Junk folder.
+spam_milter=""
+if [ "${LP_SETTING_SPAM_FILTER:-0}" = "1" ]; then
+  if ! command -v rspamd >/dev/null 2>&1; then
+    if [ "$LP_FAMILY" = rhel ]; then dnf install -y -q rspamd; else apt-get install -y -qq rspamd >/dev/null; fi
+  fi
+  install -d -m 755 /etc/rspamd/local.d
+  cat > /etc/rspamd/local.d/worker-proxy.inc <<CONF
+# Managed by litePanel (mail addon).
+milter = yes;
+bind_socket = "127.0.0.1:11332";
+timeout = 120s;
+upstream "local" { default = yes; self_scan = yes; }
+CONF
+  cat > /etc/rspamd/local.d/actions.conf <<CONF
+# Managed by litePanel (mail addon): mark at 6, refuse at 15.
+add_header = 6;
+reject = 15;
+greylist = null;
+CONF
+  echo 'enabled = false; # Managed by litePanel: OpenDKIM signs.' > /etc/rspamd/local.d/dkim_signing.conf
+  echo 'enabled = false; # Managed by litePanel: no Redis needed.' > /etc/rspamd/local.d/greylist.conf
+  systemctl enable rspamd >/dev/null 2>&1; systemctl restart rspamd
+  spam_milter=", inet:127.0.0.1:11332"
+  sieve_before=1
+else
+  sieve_before=0
+  if systemctl is-active -q rspamd 2>/dev/null; then systemctl disable --now rspamd >/dev/null 2>&1 || true; fi
+fi
+install -d -m 755 /etc/dovecot/litepanel-sieve
+cat > /etc/dovecot/litepanel-sieve/spam.sieve <<'SIEVE'
+# Managed by litePanel (mail addon): mail marked as spam goes to Junk.
+require ["fileinto"];
+if anyof (header :contains "X-Spam" "Yes", header :contains "X-Spam-Status" "Yes") { fileinto "Junk"; stop; }
+SIEVE
+sievec /etc/dovecot/litepanel-sieve/spam.sieve 2>/dev/null || true
+
 # Postfix.
 mb=$(( $(num "${LP_SETTING_MAX_MESSAGE_MB:-}" 50) * 1024 * 1024 ))
 rbl=""
@@ -50,7 +87,7 @@ postconf -e \
   "message_size_limit = $mb" \
   "mailbox_size_limit = 0" \
   "milter_default_action = accept" \
-  "smtpd_milters = inet:127.0.0.1:8891" \
+  "smtpd_milters = inet:127.0.0.1:8891$spam_milter" \
   "non_smtpd_milters = inet:127.0.0.1:8891"
 # Submission (587, STARTTLS) and SMTPS (465): signed-in senders only, and only as themselves.
 for svc in submission/inet smtps/inet; do
@@ -91,7 +128,18 @@ protocol imap {
 # Debian's default strips the domain for LMTP (system users); mailboxes here are full addresses.
 protocol lmtp {
   auth_username_format = %{user | lower}
+  mail_plugins {
+    sieve = yes
+  }
 }
+# Each mailbox's own Sieve script (autoresponder), and the spam rule before it.
+sieve_script personal {
+  type = personal
+  driver = file
+  path = ~/sieve
+  active_path = ~/.dovecot.sieve
+}
+$( [ "$sieve_before" = 1 ] && printf 'sieve_script spam {\n  type = before\n  driver = file\n  path = /etc/dovecot/litepanel-sieve/spam.sieve\n}\n' )
 # One quota root; each mailbox's limit comes from the user list (grace: 10 MB by default).
 quota "Mailbox" {
 }
@@ -102,6 +150,31 @@ passdb litepanel {
 userdb litepanel {
   driver = passwd-file
   passwd_file_path = $DV/users
+}
+# Every mailbox gets the usual folders, created and subscribed, so webmail and mail apps
+# find Sent, Drafts, Junk, Trash and Archive without asking.
+namespace inbox {
+  inbox = yes
+  mailbox Drafts {
+    special_use = \\Drafts
+    auto = subscribe
+  }
+  mailbox Sent {
+    special_use = \\Sent
+    auto = subscribe
+  }
+  mailbox Junk {
+    special_use = \\Junk
+    auto = subscribe
+  }
+  mailbox Trash {
+    special_use = \\Trash
+    auto = subscribe
+  }
+  mailbox Archive {
+    special_use = \\Archive
+    auto = subscribe
+  }
 }
 service lmtp {
   unix_listener /var/spool/postfix/private/dovecot-lmtp {
@@ -141,9 +214,40 @@ userdb {
 protocol imap {
   mail_plugins = \$mail_plugins imap_quota
 }
+protocol lmtp {
+  mail_plugins = \$mail_plugins sieve
+}
 plugin {
   quota = maildir:Mailbox
   quota_grace = 5%%
+  # Each mailbox's own Sieve script (autoresponder), and the spam rule before it.
+  sieve = file:~/sieve;active=~/.dovecot.sieve
+$( [ "$sieve_before" = 1 ] && echo '  sieve_before = /etc/dovecot/litepanel-sieve/spam.sieve' )
+}
+# Every mailbox gets the usual folders, created and subscribed, so webmail and mail apps
+# find Sent, Drafts, Junk, Trash and Archive without asking.
+namespace inbox {
+  inbox = yes
+  mailbox Drafts {
+    special_use = \\Drafts
+    auto = subscribe
+  }
+  mailbox Sent {
+    special_use = \\Sent
+    auto = subscribe
+  }
+  mailbox Junk {
+    special_use = \\Junk
+    auto = subscribe
+  }
+  mailbox Trash {
+    special_use = \\Trash
+    auto = subscribe
+  }
+  mailbox Archive {
+    special_use = \\Archive
+    auto = subscribe
+  }
 }
 service lmtp {
   unix_listener /var/spool/postfix/private/dovecot-lmtp {

@@ -5,11 +5,11 @@ if [ "$LP_FAMILY" = rhel ]; then
   # EPEL's OpenDKIM needs libmemcached from CRB (CodeReady Builder).
   dnf install -y -q dnf-plugins-core >/dev/null
   dnf config-manager --set-enabled crb 2>/dev/null || dnf config-manager --set-enabled powertools 2>/dev/null || true
-  dnf install -y -q postfix dovecot opendkim opendkim-tools openssl
+  dnf install -y -q postfix dovecot dovecot-pigeonhole opendkim opendkim-tools openssl
 else
   apt-get update -qq
   echo "postfix postfix/main_mailer_type select No configuration" | debconf-set-selections
-  apt-get install -y -qq postfix dovecot-imapd dovecot-pop3d dovecot-lmtpd opendkim opendkim-tools openssl >/dev/null
+  apt-get install -y -qq postfix dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-sieve opendkim opendkim-tools openssl >/dev/null
 fi
 # Postfix may have no main.cf after "No configuration".
 [ -f /etc/postfix/main.cf ] || cp /usr/share/postfix/main.cf.debian /etc/postfix/main.cf 2>/dev/null || touch /etc/postfix/main.cf

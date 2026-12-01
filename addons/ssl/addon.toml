@@ -1,6 +1,6 @@
 id = "ssl"
 name = "SSL certificates"
-version = "1.0.4"
+version = "1.0.5"
 description = "Free Let's Encrypt certificates for every site, issued when a domain is added and renewed automatically."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ssl"
@@ -72,6 +72,25 @@ id = "renew"
 label = "Renew due certificates now"
 script = "actions/renew.sh"
 
+[[resources]]
+id = "certs"
+label = "SSL certificates"
+icon = "lock"
+description = "Free Let's Encrypt certificates for your websites. They renew by themselves; a new domain gets one as soon as it points to this server."
+list = "pages/list.sh"
+columns = [
+  { key = "domain", label = "Website" },
+  { key = "status", label = "Status" },
+  { key = "names", label = "Covers" },
+  { key = "expires", label = "Valid until" },
+]
+
+[[resources.row_actions]]
+id = "issue"
+label = "Get or renew certificate"
+script = "pages/issue.sh"
+
+
 [translations.fr]
 "SSL certificates" = "Certificats SSL"
 "Free Let's Encrypt certificates for every site, issued when a domain is added and renewed automatically." = "Des certificats Let's Encrypt gratuits pour chaque site, émis à l'ajout d'un domaine et renouvelés automatiquement."
@@ -95,3 +114,15 @@ script = "actions/renew.sh"
 "Skipped {0}: it does not point anywhere yet. Use \"Get missing certificates\" once DNS is set." = "{0} ignoré : il ne pointe encore nulle part. Utilisez « Obtenir les certificats manquants » une fois le DNS configuré."
 "HTTPS is on for: {0}" = "HTTPS est activé pour : {0}"
 "Ready. New domains get a certificate automatically, and any still missing is retried every hour." = "Prêt. Les nouveaux domaines reçoivent un certificat automatiquement, et ceux qui manquent sont retentés chaque heure."
+"Free Let's Encrypt certificates for your websites. They renew by themselves; a new domain gets one as soon as it points to this server." = "Certificats Let's Encrypt gratuits pour vos sites. Ils se renouvellent seuls ; un nouveau domaine en reçoit un dès qu'il pointe vers ce serveur."
+"Website" = "Site web"
+"Covers" = "Couvre"
+"Valid until" = "Valide jusqu'au"
+"Get or renew certificate" = "Obtenir ou renouveler le certificat"
+"Active" = "Actif"
+"Expired" = "Expiré"
+"Missing" = "Manquant"
+"Not pointing here yet" = "Ne pointe pas encore ici"
+"This domain is not yours." = "Ce domaine n'est pas à vous."
+"{0} has no website." = "{0} n'a pas de site."
+"Let's Encrypt could not check {0}. Make sure it points to this server." = "Let's Encrypt n'a pas pu vérifier {0}. Vérifiez qu'il pointe vers ce serveur."
