@@ -1,0 +1,25 @@
+id = "backup-files"
+name = "Backup: website files"
+version = "1.0.0"
+description = "Backs up an account's files (its home folder, websites included; mail and temporary files are left to their own parts) and restores all of them or one folder."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-files"
+category = "Backups"
+core = ">=0.17.0"
+families = ["debian", "rhel"]
+order = 70
+permissions = [
+  "Reads accounts' home folders as root to back them up",
+  "Restores as the account's own user, so a restore can never write where the account could not",
+]
+
+[scripts]
+install = "install.sh"
+
+[hooks]
+"backup.export" = "hooks/export.sh"
+"backup.import" = "hooks/import.sh"
+
+[translations.fr]
+"Backup: website files" = "Sauvegarde : fichiers des sites"
+"Backs up an account's files (its home folder, websites included; mail and temporary files are left to their own parts) and restores all of them or one folder." = "Sauvegarde les fichiers d'un compte (son dossier, sites compris ; le mail et les fichiers temporaires ont leurs propres parties) et les restaure en entier ou un dossier."

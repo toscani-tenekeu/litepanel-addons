@@ -1,0 +1,301 @@
+id = "backups"
+name = "Backups"
+version = "2.0.0"
+description = "Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backups"
+category = "Backups"
+core = ">=0.17.0"
+families = ["debian", "rhel"]
+order = 69
+permissions = [
+  "Saves backups in /var/backups/litepanel (root only)",
+  "Runs backups and restores in the background as their own systemd units, so they can be stopped",
+  "Recreates deleted accounts from their backups (with their own passwords)",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.deleted" = "hooks/account-deleted.sh"
+
+[[settings]]
+key = "hour"
+label = "Automatic backups at (hour, 0-23)"
+type = "number"
+default = 3
+min = 0
+max = 23
+
+[[settings]]
+key = "default_frequency"
+label = "Default for accounts"
+type = "select"
+options = ["Daily", "Weekly", "Off"]
+default = "Daily"
+help = "Each account can change it on its Backups page."
+
+[[settings]]
+key = "keep"
+label = "Backups kept per account"
+type = "number"
+default = 7
+min = 1
+max = 365
+
+[[settings]]
+key = "panel_weekly"
+label = "Back up the whole panel every Sunday"
+type = "bool"
+default = true
+
+[[settings]]
+key = "panel_keep"
+label = "Whole-panel backups kept"
+type = "number"
+default = 3
+min = 1
+max = 52
+
+[[actions]]
+id = "run-all"
+label = "Run due backups now"
+script = "admin/run-all.sh"
+confirm = "Back up every account whose schedule is due now, in the background?"
+
+[[resources]]
+id = "backups"
+label = "Backups"
+icon = "archive"
+description = "Your backups, newest first. Restoring puts back what is in the backup: everything, one part, or one folder, database or mailbox."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "Back up now"
+delete = "pages/delete.sh"
+delete_confirm = "Delete this backup? (On a running line: stop it.)"
+columns = [
+  { key = "date", label = "Date" },
+  { key = "parts", label = "Contains" },
+  { key = "size", label = "Size" },
+  { key = "status", label = "Status" },
+]
+
+[[resources.fields]]
+key = "files"
+label = "Website files"
+type = "bool"
+default = true
+
+[[resources.fields]]
+key = "databases"
+label = "Databases"
+type = "bool"
+default = true
+
+[[resources.fields]]
+key = "mail"
+label = "Email"
+type = "bool"
+default = true
+
+[[resources.fields]]
+key = "dns"
+label = "DNS zones"
+type = "bool"
+default = true
+
+[[resources.row_actions]]
+id = "restore"
+label = "Restore"
+script = "pages/restore.sh"
+danger = true
+confirm = "What is in this backup replaces what your account has now. Continue?"
+
+[[resources.row_actions.fields]]
+key = "what"
+label = "What"
+type = "select"
+options = ["Everything", "Files", "Databases", "Email", "DNS"]
+default = "Everything"
+
+[[resources.row_actions.fields]]
+key = "item"
+label = "Only this (optional)"
+type = "text"
+max_length = 500
+help = "A folder (sites/example.com/public), a database (alice_shop) or a mailbox (info@example.com). Pick its part above."
+
+[[resources.row_actions]]
+id = "copy"
+label = "Copy to my files"
+script = "pages/copy.sh"
+confirm = "Put a copy in backups/ in your files, to download it? It uses your disk space until you delete it."
+
+[[resources]]
+id = "schedule"
+label = "Backup schedule"
+icon = "clock"
+description = "When your account is backed up automatically, and what."
+list = "pages/schedule-list.sh"
+columns = [
+  { key = "frequency", label = "How often" },
+  { key = "parts", label = "What" },
+  { key = "hour", label = "Around" },
+  { key = "last", label = "Last automatic backup" },
+]
+
+[[resources.row_actions]]
+id = "set"
+label = "Change"
+script = "pages/schedule-set.sh"
+
+[[resources.row_actions.fields]]
+key = "frequency"
+label = "How often"
+type = "select"
+options = ["Daily", "Weekly", "Off"]
+default = "Daily"
+
+[[resources.row_actions.fields]]
+key = "files"
+label = "Website files"
+type = "bool"
+default = true
+
+[[resources.row_actions.fields]]
+key = "databases"
+label = "Databases"
+type = "bool"
+default = true
+
+[[resources.row_actions.fields]]
+key = "mail"
+label = "Email"
+type = "bool"
+default = true
+
+[[resources.row_actions.fields]]
+key = "dns"
+label = "DNS zones"
+type = "bool"
+default = true
+
+[[resources]]
+id = "all"
+scope = "admin"
+label = "All backups"
+icon = "archive"
+description = "Every backup on this server. Restore one to put an account back (it is created again if it was deleted, with its own password), a reseller with all its accounts, or the whole panel on a new server. Import a backup from another server with its link."
+list = "admin/list.sh"
+create = "admin/create.sh"
+create_label = "Back up or import"
+delete = "admin/delete.sh"
+delete_confirm = "Delete this backup? (On a running line: stop it.)"
+columns = [
+  { key = "account", label = "Account" },
+  { key = "date", label = "Date" },
+  { key = "parts", label = "Contains" },
+  { key = "size", label = "Size" },
+  { key = "status", label = "Status" },
+]
+
+[[resources.fields]]
+key = "what"
+label = "What"
+type = "select"
+options = ["Whole panel", "One account", "Import from a URL"]
+default = "Whole panel"
+
+[[resources.fields]]
+key = "account"
+label = "Account (for one account)"
+type = "text"
+max_length = 16
+
+[[resources.fields]]
+key = "url"
+label = "Link (for an import)"
+type = "text"
+max_length = 1000
+help = "An https:// link to a backup made by litePanel on another server."
+
+[[resources.row_actions]]
+id = "restore"
+label = "Restore"
+script = "admin/restore.sh"
+danger = true
+confirm = "Accounts in this backup are created again if missing, and what the backup holds replaces what they have now. Continue?"
+
+[[resources.row_actions.fields]]
+key = "parent"
+label = "Under reseller (optional)"
+type = "text"
+max_length = 16
+help = "Put a restored hosting account under this reseller instead of its own."
+
+[[resources.row_actions.fields]]
+key = "only"
+label = "Only this account (optional)"
+type = "text"
+max_length = 16
+help = "From a reseller's or the whole panel's backup."
+
+[translations.fr]
+"Backups" = "Sauvegardes"
+"Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server." = "Des sauvegardes que les comptes choisissent eux-mêmes (fichiers des sites, bases de données, email, DNS : chaque partie est son propre addon), planifiées ou à la demande, et la restauration de tout ou d'un dossier, d'une base ou d'une boîte mail. Les admins sauvegardent et restaurent un compte entier, un revendeur avec ses comptes, ou tout le panneau, ici ou sur un autre serveur."
+"Automatic backups at (hour, 0-23)" = "Sauvegardes automatiques à (heure, 0-23)"
+"Default for accounts" = "Par défaut pour les comptes"
+"Each account can change it on its Backups page." = "Chaque compte peut le changer sur sa page Sauvegardes."
+"Daily" = "Chaque jour"
+"Weekly" = "Chaque semaine"
+"Off" = "Désactivé"
+"Backups kept per account" = "Sauvegardes gardées par compte"
+"Back up the whole panel every Sunday" = "Sauvegarder tout le panneau chaque dimanche"
+"Whole-panel backups kept" = "Sauvegardes du panneau gardées"
+"Run due backups now" = "Lancer maintenant les sauvegardes prévues"
+"Back up every account whose schedule is due now, in the background?" = "Sauvegarder maintenant, en arrière-plan, tous les comptes dont la sauvegarde est prévue ?"
+"Your backups, newest first. Restoring puts back what is in the backup: everything, one part, or one folder, database or mailbox." = "Vos sauvegardes, les plus récentes d'abord. Restaurer remet ce qui est dans la sauvegarde : tout, une partie, ou un dossier, une base ou une boîte mail."
+"Back up now" = "Sauvegarder maintenant"
+"Delete this backup? (On a running line: stop it.)" = "Supprimer cette sauvegarde ? (Sur une ligne en cours : l'arrêter.)"
+"Date" = "Date"
+"Contains" = "Contient"
+"Size" = "Taille"
+"Status" = "État"
+"Website files" = "Fichiers des sites"
+"Databases" = "Bases de données"
+"Email" = "Email"
+"DNS zones" = "Zones DNS"
+"Restore" = "Restaurer"
+"What is in this backup replaces what your account has now. Continue?" = "Ce qui est dans cette sauvegarde remplace ce que votre compte a maintenant. Continuer ?"
+"What" = "Quoi"
+"Everything" = "Tout"
+"Files" = "Fichiers"
+"DNS" = "DNS"
+"Only this (optional)" = "Seulement ceci (facultatif)"
+"A folder (sites/example.com/public), a database (alice_shop) or a mailbox (info@example.com). Pick its part above." = "Un dossier (sites/example.com/public), une base (alice_shop) ou une boîte mail (info@example.com). Choisissez sa partie au-dessus."
+"Copy to my files" = "Copier dans mes fichiers"
+"Put a copy in backups/ in your files, to download it? It uses your disk space until you delete it." = "Mettre une copie dans backups/ de vos fichiers, pour la télécharger ? Elle utilise votre espace disque jusqu'à ce que vous la supprimiez."
+"Backup schedule" = "Planning des sauvegardes"
+"When your account is backed up automatically, and what." = "Quand votre compte est sauvegardé automatiquement, et quoi."
+"How often" = "Fréquence"
+"Around" = "Vers"
+"Last automatic backup" = "Dernière sauvegarde automatique"
+"Change" = "Modifier"
+"All backups" = "Toutes les sauvegardes"
+"Every backup on this server. Restore one to put an account back (it is created again if it was deleted, with its own password), a reseller with all its accounts, or the whole panel on a new server. Import a backup from another server with its link." = "Toutes les sauvegardes de ce serveur. Restaurez-en une pour remettre un compte (recréé s'il a été supprimé, avec son propre mot de passe), un revendeur avec tous ses comptes, ou tout le panneau sur un nouveau serveur. Importez une sauvegarde d'un autre serveur avec son lien."
+"Back up or import" = "Sauvegarder ou importer"
+"Account" = "Compte"
+"Whole panel" = "Tout le panneau"
+"One account" = "Un compte"
+"Import from a URL" = "Importer depuis un lien"
+"Account (for one account)" = "Compte (pour un compte)"
+"Link (for an import)" = "Lien (pour un import)"
+"An https:// link to a backup made by litePanel on another server." = "Un lien https:// vers une sauvegarde faite par litePanel sur un autre serveur."
+"Accounts in this backup are created again if missing, and what the backup holds replaces what they have now. Continue?" = "Les comptes de cette sauvegarde sont recréés s'ils manquent, et ce que contient la sauvegarde remplace ce qu'ils ont maintenant. Continuer ?"
+"Under reseller (optional)" = "Sous le revendeur (facultatif)"
+"Put a restored hosting account under this reseller instead of its own." = "Placer un compte d'hébergement restauré sous ce revendeur plutôt que le sien."
+"Only this account (optional)" = "Seulement ce compte (facultatif)"
+"From a reseller's or the whole panel's backup." = "Depuis la sauvegarde d'un revendeur ou de tout le panneau."

@@ -1,0 +1,24 @@
+id = "backup-dns"
+name = "Backup: DNS zones"
+version = "1.0.0"
+description = "Backs up the DNS records of an account's domains, including the ones added by hand, and puts them back."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-dns"
+category = "Backups"
+core = ">=0.17.0"
+families = ["debian", "rhel"]
+order = 73
+permissions = [
+  "Reads and writes the account's zones in the DNS addon (PowerDNS)",
+]
+
+[scripts]
+install = "install.sh"
+
+[hooks]
+"backup.export" = "hooks/export.sh"
+"backup.import" = "hooks/import.sh"
+
+[translations.fr]
+"Backup: DNS zones" = "Sauvegarde : zones DNS"
+"Backs up the DNS records of an account's domains, including the ones added by hand, and puts them back." = "Sauvegarde les enregistrements DNS des domaines d'un compte, y compris ceux ajoutés à la main, et les remet."
