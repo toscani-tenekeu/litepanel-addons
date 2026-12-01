@@ -16,6 +16,12 @@ pp() { pure-pw "$@" -f "$PASSWD" -m; }   # -m: update the database every time
 # The certificate FTP clients see: the panel's own (Let's Encrypt) when it has one, else a self-signed one.
 write_pem() {
   [ -d /etc/ssl/private ] || install -d -m 710 /etc/ssl/private
+  # FTP 1.0.0 and 1.0.1 set this folder to 700, which stops PostgreSQL (group ssl-cert)
+  # from reading its key. Put back the system's own 710 when that is what happened.
+  if [ "$(stat -c %a /etc/ssl/private)" = 700 ] && getent group ssl-cert >/dev/null && [ "$(stat -c %G /etc/ssl/private)" = ssl-cert ]; then
+    chmod 710 /etc/ssl/private
+    systemctl list-units --type=service --state=failed --no-legend 2>/dev/null | grep -q postgresql && systemctl restart postgresql 2>/dev/null || true
+  fi
   if [ -s "$TLS_DIR/cert.pem" ] && [ -s "$TLS_DIR/key.pem" ]; then
     cat "$TLS_DIR/key.pem" "$TLS_DIR/cert.pem" > "$PEM.new"
   else
