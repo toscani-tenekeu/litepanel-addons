@@ -407,8 +407,8 @@
         "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
       ],
       "requires": [],
-      "sha256": "d5e1dc7a86eba38abbc0b7d4fafd0de9fc5b2f4c61e27e8b4a6e183786f4df89",
-      "size": 8650,
+      "sha256": "384188b07de76af005dc70b8d397e644c1159b6a94bfa51050b22ab8fc4a5a73",
+      "size": 8831,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -420,8 +420,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/nginx-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -438,13 +438,14 @@
       "permissions": [
         "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
         "Adds one PHP-FPM pool per account, running as that account's Linux user",
-        "Writes nginx snippets to /etc/nginx/litepanel/php"
+        "Writes nginx snippets to /etc/nginx/litepanel/php",
+        "On Ubuntu and Debian, when an account picks another PHP version, adds Ondřej Surý's PHP repository (ppa:ondrej/php or packages.sury.org) and installs that version; the server's own PHP stays the default"
       ],
       "requires": [
         "nginx"
       ],
-      "sha256": "af8843c2b4631edb5b6093c738eab82a77e579548030c63e2ebba8fecc2b3445",
-      "size": 3521,
+      "sha256": "0735be91308914f9af0c69d06fb7707fa25e3970383d7530681763d960579bb5",
+      "size": 6594,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
@@ -454,8 +455,8 @@
           "Writes nginx snippets to /etc/nginx/litepanel/php": "Écrit des extraits nginx dans /etc/nginx/litepanel/php"
         }
       },
-      "url": "dist/php-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/php-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -580,16 +581,16 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "b9e52c73be1b942fee5e6552761f5dd38b12f3698f32d02c61e0cac407ebd5f2",
-      "size": 7071,
+      "sha256": "866979195a8d9511bd07c33f828a7cebcceb420db02b1d22752560fa0982ec7a",
+      "size": 8801,
       "translations": {
         "fr": {
           "Accounts run their own Node.js and Python apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js et Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
           "Node.js and Python apps": "Applications Node.js et Python"
         }
       },
-      "url": "dist/runtimes-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/runtimes-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -755,6 +756,6 @@
       "version": "1.0.4"
     }
   ],
-  "generated": 1796090622,
+  "generated": 1796094918,
   "version": 1
 }
