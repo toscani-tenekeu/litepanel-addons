@@ -342,7 +342,7 @@
     {
       "author": "litePanel",
       "category": "Backups",
-      "core": ">=0.17.0",
+      "core": ">=0.19.0",
       "description": "Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server.",
       "families": [
         "debian",
@@ -359,16 +359,16 @@
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "73354f4c36bb05918d2413e1e6af1f1ea31adfff0910d9d286963d42b11aaa34",
-      "size": 11020,
+      "sha256": "1293f5a49d8e08888da876f58d17d10a5f58aef855ff48e12250aa34dc7bf0cb",
+      "size": 11212,
       "translations": {
         "fr": {
           "Backups": "Sauvegardes",
           "Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server.": "Des sauvegardes que les comptes choisissent eux-mêmes (fichiers des sites, bases de données, email, DNS : chaque partie est son propre addon), planifiées ou à la demande, et la restauration de tout ou d'un dossier, d'une base ou d'une boîte mail. Les admins sauvegardent et restaurent un compte entier, un revendeur avec ses comptes, ou tout le panneau, ici ou sur un autre serveur."
         }
       },
-      "url": "dist/backups-2.0.0.tar.gz",
-      "version": "2.0.0"
+      "url": "dist/backups-2.0.1.tar.gz",
+      "version": "2.0.1"
     },
     {
       "author": "litePanel",
@@ -1264,7 +1264,7 @@
     {
       "author": "litePanel",
       "category": "Containers",
-      "core": ">=0.5.0",
+      "core": ">=0.19.0",
       "description": "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.",
       "families": [
         "debian",
@@ -1281,8 +1281,8 @@
       ],
       "publisher": "Linux Containers (Incus)",
       "requires": [],
-      "sha256": "36876d49f1fbbd49a048ae23748e22de589f67aaf0cb00b17c999f4e9917c7a2",
-      "size": 6463,
+      "sha256": "b2b783242a00e670b3d4fa0ad1b85f10d2b1505d52733758e504e2eb8c7f4e61",
+      "size": 6535,
       "translations": {
         "fr": {
           "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.": "Les comptes font tourner leurs propres serveurs Linux sous forme de conteneurs système Incus : Ubuntu, Debian ou AlmaLinux, chacun avec un accès root en SSH et ses propres limites de CPU et de mémoire.",
@@ -1293,8 +1293,8 @@
           "VPS (containers)": "VPS (conteneurs)"
         }
       },
-      "url": "dist/vps-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/vps-1.0.4.tar.gz",
+      "version": "1.0.4"
     },
     {
       "author": "litePanel",
@@ -1335,6 +1335,6 @@
       "version": "1.0.5"
     }
   ],
-  "generated": 1796143530,
+  "generated": 1796152710,
   "version": 1
 }
