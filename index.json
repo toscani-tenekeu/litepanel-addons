@@ -36,6 +36,49 @@
     {
       "author": "litePanel",
       "category": "Web",
+      "core": ">=0.10.0",
+      "description": "Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/apache",
+      "id": "apache",
+      "logo": "apache",
+      "name": "Apache",
+      "permissions": [
+        "Installs Apache (apache2 on Ubuntu and Debian, httpd on AlmaLinux and Rocky) with mod_rewrite, mod_remoteip and proxy_fcgi",
+        "Apache listens on 127.0.0.1 only (port 8089 by default) and never on 80 or 443: nginx keeps both and the HTTPS certificates",
+        "Writes Apache settings in /etc/apache2/litepanel (/etc/httpd/litepanel on AlmaLinux and Rocky) and one virtual host per website that uses Apache",
+        "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site",
+        "Runs PHP through the account's PHP-FPM pool (proxy_fcgi), so files run as the account",
+        "Reads the visitor's address from nginx (mod_remoteip) so logs and apps see the real client address"
+      ],
+      "publisher": "The Apache Software Foundation",
+      "requires": [
+        "nginx",
+        "php"
+      ],
+      "sha256": "36b6ce809c2c7b74624da8840b56941797cace26893bbbddc198011bad5c7d04",
+      "size": 6541,
+      "translations": {
+        "fr": {
+          "Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool.": "Apache comme troisième moteur web derrière nginx. Les comptes le choisissent par site pour .htaccess et les apps qui attendent Apache. PHP tourne toujours dans le pool PHP-FPM du compte.",
+          "Apache listens on 127.0.0.1 only (port 8089 by default) and never on 80 or 443: nginx keeps both and the HTTPS certificates": "Apache n'écoute que sur 127.0.0.1 (port 8089 par défaut) et jamais sur 80 ou 443 : nginx garde les deux et les certificats HTTPS",
+          "Installs Apache (apache2 on Ubuntu and Debian, httpd on AlmaLinux and Rocky) with mod_rewrite, mod_remoteip and proxy_fcgi": "Installe Apache (apache2 sur Ubuntu et Debian, httpd sur AlmaLinux et Rocky) avec mod_rewrite, mod_remoteip et proxy_fcgi",
+          "Reads the visitor's address from nginx (mod_remoteip) so logs and apps see the real client address": "Lit l'adresse du visiteur transmise par nginx (mod_remoteip) pour que les journaux et les apps voient la vraie adresse du client",
+          "Runs PHP through the account's PHP-FPM pool (proxy_fcgi), so files run as the account": "Fait tourner PHP dans le pool PHP-FPM du compte (proxy_fcgi), donc les fichiers tournent avec le compte",
+          "Web": "Web",
+          "Writes Apache settings in /etc/apache2/litepanel (/etc/httpd/litepanel on AlmaLinux and Rocky) and one virtual host per website that uses Apache": "Écrit les réglages d'Apache dans /etc/apache2/litepanel (/etc/httpd/litepanel sur AlmaLinux et Rocky) et un hôte virtuel par site qui utilise Apache",
+          "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site": "Écrit un extrait nginx dans /etc/nginx/litepanel/app qui envoie un site vers Apache, et demande à l'addon nginx de redessiner ce site"
+        }
+      },
+      "url": "dist/apache-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
       "core": ">=0.4.1",
       "description": "Lets accounts install WordPress, Joomla, Nextcloud, phpBB or Grav on any of their domains in one step, with its own database.",
       "families": [
@@ -1336,6 +1379,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796162376,
+  "generated": 1796171764,
   "version": 1
 }
