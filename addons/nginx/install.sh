@@ -27,6 +27,7 @@ done < <(litepanel domains)
 for f in "$REG"/*; do if [ -e "$f" ]; then render "$(basename "$f")"; fi; done
 
 systemctl enable nginx >/dev/null 2>&1
+setup_bandwidth
 nginx -t 2>&1 | tail -1
 systemctl restart nginx
 echo "nginx is running. $(ls "$REG" | wc -l) site(s)."

@@ -29,4 +29,6 @@ systemctl enable "$SVC" >/dev/null 2>&1
 $FPM -t 2>&1 | tail -1
 systemctl restart "$SVC"
 nginx -t 2>/dev/null && systemctl reload nginx
+install_cli_tools
+sync_path
 echo "PHP $(php -r 'echo PHP_VERSION;') is ready. Pools: $(members | wc -l)."

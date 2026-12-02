@@ -1,6 +1,6 @@
 id = "account-tools"
 name = "Account tools"
-version = "1.0.0"
+version = "1.0.1"
 description = "Gives every hosting account its tools in the web Terminal and in SSH: its PHP version, Node.js, Python, Ruby, Composer and WP-CLI when installed, plus git and the database client."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/account-tools"

@@ -10,4 +10,5 @@ else
 fi
 install_python "$(default_py)" || echo "Python $(default_py) could not be installed now; it is tried again when an app needs it."
 adopt_old_apps
+sync_path
 echo "Python offered: $(py_versions)(default $(default_py))."

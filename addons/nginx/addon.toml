@@ -1,6 +1,6 @@
 id = "nginx"
 name = "nginx web server"
-version = "1.2.0"
+version = "1.3.0"
 description = "Serves a website for every domain and subdomain you add. Needed by PHP and SSL."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nginx"
@@ -15,6 +15,8 @@ permissions = [
   "Installs nginx",
   "Writes site configs to /etc/nginx/litepanel and /etc/nginx/conf.d/litepanel.conf",
   "Creates each site's folder at /home/<user>/sites/<domain>/public",
+  "Installs the sqlite3 tool and a timer (litepanel-nginx-bandwidth.timer, every 10 minutes) that reads the panel's traffic records, read-only",
+  "Serves a \"bandwidth limit reached\" page (HTTP 509) for the websites of an account that used up its package's bandwidth for the month",
   "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page",
 ]
 
@@ -28,6 +30,7 @@ disable = "disable.sh"
 [hooks]
 "domain.added" = "hooks/domain-added.sh"
 "domain.removed" = "hooks/domain-removed.sh"
+"account.package_changed" = "hooks/package-changed.sh"
 "account.suspended" = "hooks/account-suspended.sh"
 "account.unsuspended" = "hooks/account-unsuspended.sh"
 "account.deleted" = "hooks/account-deleted.sh"
@@ -40,6 +43,31 @@ default = 64
 min = 1
 max = 10240
 help = "nginx's client_max_body_size. PHP has its own limit in the PHP addon."
+
+[[settings]]
+key = "bandwidth_block"
+label = "Block accounts over their bandwidth"
+type = "bool"
+default = true
+help = "When an account uses up the bandwidth of its package, its websites show a \"bandwidth limit reached\" page until the next month, or until the limit is raised or the account changes package. Off: nothing is blocked."
+
+[[settings]]
+key = "bandwidth_allow"
+label = "Accounts never blocked"
+type = "text"
+default = ""
+help = "User names separated by spaces. These accounts stay online even over their limit; remove a name to enforce the limit again."
+
+[[actions]]
+id = "bandwidth-list"
+label = "Blocked accounts"
+script = "actions/bandwidth-list.sh"
+
+[[actions]]
+id = "bandwidth-lift"
+label = "Lift all bandwidth blocks"
+script = "actions/bandwidth-lift.sh"
+confirm = "Put every blocked website back online until the end of the month?"
 
 [[actions]]
 id = "sites"
@@ -276,3 +304,14 @@ help = "Optional, for example 500 or a file name."
 "Nothing matches." = "Aucune ligne ne correspond."
 "Access" = "Accès"
 "PHP errors" = "Erreurs PHP"
+"Installs the sqlite3 tool and a timer (litepanel-nginx-bandwidth.timer, every 10 minutes) that reads the panel's traffic records, read-only" = "Installe l'outil sqlite3 et un minuteur (litepanel-nginx-bandwidth.timer, toutes les 10 minutes) qui lit les relevés de trafic du panneau, en lecture seule"
+"Serves a \"bandwidth limit reached\" page (HTTP 509) for the websites of an account that used up its package's bandwidth for the month" = "Affiche une page « limite de bande passante atteinte » (HTTP 509) pour les sites d'un compte qui a épuisé la bande passante de son forfait du mois"
+"Block accounts over their bandwidth" = "Bloquer les comptes qui dépassent leur bande passante"
+"When an account uses up the bandwidth of its package, its websites show a \"bandwidth limit reached\" page until the next month, or until the limit is raised or the account changes package. Off: nothing is blocked." = "Quand un compte épuise la bande passante de son forfait, ses sites affichent une page « limite de bande passante atteinte » jusqu'au mois suivant, ou jusqu'à ce que la limite soit relevée ou que le compte change de forfait. Désactivé : rien n'est bloqué."
+"Accounts never blocked" = "Comptes jamais bloqués"
+"User names separated by spaces. These accounts stay online even over their limit; remove a name to enforce the limit again." = "Noms d'utilisateur séparés par des espaces. Ces comptes restent en ligne même au-dessus de leur limite ; retirez un nom pour appliquer de nouveau la limite."
+"Blocked accounts" = "Comptes bloqués"
+"Lift all bandwidth blocks" = "Lever tous les blocages de bande passante"
+"Put every blocked website back online until the end of the month?" = "Remettre en ligne tous les sites bloqués jusqu'à la fin du mois ?"
+"No account is blocked." = "Aucun compte n'est bloqué."
+"Lifted for this month: {0}" = "Levé pour ce mois : {0}"

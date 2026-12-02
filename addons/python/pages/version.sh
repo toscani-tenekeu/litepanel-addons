@@ -9,6 +9,7 @@ folder=$(get "$f" folder); [ -n "$folder" ] || { echo "The app has no folder." >
 dir="/home/$u/$folder"
 systemctl stop "$(unit "$u" "$n")" 2>/dev/null || true
 sed -i "s/^runtime=.*/runtime=$new/" "$f"
+sync_path "$u"
 # A virtual environment is tied to one Python.
 rm -rf -- "${dir:?}/.venv"
 install_deps "$u" "$n" >/dev/null 2>&1 || true

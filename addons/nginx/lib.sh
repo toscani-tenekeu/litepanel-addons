@@ -7,6 +7,7 @@ ACME=/var/lib/litepanel-acme
 REG="$LP_DATA_DIR/sites"        # sites/<domain> holds "<user> <kind>"
 ALIASES="$LP_DATA_DIR/aliases"  # aliases/<domain>/<alias>
 SUSP="$LP_DATA_DIR/suspended"   # suspended/<user>
+BWBLOCK="$LP_DATA_DIR/bandwidth/blocked"  # blocked/<user>: the month the limit was reached (see bandwidth.sh)
 
 web_user() { if [ "$LP_FAMILY" = rhel ]; then echo nginx; else echo www-data; fi; }
 
@@ -113,6 +114,23 @@ server {
     location / {
         default_type text/html;
         return 403 '<!doctype html><title>Suspended</title><body style="font:16px system-ui,sans-serif;text-align:center;padding:15vh 16px"><h1>This website is suspended</h1><p>Please contact your hosting provider.</p></body>';
+    }
+}
+CONF
+  elif [ -e "$BWBLOCK/$user" ]; then
+    # The account used up its package's bandwidth for the month: 509 until the next month or a higher limit.
+    cat > "$conf.new" <<CONF
+# Managed by litePanel (nginx addon): bandwidth limit reached (bandwidth.sh lifts it).
+server {
+    listen 80;
+    listen [::]:80;
+    server_name $names;
+    location ^~ /.well-known/acme-challenge/ { root $ACME; default_type text/plain; try_files \$uri =404; }
+    include $SNIP/ssl/$d[.]conf;
+    location / {
+        default_type text/html;
+        add_header Cache-Control "no-store" always;
+        return 509 '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bandwidth limit reached</title><body style="font:16px system-ui,sans-serif;text-align:center;padding:15vh 16px"><h1>Bandwidth limit reached</h1><p>This website has used all the traffic its hosting plan allows this month. It is back next month, or sooner if the plan is upgraded.</p></body>';
     }
 }
 CONF
@@ -223,4 +241,35 @@ write_extra() { # domain
     done < "$RD"
   } > "$f.new"
   mv -f "$f.new" "$f"
+}
+
+# ---- bandwidth limit: a timer runs bandwidth.sh check (see bandwidth.sh) ----
+setup_bandwidth() {
+  local on="${LP_SETTING_BANDWIDTH_BLOCK:-1}"
+  install -d -m 700 "$LP_DATA_DIR/bandwidth" "$BWBLOCK"
+  case "$on" in 0|false|off) : > "$LP_DATA_DIR/bandwidth/off" ;; *) rm -f "$LP_DATA_DIR/bandwidth/off" ;; esac
+  # Accounts the admin lets through (user names separated by spaces or commas).
+  printf '%s\n' "${LP_SETTING_BANDWIDTH_ALLOW:-}" | tr -cs 'a-z0-9' '\n' | sed '/^$/d' > "$LP_DATA_DIR/bandwidth/allow"
+  command -v sqlite3 >/dev/null || { if [ "${LP_FAMILY:-debian}" = rhel ]; then dnf install -y -q sqlite >/dev/null 2>&1; else apt-get install -y -qq sqlite3 >/dev/null 2>&1; fi; } || true
+  cat > /etc/systemd/system/litepanel-nginx-bandwidth.service <<UNIT
+# Managed by litePanel (nginx addon).
+[Unit]
+Description=litePanel: block accounts over their bandwidth limit
+[Service]
+Type=oneshot
+Environment=LP_ADDON_DIR=/var/lib/litepanel-addons/installed/nginx LP_DATA_DIR=/var/lib/litepanel-addons/data/nginx LP_FAMILY=${LP_FAMILY:-debian}
+ExecStart=/bin/bash /var/lib/litepanel-addons/installed/nginx/bandwidth.sh check
+UNIT
+  cat > /etc/systemd/system/litepanel-nginx-bandwidth.timer <<UNIT
+# Managed by litePanel (nginx addon).
+[Unit]
+Description=litePanel: bandwidth limit check
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+[Install]
+WantedBy=timers.target
+UNIT
+  systemctl daemon-reload
+  systemctl enable --now litepanel-nginx-bandwidth.timer >/dev/null 2>&1 || true
 }

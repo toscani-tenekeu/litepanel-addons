@@ -8,8 +8,8 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 
 | Addon | What it does | Systems |
 |---|---|---|
-| [nginx](addons/nginx) | A website for every domain and subdomain, with aliases and a suspended page | Ubuntu, Debian, AlmaLinux, Rocky |
-| [PHP](addons/php) | PHP-FPM, one on-demand pool per account running as that account's user. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
+| [nginx](addons/nginx) | A website for every domain and subdomain, with aliases, a suspended page and a "bandwidth limit reached" (509) page for accounts over their package | Ubuntu, Debian, AlmaLinux, Rocky |
+| [PHP](addons/php) | PHP-FPM, one on-demand pool per account running as that account's user, plus Composer and WP-CLI. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Apache](addons/apache) | A third web engine behind nginx, picked per website: .htaccess, mod_rewrite, PHP in the account's own PHP-FPM pool. Listens on 127.0.0.1 only. Needs nginx and PHP | Ubuntu, Debian, AlmaLinux, Rocky (EL untested) |
 | [SSL certificates](addons/ssl) | Let's Encrypt for every site, issued when a domain is added and renewed automatically. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
 | [MariaDB](addons/mariadb) | Databases for every account, each with its own user. Accounts manage them on a *Databases* page | Ubuntu, Debian, AlmaLinux, Rocky |

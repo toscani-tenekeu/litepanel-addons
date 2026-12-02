@@ -1,6 +1,6 @@
 id = "python"
 name = "Python apps"
-version = "1.0.0"
+version = "1.0.1"
 description = "Accounts run their own Python apps on their domains. Each app runs as the account's user, in its own virtual environment, and nginx sends the site's visitors to it."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/python"

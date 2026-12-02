@@ -9,3 +9,4 @@ awk -v d="$d" '$1 != d' "$DOMV" > "$DOMV.new" && mv -f "$DOMV.new" "$DOMV"
 rm -f -- "$SNIP/by-domain/$d"
 sync_user_versions "$u"
 apply
+sync_path "$u"

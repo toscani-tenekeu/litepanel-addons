@@ -194,3 +194,78 @@ nginx_render() {
     render "$1"
     apply )
 }
+
+# Tells the Account tools addon (when installed) to refresh the accounts' PATH (their PHP): one account, or all.
+sync_path() { [ -x /usr/local/lib/litepanel/account-path ] && /usr/local/lib/litepanel/account-path sync "$@" >/dev/null 2>&1 || true; }
+
+# ---- command-line tools: Composer and WP-CLI ----
+# Every installed PHP gets the command-line extensions Composer needs (mbstring, iconv, zip, curl).
+ensure_cli_extensions() {
+  local v pk=""
+  if [ "$LP_FAMILY" = rhel ]; then
+    # iconv, curl and phar are part of php-common/php-cli there; zip comes from EPEL/Remi when offered.
+    dnf install -y -q php-cli php-mbstring php-xml unzip >/dev/null 2>&1 || true
+    php -m 2>/dev/null | grep -qix zip || dnf install -y -q php-pecl-zip >/dev/null 2>&1 || true
+    return 0
+  fi
+  for v in $(ls /etc/php 2>/dev/null); do
+    [ -x "/usr/bin/php$v" ] || continue
+    pk="$pk php$v-cli php$v-mbstring php$v-xml php$v-zip php$v-curl"
+  done
+  # shellcheck disable=SC2086
+  DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq unzip $pk >/dev/null 2>&1 || echo "Some PHP command-line extensions could not be installed."
+  # A version whose extensions are installed but not switched on (a conf.d emptied by hand or by a
+  # broken upgrade) gets every installed extension back, for the CLI and FPM alike: WordPress needs
+  # mysqli, gd, intl and opcache as much as Composer needs mbstring.
+  local m sapi mods
+  for v in $(ls /etc/php 2>/dev/null); do
+    [ -x "/usr/bin/php$v" ] || continue
+    mods=$(ls "/etc/php/$v/mods-available" 2>/dev/null | sed -n 's/\.ini$//p')
+    [ -n "$mods" ] || continue
+    for sapi in cli fpm; do
+      [ -d "/etc/php/$v/$sapi/conf.d" ] || continue
+      for m in $mods; do
+        ls "/etc/php/$v/$sapi/conf.d/"*"-$m.ini" >/dev/null 2>&1 && continue
+        # An extension the admin switched off on purpose stays off.
+        [ -e "/var/lib/php/modules/$v/$sapi/disabled_by_admin/$m" ] && continue
+        phpenmod -v "$v" -s "$sapi" "$m" >/dev/null 2>&1 || true
+      done
+    done
+    systemctl try-restart "php$v-fpm" >/dev/null 2>&1 || true
+  done
+  # Installing a version can move the "php" command: it stays the server's own.
+  update-alternatives --set php "/usr/bin/php$(system_version)" >/dev/null 2>&1 || true
+}
+
+# The official Composer, checked against the checksum getcomposer.org publishes.
+install_composer() {
+  local tmp want got
+  [ -x /usr/local/bin/composer ] && return 0
+  command -v php >/dev/null || return 0
+  tmp=$(mktemp)
+  if curl -fsSL --max-time 120 -o "$tmp" https://getcomposer.org/download/latest-stable/composer.phar \
+     && want=$(curl -fsSL --max-time 30 https://getcomposer.org/download/latest-stable/composer.phar.sha256 | awk '{print $1}') \
+     && got=$(sha256sum "$tmp" | awk '{print $1}') && [ -n "$want" ] && [ "$want" = "$got" ]; then
+    install -m 755 "$tmp" /usr/local/bin/composer
+  else
+    echo "Composer could not be downloaded or checked; skipped."
+  fi
+  rm -f "${tmp:?}"
+}
+
+# WP-CLI (moved here from the SSH addon), checked against the checksum the project publishes.
+install_wpcli() {
+  local tmp want got base=https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar
+  [ -x /usr/local/bin/wp ] && return 0
+  command -v php >/dev/null || return 0
+  if ! php -m 2>/dev/null | grep -qix phar; then echo "wp-cli needs PHP with the Phar extension; skipped."; return 0; fi
+  tmp=$(mktemp)
+  if curl -fsSL --max-time 120 -o "$tmp" "$base/wp-cli.phar" && want=$(curl -fsSL --max-time 30 "$base/wp-cli.phar.sha512" | awk '{print $1}') && got=$(sha512sum "$tmp" | awk '{print $1}') && [ -n "$want" ] && [ "$want" = "$got" ]; then
+    install -m 755 "$tmp" /usr/local/bin/wp
+  else
+    echo "wp-cli could not be downloaded or checked; skipped."
+  fi
+  rm -f "${tmp:?}"
+}
+
+install_cli_tools() { ensure_cli_extensions; install_composer; install_wpcli; }
