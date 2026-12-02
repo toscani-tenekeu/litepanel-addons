@@ -1,26 +1,22 @@
 id = "backup"
-name = "Backups"
-version = "1.0.2"
-description = "Daily backups of every account's files and databases, kept on this server and optionally copied to another server over SFTP. Accounts can back up and restore on their own."
+name = "Backups (old, retired)"
+version = "2.0.0"
+description = "Retired: the Backups addon replaces it, with its own schedules, restores and remote copy. Your old backups stay in /var/backups/litepanel and Backups can list and restore them. You can remove this one."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup"
-category = "Files"
-core = ">=0.4.1"
+category = "Backups"
+core = ">=0.19.0"
 families = ["debian", "rhel"]
 order = 50
 permissions = [
-  "Saves backups in /var/backups/litepanel (root only)",
-  "Adds a daily timer (litepanel-backup.timer)",
-  "With a remote server set, copies backups there over SFTP with its own SSH key",
+  "Installs the Backups addon (and Backup: remote copy if you used SFTP), keeping your schedule and remote server",
+  "Turns off the old daily timer (litepanel-backup.timer). Old backups in /var/backups/litepanel are never deleted",
 ]
 
 [scripts]
 install = "install.sh"
-configure = "configure.sh"
+configure = "install.sh"
 uninstall = "uninstall.sh"
-
-[hooks]
-"account.deleted" = "account-deleted.sh"
 
 [[settings]]
 key = "hour"
@@ -29,6 +25,7 @@ type = "number"
 default = 2
 min = 0
 max = 23
+help = "Kept so the Backups addon starts with the same schedule; change it there afterwards."
 
 [[settings]]
 key = "keep"
@@ -37,12 +34,7 @@ type = "number"
 default = 7
 min = 1
 max = 90
-
-[[settings]]
-key = "keep_deleted"
-label = "Keep backups of deleted accounts"
-type = "bool"
-default = true
+help = "Kept so the Backups addon starts with the same choice; change it there afterwards."
 
 [[settings]]
 key = "remote"
@@ -76,112 +68,20 @@ key = "remote_path"
 label = "Remote folder"
 type = "text"
 default = "litepanel-backups"
-help = "Created if missing. Add this server's key (\"Show SSH key\") to the remote user's authorized_keys."
-
-[[actions]]
-id = "all"
-label = "Back up all accounts now"
-script = "actions/all.sh"
-confirm = "Back up every account now? It runs in the background."
-
-[[actions]]
-id = "list"
-label = "List backups"
-script = "actions/list.sh"
-
-[[actions]]
-id = "key"
-label = "Show SSH key"
-script = "actions/key.sh"
-
-[[actions]]
-id = "test-remote"
-label = "Test remote server"
-script = "actions/test-remote.sh"
-
-[[resources]]
-id = "backups"
-label = "Backups"
-icon = "archive"
-description = "Copies of your files and databases. Restoring puts files back as they were in the backup; files you added later stay."
-list = "pages/list.sh"
-create = "pages/create.sh"
-create_label = "Back up now"
-create_confirm = "Make a backup of your files and databases now? It runs in the background; refresh in a minute."
-delete = "pages/delete.sh"
-delete_confirm = "Delete this backup?"
-columns = [
-  { key = "date", label = "Date" },
-  { key = "size", label = "Size" },
-  { key = "contents", label = "Contains" },
-]
-
-[[resources.row_actions]]
-id = "restore-files"
-label = "Restore files"
-script = "pages/restore-files.sh"
-confirm = "Put your files back as they were in this backup? Files changed since then are overwritten."
-
-[[resources.row_actions]]
-id = "restore-db"
-label = "Restore databases"
-script = "pages/restore-db.sh"
-confirm = "Put your databases back as they were in this backup? Changes since then are lost."
-
-[[resources.row_actions]]
-id = "copy"
-label = "Copy to my files"
-script = "pages/copy.sh"
-confirm = "Copy this backup into the backups folder in your files? That folder is left out of later backups."
+help = "Kept so Backup: remote copy starts with the same server; change it there afterwards."
 
 [translations.fr]
-"Backups" = "Sauvegardes"
-"Daily backups of every account's files and databases, kept on this server and optionally copied to another server over SFTP. Accounts can back up and restore on their own." = "Sauvegardes quotidiennes des fichiers et bases de données de chaque compte, gardées sur ce serveur et éventuellement copiées vers un autre serveur en SFTP. Les comptes peuvent sauvegarder et restaurer eux-mêmes."
-"Files" = "Fichiers"
-"Saves backups in /var/backups/litepanel (root only)" = "Enregistre les sauvegardes dans /var/backups/litepanel (root uniquement)"
-"Adds a daily timer (litepanel-backup.timer)" = "Ajoute un minuteur quotidien (litepanel-backup.timer)"
-"With a remote server set, copies backups there over SFTP with its own SSH key" = "Si un serveur distant est indiqué, y copie les sauvegardes en SFTP avec sa propre clé SSH"
+"Backups (old, retired)" = "Sauvegardes (ancien, retiré)"
+"Retired: the Backups addon replaces it, with its own schedules, restores and remote copy. Your old backups stay in /var/backups/litepanel and Backups can list and restore them. You can remove this one." = "Retiré : l'addon Backups le remplace, avec ses propres planifications, restaurations et copie distante. Vos anciennes sauvegardes restent dans /var/backups/litepanel et Backups peut les lister et les restaurer. Vous pouvez supprimer celui-ci."
+"Installs the Backups addon (and Backup: remote copy if you used SFTP), keeping your schedule and remote server" = "Installe l'addon Backups (et Backup: copie distante si vous utilisiez SFTP), en gardant votre planification et votre serveur distant"
+"Turns off the old daily timer (litepanel-backup.timer). Old backups in /var/backups/litepanel are never deleted" = "Arrête l'ancien minuteur quotidien (litepanel-backup.timer). Les anciennes sauvegardes dans /var/backups/litepanel ne sont jamais supprimées"
+"Kept so the Backups addon starts with the same schedule; change it there afterwards." = "Gardé pour que l'addon Backups démarre avec la même planification ; modifiez-le ensuite là-bas."
+"Kept so the Backups addon starts with the same choice; change it there afterwards." = "Gardé pour que l'addon Backups démarre avec le même choix ; modifiez-le ensuite là-bas."
 "Daily backup at (hour, 0-23)" = "Sauvegarde quotidienne à (heure, 0-23)"
 "Backups to keep per account" = "Sauvegardes à garder par compte"
-"Keep backups of deleted accounts" = "Garder les sauvegardes des comptes supprimés"
 "Also copy backups to another server (SFTP)" = "Copier aussi les sauvegardes sur un autre serveur (SFTP)"
 "Remote server" = "Serveur distant"
 "Remote SSH port" = "Port SSH distant"
 "Remote user" = "Utilisateur distant"
 "Remote folder" = "Dossier distant"
-"Created if missing. Add this server's key (\"Show SSH key\") to the remote user's authorized_keys." = "Créé s'il n'existe pas. Ajoutez la clé de ce serveur (« Afficher la clé SSH ») au fichier authorized_keys de l'utilisateur distant."
-"Back up all accounts now" = "Sauvegarder tous les comptes maintenant"
-"Back up every account now? It runs in the background." = "Sauvegarder tous les comptes maintenant ? L'opération tourne en arrière-plan."
-"List backups" = "Lister les sauvegardes"
-"Show SSH key" = "Afficher la clé SSH"
-"Test remote server" = "Tester le serveur distant"
-"Copies of your files and databases. Restoring puts files back as they were in the backup; files you added later stay." = "Copies de vos fichiers et bases de données. La restauration remet les fichiers tels qu'ils étaient dans la sauvegarde ; les fichiers ajoutés depuis restent."
-"Back up now" = "Sauvegarder maintenant"
-"Make a backup of your files and databases now? It runs in the background; refresh in a minute." = "Sauvegarder vos fichiers et bases de données maintenant ? L'opération tourne en arrière-plan ; actualisez dans une minute."
-"Delete this backup?" = "Supprimer cette sauvegarde ?"
-"Date" = "Date"
-"Size" = "Taille"
-"Contains" = "Contenu"
-"Restore files" = "Restaurer les fichiers"
-"Put your files back as they were in this backup? Files changed since then are overwritten." = "Remettre vos fichiers tels qu'ils étaient dans cette sauvegarde ? Les fichiers modifiés depuis sont écrasés."
-"Restore databases" = "Restaurer les bases de données"
-"Put your databases back as they were in this backup? Changes since then are lost." = "Remettre vos bases de données telles qu'elles étaient dans cette sauvegarde ? Les changements faits depuis sont perdus."
-"Copy to my files" = "Copier dans mes fichiers"
-"Copy this backup into the backups folder in your files? That folder is left out of later backups." = "Copier cette sauvegarde dans le dossier backups de vos fichiers ? Ce dossier est exclu des sauvegardes suivantes."
-"Backing up every account in the background. Use \"List backups\" in a few minutes." = "Sauvegarde de tous les comptes en arrière-plan. Utilisez « Lister les sauvegardes » dans quelques minutes."
-"Add this line to ~/.ssh/authorized_keys of the remote user:" = "Ajoutez cette ligne au fichier ~/.ssh/authorized_keys de l'utilisateur distant :"
-"No backups yet." = "Aucune sauvegarde pour l'instant."
-"{0}: {1} backup(s), {2}{3}" = "{0} : {1} sauvegarde(s), {2}{3}"
-"Total: {0}. Free: {1}." = "Total : {0}. Libre : {1}."
-"Set the remote server and user first." = "Indiquez d'abord le serveur et l'utilisateur distants."
-"Connected to {0}. Backups will be copied there." = "Connecté à {0}. Les sauvegardes y seront copiées."
-"Could not connect to {0}@{1}. Check the address, and that the key from \"Show SSH key\" is added there." = "Impossible de se connecter à {0}@{1}. Vérifiez l'adresse, et que la clé de « Afficher la clé SSH » y est ajoutée."
-"Already running." = "Déjà en cours."
-"Pick a finished backup." = "Choisissez une sauvegarde terminée."
-"Copied to backups/{0} in your files. Download it from the Files page." = "Copiée dans backups/{0} dans vos fichiers. Téléchargez-la depuis la page Fichiers."
-"Backup started. Refresh this page in a minute." = "Sauvegarde lancée. Actualisez cette page dans une minute."
-"This backup can't be deleted." = "Cette sauvegarde ne peut pas être supprimée."
-"Deleted." = "Supprimé."
-"MariaDB is not installed." = "MariaDB n'est pas installé."
-"Restoring your databases in the background." = "Restauration de vos bases de données en arrière-plan."
-"Restoring your files in the background." = "Restauration de vos fichiers en arrière-plan."
+"Kept so Backup: remote copy starts with the same server; change it there afterwards." = "Gardé pour que Backup: copie distante démarre avec le même serveur ; modifiez-le ensuite là-bas."
