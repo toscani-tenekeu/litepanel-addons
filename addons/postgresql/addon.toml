@@ -1,13 +1,13 @@
 id = "postgresql"
 name = "PostgreSQL"
-version = "1.0.2"
+version = "1.1.0"
 description = "PostgreSQL databases. Each account creates its own databases, each with its own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/postgresql"
 category = "Databases"
 logo = "postgresql"
 publisher = "PostgreSQL Global Development Group"
-core = ">=0.4.0"
+core = ">=0.20.0"
 families = ["debian", "rhel"]
 order = 16
 services = ["postgresql.service"]
@@ -78,6 +78,12 @@ label = "New password"
 script = "pages/password.sh"
 confirm = "Make a new password for this database user? Apps using the old one stop working until you update them."
 
+# Packages can set this number; 0 or empty falls back to the setting above.
+[[limits]]
+id = "postgresql_databases"
+label = "PostgreSQL databases"
+help = "How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies."
+
 [translations.fr]
 "PostgreSQL databases. Each account creates its own databases, each with its own user." = "Bases de données PostgreSQL. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
 "Databases" = "Bases de données"
@@ -101,7 +107,7 @@ confirm = "Make a new password for this database user? Apps using the old one st
 "New password" = "Nouveau mot de passe"
 "Make a new password for this database user? Apps using the old one stop working until you update them." = "Créer un nouveau mot de passe pour cet utilisateur de base ? Les applications qui utilisent l'ancien cessent de fonctionner jusqu'à leur mise à jour."
 "Use lowercase letters, digits and _ for the name." = "Utilisez des lettres minuscules, des chiffres et _ pour le nom."
-"Your account can have {0} databases." = "Votre compte peut avoir {0} bases de données."
+"Your package allows {0} databases." = "Votre forfait autorise {0} bases de données."
 "{0} already exists." = "{0} existe déjà."
 "The password can use letters, digits and !#%+,.:=?@^_~- (8 to 64 characters)." = "Le mot de passe peut contenir des lettres, des chiffres et !#%+,.:=?@^_~- (8 à 64 caractères)."
 "Database {0} is ready." = "La base de données {0} est prête."
@@ -110,3 +116,5 @@ confirm = "Make a new password for this database user? Apps using the old one st
 "This database is not yours." = "Cette base de données n'est pas à vous."
 "Deleted {0}." = "{0} supprimée."
 "New password for {0}: {1}   (shown only once)" = "Nouveau mot de passe pour {0} : {1}   (affiché une seule fois)"
+"PostgreSQL databases" = "Bases de données PostgreSQL"
+"How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies." = "Combien un compte de ce forfait peut en avoir. 0 : le forfait ne fixe pas de limite, le réglage par compte de l'addon s'applique."

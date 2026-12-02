@@ -10,7 +10,7 @@ for d in $doms; do
   if [ -f "$DKIM/keys/$d/default.txt" ]; then
     dkim=$(tr -d '\n\t' < "$DKIM/keys/$d/default.txt" | grep -o '"[^"]*"' | tr -d '"\n '  | sed 's/;/; /g' | sed 's/ *$//')
   fi
-  for rec in "MX|$d|10 $host" "TXT|$d|v=spf1 mx a ~all" "TXT|default._domainkey.$d|$dkim" "TXT|_dmarc.$d|v=DMARC1; p=quarantine"; do
+  for rec in "MX|$d|10 $host" "TXT|$d|v=spf1 mx a ~all" "TXT|default._domainkey.$d|$dkim" "TXT|_dmarc.$d|v=DMARC1; p=quarantine" "CNAME|autoconfig.$d|$host" "CNAME|autodiscover.$d|$host" "SRV|_imaps._tcp.$d|0 1 993 $host" "SRV|_submission._tcp.$d|0 1 587 $host"; do
     IFS='|' read -r t n v <<< "$rec"
     [ -n "$v" ] || continue
     st="-"
