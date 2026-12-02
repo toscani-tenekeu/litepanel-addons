@@ -1,0 +1,83 @@
+id = "apache"
+name = "Apache"
+version = "1.0.0"
+description = "Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/apache"
+category = "Web"
+logo = "apache"
+publisher = "The Apache Software Foundation"
+core = ">=0.10.0"
+families = ["debian", "rhel"]
+requires = ["nginx", "php"]
+order = 30
+permissions = [
+  "Installs Apache (apache2 on Ubuntu and Debian, httpd on AlmaLinux and Rocky) with mod_rewrite, mod_remoteip and proxy_fcgi",
+  "Apache listens on 127.0.0.1 only (port 8089 by default) and never on 80 or 443: nginx keeps both and the HTTPS certificates",
+  "Writes Apache settings in /etc/apache2/litepanel (/etc/httpd/litepanel on AlmaLinux and Rocky) and one virtual host per website that uses Apache",
+  "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site",
+  "Runs PHP through the account's PHP-FPM pool (proxy_fcgi), so files run as the account",
+  "Reads the visitor's address from nginx (mod_remoteip) so logs and apps see the real client address",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.deleted" = "hooks/account-deleted.sh"
+"domain.removed" = "hooks/domain-removed.sh"
+
+[[settings]]
+key = "port"
+label = "Local port"
+type = "number"
+default = 8089
+min = 1024
+max = 65535
+help = "The port Apache listens on, on 127.0.0.1 only. It is read when the addon is installed; to change it, reinstall the addon."
+
+[[resources]]
+id = "apache"
+label = "Apache"
+logo = "apache"
+icon = "server"
+description = "Pick the web engine of each of your websites. Apache reads .htaccess files (AllowOverride All) and has mod_rewrite. nginx stays in front for HTTPS, and PHP runs in your own PHP-FPM pool."
+list = "pages/list.sh"
+columns = [
+  { key = "domain", label = "Website" },
+  { key = "engine", label = "Web engine" },
+]
+
+[[resources.row_actions]]
+id = "use-apache"
+label = "Use Apache"
+script = "pages/use.sh"
+when = "engine_id=nginx"
+confirm = "The website is served by Apache right away. Your .htaccess files start to apply."
+
+[[resources.row_actions]]
+id = "use-nginx"
+label = "Use nginx"
+script = "pages/use.sh"
+when = "engine_id=apache"
+confirm = "The website is served by nginx again. Your .htaccess files stop applying."
+
+[translations.fr]
+"Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool." = "Apache comme troisième moteur web derrière nginx. Les comptes le choisissent par site pour .htaccess et les apps qui attendent Apache. PHP tourne toujours dans le pool PHP-FPM du compte."
+"Web" = "Web"
+"Installs Apache (apache2 on Ubuntu and Debian, httpd on AlmaLinux and Rocky) with mod_rewrite, mod_remoteip and proxy_fcgi" = "Installe Apache (apache2 sur Ubuntu et Debian, httpd sur AlmaLinux et Rocky) avec mod_rewrite, mod_remoteip et proxy_fcgi"
+"Apache listens on 127.0.0.1 only (port 8089 by default) and never on 80 or 443: nginx keeps both and the HTTPS certificates" = "Apache n'écoute que sur 127.0.0.1 (port 8089 par défaut) et jamais sur 80 ou 443 : nginx garde les deux et les certificats HTTPS"
+"Writes Apache settings in /etc/apache2/litepanel (/etc/httpd/litepanel on AlmaLinux and Rocky) and one virtual host per website that uses Apache" = "Écrit les réglages d'Apache dans /etc/apache2/litepanel (/etc/httpd/litepanel sur AlmaLinux et Rocky) et un hôte virtuel par site qui utilise Apache"
+"Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site" = "Écrit un extrait nginx dans /etc/nginx/litepanel/app qui envoie un site vers Apache, et demande à l'addon nginx de redessiner ce site"
+"Runs PHP through the account's PHP-FPM pool (proxy_fcgi), so files run as the account" = "Fait tourner PHP dans le pool PHP-FPM du compte (proxy_fcgi), donc les fichiers tournent avec le compte"
+"Reads the visitor's address from nginx (mod_remoteip) so logs and apps see the real client address" = "Lit l'adresse du visiteur transmise par nginx (mod_remoteip) pour que les journaux et les apps voient la vraie adresse du client"
+"Local port" = "Port local"
+"The port Apache listens on, on 127.0.0.1 only. It is read when the addon is installed; to change it, reinstall the addon." = "Le port d'écoute d'Apache, sur 127.0.0.1 uniquement. Il est lu à l'installation de l'addon ; pour le changer, réinstallez l'addon."
+"Pick the web engine of each of your websites. Apache reads .htaccess files (AllowOverride All) and has mod_rewrite. nginx stays in front for HTTPS, and PHP runs in your own PHP-FPM pool." = "Choisissez le moteur web de chacun de vos sites. Apache lit les fichiers .htaccess (AllowOverride All) et a mod_rewrite. nginx reste devant pour le HTTPS, et PHP tourne dans votre propre pool PHP-FPM."
+"Website" = "Site web"
+"Web engine" = "Moteur web"
+"Use Apache" = "Utiliser Apache"
+"Use nginx" = "Utiliser nginx"
+"The website is served by Apache right away. Your .htaccess files start to apply." = "Le site est servi par Apache tout de suite. Vos fichiers .htaccess s'appliquent."
+"The website is served by nginx again. Your .htaccess files stop applying." = "Le site est de nouveau servi par nginx. Vos fichiers .htaccess ne s'appliquent plus."
