@@ -22,6 +22,7 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 | [One-click apps](addons/apps) | WordPress on any domain in one step, with its own database. Needs nginx, PHP and MariaDB | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Backups](addons/backup) | Daily backups of files and databases, optional SFTP copy, restore by the account itself | Ubuntu, Debian, AlmaLinux, Rocky |
 | [SFTP access](addons/sftp) | SFTP for accounts with a password or SSH key; no shell, no tunnels | Ubuntu, Debian, AlmaLinux, Rocky |
+| [SSH access](addons/ssh) | Real shell over SSH per package (keys only by default, no tunnels, optional bubblewrap jail), with the account's own PHP, Node.js, Python | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Cron jobs](addons/cron) | Scheduled commands that run as the account's own user | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Fail2ban](addons/fail2ban) | Bans IPs that keep failing to sign in over SSH or to litePanel | Ubuntu, Debian, AlmaLinux, Rocky |
 
@@ -180,6 +181,7 @@ stdin carries JSON: `{"event": ..., "data": {...}, "settings": {...}}`. A script
 |---|---|
 | `account.created` | `username`, `role`, `email`, `home`, `package` (limits) |
 | `account.package_changed` | `username`, `home`, `package` |
+| `account.features_changed` | `username`, `home`, `off` (every feature turned off for the account, including its package and reseller) |
 | `account.suspended` / `account.unsuspended` | `username`, `home` |
 | `account.deleted` | `username`, `home`, `domains` |
 | `domain.added` | `domain`, `kind` (`domain`, `subdomain`, `alias`), `parent`, `username`, `home` |

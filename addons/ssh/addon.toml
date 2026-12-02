@@ -1,0 +1,139 @@
+id = "ssh"
+name = "SSH access"
+version = "1.0.0"
+description = "Real shell access over SSH for hosting accounts, per package: git, PHP, Node.js, Python, Ruby, Composer and WP-CLI with the account's own versions. Keys only by default, no tunnels, and an optional jail. Everything is on by default: turn it off per package or per account."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ssh"
+category = "Server"
+logo = "gnubash"
+publisher = "OpenBSD Project"
+core = ">=0.21.0"
+families = ["debian", "rhel"]
+order = 39
+services = []
+permissions = [
+  "Adds /etc/ssh/sshd_config.d/39-litepanel-ssh.conf: accounts in the litepanel-ssh group get a shell (key login, no tunnels or forwarding)",
+  "Changes an account's login shell to a small wrapper around /bin/bash (or the jail) while SSH is on for it, and restores the old one when it is turned off",
+  "Installs git, Composer and WP-CLI; with the jail setting, bubblewrap (and an AppArmor profile for it on Ubuntu)",
+  "Turns on fail2ban's sshd jail when the Fail2ban addon is installed",
+  "Every account whose package allows SSH gets it as soon as this is installed",
+]
+
+[scripts]
+install = "install.sh"
+configure = "configure.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.created" = "hooks/sync.sh"
+"account.features_changed" = "hooks/sync.sh"
+"account.package_changed" = "hooks/sync.sh"
+"account.suspended" = "hooks/sync.sh"
+"account.unsuspended" = "hooks/sync.sh"
+"account.deleted" = "hooks/sync.sh"
+
+[[settings]]
+key = "allow_passwords"
+label = "Allow password sign-in"
+type = "bool"
+default = false
+help = "Off: SSH keys only (recommended). On: accounts can also sign in with a password they set on their SSH page."
+
+[[settings]]
+key = "jail"
+label = "Jail accounts"
+type = "bool"
+default = false
+help = "Run each account's shell in a bubblewrap sandbox: its own home is writable, the system is read-only without secrets, /tmp and /proc are private and other accounts' homes are hidden."
+
+[[resources]]
+id = "ssh"
+label = "SSH"
+logo = "gnubash"
+icon = "terminal"
+description = "Connect to your server with an SSH key. Add your public key on the SSH keys page, then use the command shown. Port forwarding is not allowed."
+list = "pages/list.sh"
+columns = [
+  { key = "server", label = "Server", copy = true },
+  { key = "port", label = "Port", copy = true },
+  { key = "user", label = "Username", copy = true },
+  { key = "command", label = "Command", copy = true },
+  { key = "access", label = "Access" },
+  { key = "password", label = "Password sign-in" },
+  { key = "keys", label = "SSH keys" },
+]
+
+[[resources.row_actions]]
+id = "password"
+label = "Set password"
+script = "pages/password.sh"
+
+[[resources.row_actions.fields]]
+key = "password"
+label = "New password"
+type = "password"
+required = true
+help = "At least 10 characters. Only works when the server allows password sign-in."
+
+[[resources]]
+id = "ssh-keys"
+label = "SSH keys"
+logo = "gnubash"
+icon = "terminal"
+description = "Public keys that may sign in to your account (~/.ssh/authorized_keys). RSA keys need at least 2048 bits; Ed25519 is the best choice."
+list = "pages/keys-list.sh"
+create = "pages/keys-create.sh"
+create_label = "Add an SSH key"
+delete = "pages/keys-delete.sh"
+delete_confirm = "Remove this key? Whoever holds it can no longer sign in."
+columns = [
+  { key = "type", label = "Type" },
+  { key = "fingerprint", label = "Fingerprint", copy = true },
+  { key = "comment", label = "Comment" },
+]
+
+[[resources.fields]]
+key = "key"
+label = "Public key"
+type = "text"
+required = true
+max_length = 2000
+placeholder = "ssh-ed25519 AAAA... you@laptop"
+
+[translations.fr]
+"SSH access" = "Accès SSH"
+"Real shell access over SSH for hosting accounts, per package: git, PHP, Node.js, Python, Ruby, Composer and WP-CLI with the account's own versions. Keys only by default, no tunnels, and an optional jail. Everything is on by default: turn it off per package or per account." = "Un vrai shell en SSH pour les comptes d'hébergement, par forfait : git, PHP, Node.js, Python, Ruby, Composer et WP-CLI avec les versions du compte. Clés uniquement par défaut, pas de tunnels, et une prison optionnelle. Tout est activé par défaut : à désactiver par forfait ou par compte."
+"Server" = "Serveur"
+"Allow password sign-in" = "Autoriser la connexion par mot de passe"
+"Off: SSH keys only (recommended). On: accounts can also sign in with a password they set on their SSH page." = "Désactivé : clés SSH uniquement (recommandé). Activé : les comptes peuvent aussi se connecter avec un mot de passe défini sur leur page SSH."
+"Jail accounts" = "Mettre les comptes en prison"
+"Run each account's shell in a bubblewrap sandbox: its own home is writable, the system is read-only without secrets, /tmp and /proc are private and other accounts' homes are hidden." = "Exécute le shell de chaque compte dans un bac à sable bubblewrap : son dossier personnel est modifiable, le système est en lecture seule sans secrets, /tmp et /proc sont privés et les dossiers des autres comptes sont masqués."
+"Connect to your server with an SSH key. Add your public key on the SSH keys page, then use the command shown. Port forwarding is not allowed." = "Connectez-vous à votre serveur avec une clé SSH. Ajoutez votre clé publique sur la page Clés SSH, puis utilisez la commande affichée. La redirection de ports n'est pas autorisée."
+"Port" = "Port"
+"Username" = "Nom d'utilisateur"
+"Command" = "Commande"
+"Access" = "Accès"
+"Password sign-in" = "Connexion par mot de passe"
+"SSH keys" = "Clés SSH"
+"Set password" = "Définir le mot de passe"
+"New password" = "Nouveau mot de passe"
+"At least 10 characters. Only works when the server allows password sign-in." = "Au moins 10 caractères. Ne fonctionne que si le serveur autorise la connexion par mot de passe."
+"Public keys that may sign in to your account (~/.ssh/authorized_keys). RSA keys need at least 2048 bits; Ed25519 is the best choice." = "Clés publiques autorisées à se connecter à votre compte (~/.ssh/authorized_keys). Les clés RSA doivent faire au moins 2048 bits ; Ed25519 est le meilleur choix."
+"Add an SSH key" = "Ajouter une clé SSH"
+"Remove this key? Whoever holds it can no longer sign in." = "Supprimer cette clé ? Son détenteur ne pourra plus se connecter."
+"Type" = "Type"
+"Fingerprint" = "Empreinte"
+"Comment" = "Commentaire"
+"Public key" = "Clé publique"
+"Not your account." = "Ce compte n'est pas à vous."
+"SSH access is not turned on for your account." = "L'accès SSH n'est pas activé pour votre compte."
+"Password sign-in is not allowed on this server: use an SSH key." = "La connexion par mot de passe n'est pas autorisée sur ce serveur : utilisez une clé SSH."
+"Use at least 10 characters." = "Utilisez au moins 10 caractères."
+"Password set. Sign in with it over SSH as {0}." = "Mot de passe défini. Connectez-vous avec en SSH en tant que {0}."
+"This doesn't look like a public key. Paste the whole line from your .pub file." = "Ceci ne ressemble pas à une clé publique. Collez la ligne entière de votre fichier .pub."
+"This key is not valid." = "Cette clé n'est pas valide."
+"RSA keys must be at least 2048 bits." = "Les clés RSA doivent faire au moins 2048 bits."
+"This key is already added." = "Cette clé est déjà ajoutée."
+"Key added ({0})." = "Clé ajoutée ({0})."
+"Unknown key." = "Clé inconnue."
+"Key removed." = "Clé supprimée."
