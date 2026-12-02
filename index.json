@@ -1263,26 +1263,28 @@
       "permissions": [
         "Asks Let's Encrypt for certificates (the domain must point to this server, port 80 open)",
         "Writes HTTPS snippets to /etc/nginx/litepanel/ssl",
-        "Adds a daily renewal timer (litepanel-ssl-renew.timer)"
+        "Adds a daily renewal timer (litepanel-ssl-renew.timer)",
+        "Lets an account remove a certificate or upload its own (kept under the addon's data folder)"
       ],
       "publisher": "Let's Encrypt (ISRG)",
       "requires": [
         "nginx"
       ],
-      "sha256": "784626e2af29e458ed32c8a51bcb081a263d110fe50b045f60e5565e55fe7032",
-      "size": 5301,
+      "sha256": "2ad7b197d6a20d42e4dcd673a8b96755cc1fc20d99787c148305944be8f0002a",
+      "size": 9228,
       "translations": {
         "fr": {
           "Adds a daily renewal timer (litepanel-ssl-renew.timer)": "Ajoute un minuteur de renouvellement quotidien (litepanel-ssl-renew.timer)",
           "Asks Let's Encrypt for certificates (the domain must point to this server, port 80 open)": "Demande des certificats à Let's Encrypt (le domaine doit pointer vers ce serveur, port 80 ouvert)",
           "Free Let's Encrypt certificates for every site, issued when a domain is added and renewed automatically.": "Des certificats Let's Encrypt gratuits pour chaque site, émis à l'ajout d'un domaine et renouvelés automatiquement.",
+          "Lets an account remove a certificate or upload its own (kept under the addon's data folder)": "Permet à un compte de supprimer un certificat ou d'envoyer le sien (conservé dans le dossier de données de l'addon)",
           "SSL certificates": "Certificats SSL",
           "Web": "Web",
           "Writes HTTPS snippets to /etc/nginx/litepanel/ssl": "Écrit des extraits HTTPS dans /etc/nginx/litepanel/ssl"
         }
       },
-      "url": "dist/ssl-1.0.6.tar.gz",
-      "version": "1.0.6"
+      "url": "dist/ssl-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -1449,6 +1451,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796172631,
+  "generated": 1796173492,
   "version": 1
 }
