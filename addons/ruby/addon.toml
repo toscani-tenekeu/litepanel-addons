@@ -1,0 +1,205 @@
+id = "ruby"
+name = "Ruby apps"
+version = "1.0.0"
+description = "Accounts run their own Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ruby"
+category = "Web"
+logo = "ruby"
+publisher = "Ruby core team"
+core = ">=0.20.5"
+families = ["debian", "rhel"]
+requires = ["nginx"]
+order = 25
+permissions = [
+  "Installs Ruby with Bundler and a C compiler from the system packages, and other Ruby versions (prebuilt rv-ruby releases, checked against their SHA-256) in /opt/litepanel/ruby",
+  "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
+  "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)",
+]
+
+[scripts]
+install = "install.sh"
+configure = "install.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.suspended" = "hooks/account-suspended.sh"
+"account.unsuspended" = "hooks/account-unsuspended.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+"domain.removed" = "hooks/domain-removed.sh"
+
+[[settings]]
+key = "ruby_versions"
+label = "Ruby versions"
+type = "text"
+default = "system 4.0 3.4 3.3"
+help = "Versions accounts can choose from (system, 3.2 to 4.0), separated by spaces. The first is the default. \"system\" is the distribution's Ruby; the others are prebuilt rubies from rv-ruby, checked against their SHA-256, that install the first time an app uses them. Prebuilt rubies need glibc 2.39 or later (Ubuntu 24.04+, Debian 13, EL 10); older systems offer the system Ruby only."
+
+[[settings]]
+key = "max_apps"
+label = "Apps per account"
+type = "number"
+default = 5
+min = 0
+max = 100
+help = "0 means no limit."
+
+[[resources]]
+id = "ruby"
+label = "Ruby"
+logo = "ruby"
+icon = "terminal"
+description = "Run a Ruby app on one of your domains. It listens on the port in the PORT variable; visitors of the domain reach it, with HTTPS when the domain has a certificate. An empty folder gets a small starter app."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New app"
+delete = "pages/delete.sh"
+delete_confirm = "Stop and remove this app? Its files stay in your folder, and the domain shows your website files again."
+columns = [
+  { key = "name", label = "App" },
+  { key = "domain", label = "Domain" },
+  { key = "runtime", label = "Version", logo = true },
+  { key = "folder", label = "Folder" },
+  { key = "command", label = "Start command" },
+  { key = "status", label = "Status" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 30
+help = "Lowercase letters, digits and -."
+
+[[resources.fields]]
+key = "domain"
+label = "Domain"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "runtime"
+label = "Version"
+type = "select"
+options = ["Ruby (system)", "Ruby 4.0", "Ruby 3.4", "Ruby 3.3", "Ruby 3.2"]
+default = "Ruby (system)"
+help = "The server offers some of these; the others are refused with the list of what is offered."
+required = true
+
+[[resources.fields]]
+key = "folder"
+label = "Folder"
+type = "text"
+max_length = 200
+help = "In your home, for example apps/myapp. Leave empty for apps/<name>."
+
+[[resources.fields]]
+key = "command"
+label = "Start command"
+type = "text"
+max_length = 300
+help = "Leave empty for \"bundle exec puma\" when the folder has a config.ru, else \"ruby app.rb\"."
+
+[[resources.row_actions]]
+id = "logs"
+label = "Logs"
+script = "pages/logs.sh"
+
+[[resources.row_actions]]
+id = "restart"
+label = "Restart"
+script = "pages/restart.sh"
+when = "running=yes"
+
+[[resources.row_actions]]
+id = "stop"
+label = "Stop"
+script = "pages/stop.sh"
+when = "running=yes"
+
+[[resources.row_actions]]
+id = "start"
+label = "Start"
+script = "pages/start.sh"
+when = "running=no"
+
+[[resources.row_actions]]
+id = "deps"
+label = "Install dependencies"
+script = "pages/deps.sh"
+confirm = "Run bundle install in the app's folder (gems go to vendor/bundle), then restart it?"
+
+[[resources.row_actions]]
+id = "version"
+label = "Change version"
+script = "pages/version.sh"
+confirm = "The app stops, its gems are installed again for the new version, then it starts."
+
+[[resources.row_actions.fields]]
+key = "version"
+label = "Version"
+type = "select"
+options = ["Ruby (system)", "Ruby 4.0", "Ruby 3.4", "Ruby 3.3", "Ruby 3.2"]
+default = "Ruby (system)"
+
+[translations.fr]
+"Ruby apps" = "Applications Ruby"
+"Accounts run their own Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it." = "Les comptes font tourner leurs propres applications Ruby sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site."
+"Ruby versions" = "Versions de Ruby"
+"Versions accounts can choose from (system, 3.2 to 4.0), separated by spaces. The first is the default. \"system\" is the distribution's Ruby; the others are prebuilt rubies from rv-ruby, checked against their SHA-256, that install the first time an app uses them. Prebuilt rubies need glibc 2.39 or later (Ubuntu 24.04+, Debian 13, EL 10); older systems offer the system Ruby only." = "Versions proposées aux comptes (system, 3.2 à 4.0), séparées par des espaces. La première est celle par défaut. « system » est le Ruby de la distribution ; les autres sont des Ruby précompilés de rv-ruby, vérifiés par leur SHA-256, qui s'installent la première fois qu'une app les utilise. Les Ruby précompilés demandent la glibc 2.39 ou plus récente (Ubuntu 24.04+, Debian 13, EL 10) ; les systèmes plus anciens ne proposent que le Ruby du système."
+"Apps per account" = "Applications par compte"
+"0 means no limit." = "0 signifie sans limite."
+"Run a Ruby app on one of your domains. It listens on the port in the PORT variable; visitors of the domain reach it, with HTTPS when the domain has a certificate. An empty folder gets a small starter app." = "Faites tourner une app Ruby sur l'un de vos domaines. Elle écoute sur le port de la variable PORT ; les visiteurs du domaine y arrivent, en HTTPS quand le domaine a un certificat. Un dossier vide reçoit une petite app de départ."
+"New app" = "Nouvelle application"
+"Stop and remove this app? Its files stay in your folder, and the domain shows your website files again." = "Arrêter et supprimer cette application ? Ses fichiers restent dans votre dossier, et le domaine affiche de nouveau les fichiers de votre site."
+"App" = "Application"
+"Domain" = "Domaine"
+"Version" = "Version"
+"Folder" = "Dossier"
+"Start command" = "Commande de démarrage"
+"Status" = "État"
+"Name" = "Nom"
+"Lowercase letters, digits and -." = "Lettres minuscules, chiffres et -."
+"The server offers some of these; the others are refused with the list of what is offered." = "Le serveur en propose certaines ; les autres sont refusées avec la liste de celles proposées."
+"In your home, for example apps/myapp. Leave empty for apps/<name>." = "Dans votre dossier personnel, par exemple apps/monapp. Laissez vide pour apps/<nom>."
+"Leave empty for \"bundle exec puma\" when the folder has a config.ru, else \"ruby app.rb\"." = "Laissez vide pour « bundle exec puma » quand le dossier a un config.ru, sinon « ruby app.rb »."
+"Logs" = "Journaux"
+"Restart" = "Redémarrer"
+"Stop" = "Arrêter"
+"Start" = "Démarrer"
+"Install dependencies" = "Installer les dépendances"
+"Run bundle install in the app's folder (gems go to vendor/bundle), then restart it?" = "Lancer bundle install dans le dossier de l'app (les gems vont dans vendor/bundle), puis la redémarrer ?"
+"Change version" = "Changer de version"
+"The app stops, its gems are installed again for the new version, then it starts." = "L'app s'arrête, ses gems sont réinstallées pour la nouvelle version, puis elle redémarre."
+"Running" = "En marche"
+"Stopped" = "Arrêtée"
+"Failed" = "En échec"
+"App {0} is set up on {1} with {2} (folder {3}, port {4})." = "L'application {0} est installée sur {1} avec {2} (dossier {3}, port {4})."
+"It is running." = "Elle tourne."
+"It did not start yet. Open Logs to see why." = "Elle n'a pas encore démarré. Ouvrez les journaux pour voir pourquoi."
+"It did not start. Open Logs to see why." = "Elle n'a pas démarré. Ouvrez les journaux pour voir pourquoi."
+"{0} is running." = "{0} tourne."
+"{0} did not start. Open Logs to see why." = "{0} n'a pas démarré. Ouvrez les journaux pour voir pourquoi."
+"{0} is stopped. Start runs it again." = "{0} est arrêtée. Démarrer la relance."
+"Removed {0}. Its files are still in your folder." = "{0} supprimée. Ses fichiers sont toujours dans votre dossier."
+"Dependencies installed; {0} restarted." = "Dépendances installées ; {0} redémarrée."
+"{0} now runs on {1}. Its packages were installed again." = "{0} tourne maintenant avec {1}. Ses paquets ont été réinstallés."
+"{0} now runs on {1}. Its gems were installed again." = "{0} tourne maintenant avec {1}. Ses gems ont été réinstallées."
+"This app is not yours." = "Cette application n'est pas à vous."
+"App not found." = "Application introuvable."
+"Pick one of your domains." = "Choisissez l'un de vos domaines."
+"You already have an app named {0}." = "Vous avez déjà une application nommée {0}."
+"{0} already runs an app." = "{0} fait déjà tourner une application."
+"Your account can have {0} apps." = "Votre compte peut avoir {0} applications."
+"No free port for a new app." = "Aucun port libre pour une nouvelle application."
+"Use lowercase letters, digits and - for the name, starting with a letter." = "Utilisez des lettres minuscules, des chiffres et - pour le nom, en commençant par une lettre."
+"Use a folder inside your home, like apps/myapp." = "Utilisez un dossier dans votre dossier personnel, comme apps/monapp."
+"The app has no folder." = "L'application n'a pas de dossier."
+"Ruby (system)" = "Ruby (système)"
+"Ruby {0} is not offered on this server. Choose one of: {1}" = "Ruby {0} n'est pas proposé sur ce serveur. Choisissez parmi : {1}"
+"Ruby {0} does not run on this system (it needs glibc 2.39 or later)." = "Ruby {0} ne fonctionne pas sur ce système (il demande la glibc 2.39 ou plus récente)."
+"Ruby {0} was not found in the prebuilt releases." = "Ruby {0} est introuvable dans les versions précompilées."
+"Installs Ruby with Bundler and a C compiler from the system packages, and other Ruby versions (prebuilt rv-ruby releases, checked against their SHA-256) in /opt/litepanel/ruby" = "Installe Ruby avec Bundler et un compilateur C depuis les paquets du système, et d'autres versions de Ruby (versions précompilées rv-ruby, vérifiées par leur SHA-256) dans /opt/litepanel/ruby"
+"Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits" = "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
+"Points the app's domain at it in nginx (the site's files are no longer served while the app is there)" = "Dirige le domaine de l'application vers elle dans nginx (les fichiers du site ne sont plus servis tant que l'application est là)"

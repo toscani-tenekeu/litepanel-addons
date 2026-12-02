@@ -1,6 +1,6 @@
 id = "docker"
 name = "Docker"
-version = "1.0.3"
+version = "1.0.4"
 description = "Docker Engine and Compose, with a page to run Compose stacks. For the admin only: Docker gives full control of the server."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/docker"
@@ -71,11 +71,13 @@ placeholder = "services:\n  web:\n    image: nginx:alpine\n    ports:\n      - \
 id = "start"
 label = "Start"
 script = "pages/start.sh"
+when = "up=no"
 
 [[resources.row_actions]]
 id = "stop"
 label = "Stop"
 script = "pages/stop.sh"
+when = "up=yes"
 confirm = "Stop this stack?"
 
 [[resources.row_actions]]

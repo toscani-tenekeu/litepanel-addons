@@ -1,0 +1,206 @@
+id = "python"
+name = "Python apps"
+version = "1.0.0"
+description = "Accounts run their own Python apps on their domains. Each app runs as the account's user, in its own virtual environment, and nginx sends the site's visitors to it."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/python"
+category = "Web"
+logo = "python"
+publisher = "Python Software Foundation"
+core = ">=0.20.5"
+families = ["debian", "rhel"]
+requires = ["nginx"]
+order = 25
+permissions = [
+  "Installs Python 3 with venv and pip from the system packages",
+  "Installs other Python versions (python-build-standalone releases, checked against their SHA-256) in /opt/litepanel/python",
+  "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
+  "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)",
+]
+
+[scripts]
+install = "install.sh"
+configure = "install.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.suspended" = "hooks/account-suspended.sh"
+"account.unsuspended" = "hooks/account-unsuspended.sh"
+"account.deleted" = "hooks/account-deleted.sh"
+"domain.removed" = "hooks/domain-removed.sh"
+
+[[settings]]
+key = "python_versions"
+label = "Python versions"
+type = "text"
+default = "3.13 3.14 3.12"
+help = "Versions accounts can choose from (3.11 to 3.15), separated by spaces. The first is the default. They come from python-build-standalone, checked against their SHA-256, and install the first time an app uses them."
+
+[[settings]]
+key = "max_apps"
+label = "Apps per account"
+type = "number"
+default = 5
+min = 0
+max = 100
+help = "0 means no limit."
+
+[[resources]]
+id = "python"
+label = "Python"
+logo = "python"
+icon = "terminal"
+description = "Run a Python app on one of your domains. It listens on the port in the PORT variable; visitors of the domain reach it, with HTTPS when the domain has a certificate. An empty folder gets a small starter app."
+list = "pages/list.sh"
+create = "pages/create.sh"
+create_label = "New app"
+delete = "pages/delete.sh"
+delete_confirm = "Stop and remove this app? Its files stay in your folder, and the domain shows your website files again."
+columns = [
+  { key = "name", label = "App" },
+  { key = "domain", label = "Domain" },
+  { key = "runtime", label = "Version", logo = true },
+  { key = "folder", label = "Folder" },
+  { key = "command", label = "Start command" },
+  { key = "status", label = "Status" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 30
+help = "Lowercase letters, digits and -."
+
+[[resources.fields]]
+key = "domain"
+label = "Domain"
+type = "domain"
+required = true
+
+[[resources.fields]]
+key = "runtime"
+label = "Version"
+type = "select"
+options = ["Python 3.13", "Python 3.14", "Python 3.15", "Python 3.12", "Python 3.11"]
+default = "Python 3.13"
+help = "The server offers some of these; the others are refused with the list of what is offered."
+required = true
+
+[[resources.fields]]
+key = "folder"
+label = "Folder"
+type = "text"
+max_length = 200
+help = "In your home, for example apps/myapp. Leave empty for apps/<name>."
+
+[[resources.fields]]
+key = "command"
+label = "Start command"
+type = "text"
+max_length = 300
+help = "Leave empty for \"python app.py\"."
+
+[[resources.row_actions]]
+id = "logs"
+label = "Logs"
+script = "pages/logs.sh"
+
+[[resources.row_actions]]
+id = "restart"
+label = "Restart"
+script = "pages/restart.sh"
+when = "running=yes"
+
+[[resources.row_actions]]
+id = "stop"
+label = "Stop"
+script = "pages/stop.sh"
+when = "running=yes"
+
+[[resources.row_actions]]
+id = "start"
+label = "Start"
+script = "pages/start.sh"
+when = "running=no"
+
+[[resources.row_actions]]
+id = "deps"
+label = "Install dependencies"
+script = "pages/deps.sh"
+confirm = "Run pip install -r requirements.txt in the app's folder, then restart it?"
+
+[[resources.row_actions]]
+id = "version"
+label = "Change version"
+script = "pages/version.sh"
+confirm = "The app stops, its packages are installed again for the new version, then it starts."
+
+[[resources.row_actions.fields]]
+key = "version"
+label = "Version"
+type = "select"
+options = ["Python 3.13", "Python 3.14", "Python 3.15", "Python 3.12", "Python 3.11"]
+default = "Python 3.13"
+
+[translations.fr]
+"Python apps" = "Applications Python"
+"Accounts run their own Python apps on their domains. Each app runs as the account's user, in its own virtual environment, and nginx sends the site's visitors to it." = "Les comptes font tourner leurs propres applications Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte, dans son propre environnement virtuel, et nginx lui envoie les visiteurs du site."
+"Python versions" = "Versions de Python"
+"Versions accounts can choose from (3.11 to 3.15), separated by spaces. The first is the default. They come from python-build-standalone, checked against their SHA-256, and install the first time an app uses them." = "Versions proposées aux comptes (3.11 à 3.15), séparées par des espaces. La première est celle par défaut. Elles viennent de python-build-standalone, vérifiées par leur SHA-256, et s'installent la première fois qu'une app les utilise."
+"Apps per account" = "Applications par compte"
+"0 means no limit." = "0 signifie sans limite."
+"Run a Python app on one of your domains. It listens on the port in the PORT variable; visitors of the domain reach it, with HTTPS when the domain has a certificate. An empty folder gets a small starter app." = "Faites tourner une app Python sur l'un de vos domaines. Elle écoute sur le port de la variable PORT ; les visiteurs du domaine y arrivent, en HTTPS quand le domaine a un certificat. Un dossier vide reçoit une petite app de départ."
+"New app" = "Nouvelle application"
+"Stop and remove this app? Its files stay in your folder, and the domain shows your website files again." = "Arrêter et supprimer cette application ? Ses fichiers restent dans votre dossier, et le domaine affiche de nouveau les fichiers de votre site."
+"App" = "Application"
+"Domain" = "Domaine"
+"Version" = "Version"
+"Folder" = "Dossier"
+"Start command" = "Commande de démarrage"
+"Status" = "État"
+"Name" = "Nom"
+"Lowercase letters, digits and -." = "Lettres minuscules, chiffres et -."
+"The server offers some of these; the others are refused with the list of what is offered." = "Le serveur en propose certaines ; les autres sont refusées avec la liste de celles proposées."
+"In your home, for example apps/myapp. Leave empty for apps/<name>." = "Dans votre dossier personnel, par exemple apps/monapp. Laissez vide pour apps/<nom>."
+"Leave empty for \"python app.py\"." = "Laissez vide pour « python app.py »."
+"Logs" = "Journaux"
+"Restart" = "Redémarrer"
+"Stop" = "Arrêter"
+"Start" = "Démarrer"
+"Install dependencies" = "Installer les dépendances"
+"Run pip install -r requirements.txt in the app's folder, then restart it?" = "Lancer pip install -r requirements.txt dans le dossier de l'application, puis la redémarrer ?"
+"Change version" = "Changer de version"
+"The app stops, its packages are installed again for the new version, then it starts." = "L'app s'arrête, ses paquets sont réinstallés pour la nouvelle version, puis elle redémarre."
+"Running" = "En marche"
+"Stopped" = "Arrêtée"
+"Failed" = "En échec"
+"App {0} is set up on {1} with {2} (folder {3}, port {4})." = "L'application {0} est installée sur {1} avec {2} (dossier {3}, port {4})."
+"It is running." = "Elle tourne."
+"It did not start yet. Open Logs to see why." = "Elle n'a pas encore démarré. Ouvrez les journaux pour voir pourquoi."
+"It did not start. Open Logs to see why." = "Elle n'a pas démarré. Ouvrez les journaux pour voir pourquoi."
+"{0} is running." = "{0} tourne."
+"{0} did not start. Open Logs to see why." = "{0} n'a pas démarré. Ouvrez les journaux pour voir pourquoi."
+"{0} is stopped. Start runs it again." = "{0} est arrêtée. Démarrer la relance."
+"Removed {0}. Its files are still in your folder." = "{0} supprimée. Ses fichiers sont toujours dans votre dossier."
+"Dependencies installed; {0} restarted." = "Dépendances installées ; {0} redémarrée."
+"{0} now runs on {1}. Its packages were installed again." = "{0} tourne maintenant avec {1}. Ses paquets ont été réinstallés."
+"{0} now runs on {1}. Its gems were installed again." = "{0} tourne maintenant avec {1}. Ses gems ont été réinstallées."
+"This app is not yours." = "Cette application n'est pas à vous."
+"App not found." = "Application introuvable."
+"Pick one of your domains." = "Choisissez l'un de vos domaines."
+"You already have an app named {0}." = "Vous avez déjà une application nommée {0}."
+"{0} already runs an app." = "{0} fait déjà tourner une application."
+"Your account can have {0} apps." = "Votre compte peut avoir {0} applications."
+"No free port for a new app." = "Aucun port libre pour une nouvelle application."
+"Use lowercase letters, digits and - for the name, starting with a letter." = "Utilisez des lettres minuscules, des chiffres et - pour le nom, en commençant par une lettre."
+"Use a folder inside your home, like apps/myapp." = "Utilisez un dossier dans votre dossier personnel, comme apps/monapp."
+"The app has no folder." = "L'application n'a pas de dossier."
+"Python {0} is not offered on this server. Choose one of: {1}" = "Python {0} n'est pas proposé sur ce serveur. Choisissez parmi : {1}"
+"Python {0} was not found in the prebuilt releases." = "Python {0} est introuvable dans les versions précompilées."
+"The Python download didn't match its checksum." = "Le téléchargement de Python ne correspond pas à sa somme de contrôle."
+"Installs Python 3 with venv and pip from the system packages" = "Installe Python 3 avec venv et pip depuis les paquets du système"
+"Installs other Python versions (python-build-standalone releases, checked against their SHA-256) in /opt/litepanel/python" = "Installe d'autres versions de Python (versions python-build-standalone, vérifiées par leur SHA-256) dans /opt/litepanel/python"
+"Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits" = "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
+"Points the app's domain at it in nginx (the site's files are no longer served while the app is there)" = "Dirige le domaine de l'application vers elle dans nginx (les fichiers du site ne sont plus servis tant que l'application est là)"

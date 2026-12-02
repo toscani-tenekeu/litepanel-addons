@@ -1,6 +1,6 @@
 id = "cron"
 name = "Cron jobs"
-version = "1.1.0"
+version = "1.2.0"
 description = "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/cron"
@@ -50,7 +50,20 @@ columns = [
   { key = "when", label = "When" },
   { key = "schedule", label = "Schedule" },
   { key = "command", label = "Command", copy = true },
+  { key = "status", label = "Status" },
 ]
+
+[[resources.row_actions]]
+id = "pause"
+label = "Pause"
+script = "pages/pause.sh"
+when = "status=Active"
+
+[[resources.row_actions]]
+id = "resume"
+label = "Resume"
+script = "pages/resume.sh"
+when = "status=Paused"
 
 [[resources.fields]]
 key = "every"
@@ -83,6 +96,13 @@ label = "Cron jobs"
 help = "How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies."
 
 [translations.fr]
+"Status" = "État"
+"Active" = "Active"
+"Paused" = "En pause"
+"Pause" = "Mettre en pause"
+"Resume" = "Reprendre"
+"Job paused. It will not run until you resume it." = "Tâche mise en pause. Elle ne tournera pas tant que vous ne la reprenez pas."
+"Job resumed." = "Tâche reprise."
 "Cron jobs" = "Tâches planifiées"
 "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user." = "Permet aux comptes de lancer des commandes selon un horaire (par exemple un script PHP toutes les heures). Les tâches tournent avec l'utilisateur du compte."
 "Web" = "Web"
