@@ -32,6 +32,7 @@ PY
 fi
 if [ -z "$cmd" ]; then cmd="python app.py"; fi
 printf 'domain=%s\nruntime=%s\nfolder=%s\nport=%s\ncommand=%s\n' "$d" "$rt" "$folder" "$port" "$cmd" > "$APPS/$u/$n"
+sync_path "$u"
 install_deps "$u" "$n" >/dev/null 2>&1 || true
 write_unit "$u" "$n"
 write_proxy "$d" "$port"

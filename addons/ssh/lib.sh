@@ -180,21 +180,7 @@ install_tools() {
   if ! command -v git >/dev/null; then
     if [ "${LP_FAMILY:-debian}" = rhel ]; then dnf install -y -q git; else apt-get install -y -qq git >/dev/null; fi
   fi
-  if ! command -v composer >/dev/null; then
-    if [ "${LP_FAMILY:-debian}" = rhel ]; then dnf install -y -q composer >/dev/null 2>&1 || echo "composer is not available from this distribution's packages; skipped."
-    else apt-get install -y -qq composer >/dev/null 2>&1 || echo "composer could not be installed; skipped."; fi
-  fi
-  if command -v wp >/dev/null; then :
-  elif ! command -v php >/dev/null || ! php -m 2>/dev/null | grep -qix phar; then
-    echo "wp-cli needs PHP with the Phar extension; skipped."
-  else
-    local tmp want got base=https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar
-    tmp=$(mktemp)
-    if curl -fsSL -o "$tmp" "$base/wp-cli.phar" && want=$(curl -fsSL "$base/wp-cli.phar.sha512" | awk '{print $1}') && got=$(sha512sum "$tmp" | awk '{print $1}') && [ -n "$want" ] && [ "$want" = "$got" ]; then
-      install -m 755 "$tmp" /usr/local/bin/wp
-    else echo "wp-cli could not be downloaded or checked; skipped."; fi
-    rm -f "${tmp:?}"
-  fi
+  # Composer and WP-CLI come from the PHP addon.
 }
 
 # Bubblewrap login shell: home read-write, system read-only without secrets, private /tmp and /proc.

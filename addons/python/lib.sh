@@ -52,6 +52,7 @@ for a in json.load(sys.stdin)["assets"]:
   chmod -R go+rX "$PY_ROOT/$v.new"
   rm -rf -- "${PY_ROOT:?}/${v:?}"; mv "$PY_ROOT/$v.new" "$PY_ROOT/$v"
   echo "Python $("$PY_ROOT/$v/bin/python3" --version | cut -d' ' -f2) installed."
+  sync_path
 }
 
 unit() { echo "lp-app-$1-$2"; }  # user name
@@ -144,6 +145,7 @@ remove_app() { # user name
   rm -f "/etc/systemd/system/$(unit "$u" "$n").service" "${RUN:?}/${u:?}-${n:?}.sh" "${f:?}"
   systemctl daemon-reload
   if [ -n "$d" ]; then rm -f "${SNIPAPP:?}/${d:?}.conf"; nginx_render "$d" || true; fi
+  sync_path "$u"
 }
 
 # Takes over the apps of this language that the old combined addon (runtimes) ran: their records move
@@ -162,3 +164,6 @@ adopt_old_apps() {
   done
   return 0
 }
+
+# Tells the Account tools addon (when installed) to refresh the accounts' PATH: one account, or all.
+sync_path() { [ -x /usr/local/lib/litepanel/account-path ] && /usr/local/lib/litepanel/account-path sync "$@" >/dev/null 2>&1 || true; }

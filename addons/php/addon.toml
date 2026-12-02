@@ -1,6 +1,6 @@
 id = "php"
 name = "PHP"
-version = "1.2.0"
+version = "1.3.0"
 description = "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php"
@@ -13,6 +13,8 @@ requires = ["nginx"]
 order = 20
 permissions = [
   "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
+  "Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version",
+  "Tells the Account tools addon (when installed) when an account's PHP version changes, so the Terminal and SSH use it",
   "Adds one PHP-FPM pool per account, running as that account's Linux user",
   "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf",
   "Writes each account's PHP error log to /home/<user>/logs/php-error.log",
@@ -211,3 +213,5 @@ script = "actions/info.sh"
 "The change was undone because nginx refused it: {0}" = "Le changement a été annulé car nginx l'a refusé : {0}"
 "PHP settings of {0}: {1}" = "Réglages PHP de {0} : {1}"
 "{0} uses the server's PHP settings." = "{0} utilise les réglages PHP du serveur."
+"Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version" = "Installe Composer et WP-CLI dans /usr/local/bin (vérifiés par les sommes de contrôle publiées par leurs projets), et les extensions en ligne de commande dont Composer a besoin (mbstring, iconv, zip, curl) pour chaque version de PHP installée"
+"Tells the Account tools addon (when installed) when an account's PHP version changes, so the Terminal and SSH use it" = "Prévient l'addon Outils de compte (s'il est installé) quand la version de PHP d'un compte change, pour que le Terminal et SSH l'utilisent"

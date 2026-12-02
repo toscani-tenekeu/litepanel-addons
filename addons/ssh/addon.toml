@@ -1,6 +1,6 @@
 id = "ssh"
 name = "SSH access"
-version = "1.0.1"
+version = "1.0.2"
 description = "Real shell access over SSH for hosting accounts, per package: git, PHP, Node.js, Python, Ruby, Composer and WP-CLI with the account's own versions. Keys only by default, no tunnels, and an optional jail. Everything is on by default: turn it off per package or per account."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ssh"
@@ -14,7 +14,7 @@ services = []
 permissions = [
   "Adds /etc/ssh/sshd_config.d/39-litepanel-ssh.conf: accounts in the litepanel-ssh group get a shell (key login, no tunnels or forwarding)",
   "Changes an account's login shell to a small wrapper around /bin/bash (or the jail) while SSH is on for it, and restores the old one when it is turned off",
-  "Installs git, Composer and WP-CLI; with the jail setting, bubblewrap (and an AppArmor profile for it on Ubuntu)",
+  "Installs git (Composer and WP-CLI come from the PHP addon); with the jail setting, bubblewrap (and an AppArmor profile for it on Ubuntu)",
   "Turns on fail2ban's sshd jail when the Fail2ban addon is installed",
   "Every account whose package allows SSH gets it as soon as this is installed",
 ]
@@ -138,3 +138,4 @@ placeholder = "ssh-ed25519 AAAA... you@laptop"
 "Key added ({0})." = "Clé ajoutée ({0})."
 "Unknown key." = "Clé inconnue."
 "Key removed." = "Clé supprimée."
+"Installs git (Composer and WP-CLI come from the PHP addon); with the jail setting, bubblewrap (and an AppArmor profile for it on Ubuntu)" = "Installe git (Composer et WP-CLI viennent de l'addon PHP) ; avec l'option de prison, bubblewrap (et un profil AppArmor pour lui sur Ubuntu)"

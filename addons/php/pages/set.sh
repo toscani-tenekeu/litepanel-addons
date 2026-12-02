@@ -28,8 +28,10 @@ if ! apply || ! nginx_render "$d"; then
   awk -v d="$d" '$1 != d' "$DOMV" > "$DOMV.new" && mv -f "$DOMV.new" "$DOMV"
   if [ -n "$old" ]; then echo "$d $u $old" >> "$DOMV"; echo "$u-$old" > "$SNIP/by-domain/$d"; else rm -f -- "$SNIP/by-domain/$d"; fi
   sync_user_versions "$u"; apply >/dev/null 2>&1 || true; nginx_render "$d" >/dev/null 2>&1 || true
+  sync_path "$u"
   echo "The change was undone because PHP or nginx refused it." >&2; exit 1
 fi
+sync_path "$u"
 # A site on LiteSpeed follows the choice (its lsphp version is part of the LiteSpeed addon's config).
 [ -f /var/lib/litepanel-addons/installed/litespeed/sync.sh ] && [ -f "/var/lib/litepanel-addons/data/litespeed/sites/$d" ] && LP_ADDON_DIR=/var/lib/litepanel-addons/installed/litespeed LP_DATA_DIR=/var/lib/litepanel-addons/data/litespeed bash /var/lib/litepanel-addons/installed/litespeed/sync.sh >/dev/null 2>&1 || true
 echo "$d now runs PHP $v."

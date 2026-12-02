@@ -2,6 +2,7 @@
 . "$LP_ADDON_DIR/lib.sh"
 for d in $(sites_of "$LP_EVENT_USERNAME"); do rm -f "$REG/$d" "$SITES/$d.conf"; rm -rf "$ALIASES/$d"; done
 rm -f "$SUSP/$LP_EVENT_USERNAME"
+rm -f -- "${BWBLOCK:?}/${LP_EVENT_USERNAME:?}" "${LP_DATA_DIR:?}/bandwidth/lifted/${LP_EVENT_USERNAME:?}"
 apply
 # Its redirects, protected folders and error pages.
 extras_init

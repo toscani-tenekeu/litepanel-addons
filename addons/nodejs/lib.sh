@@ -44,6 +44,7 @@ install_node() { # major
   rm -f -- "$tmp"
   rm -rf "${NODE_ROOT:?}/${m:?}"; mv "$NODE_ROOT/$m.new" "$NODE_ROOT/$m"
   echo "Node.js $("$NODE_ROOT/$m/bin/node" --version) installed."
+  sync_path
 }
 
 unit() { echo "lp-app-$1-$2"; }  # user name
@@ -135,6 +136,7 @@ remove_app() { # user name
   rm -f "/etc/systemd/system/$(unit "$u" "$n").service" "${RUN:?}/${u:?}-${n:?}.sh" "${f:?}"
   systemctl daemon-reload
   if [ -n "$d" ]; then rm -f "${SNIPAPP:?}/${d:?}.conf"; nginx_render "$d" || true; fi
+  sync_path "$u"
 }
 
 # Takes over the apps of this language that the old combined addon (runtimes) ran: their records move
@@ -153,3 +155,6 @@ adopt_old_apps() {
   done
   return 0
 }
+
+# Tells the Account tools addon (when installed) to refresh the accounts' PATH: one account, or all.
+sync_path() { [ -x /usr/local/lib/litepanel/account-path ] && /usr/local/lib/litepanel/account-path sync "$@" >/dev/null 2>&1 || true; }

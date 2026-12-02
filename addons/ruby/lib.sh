@@ -89,6 +89,7 @@ if best: print(best[1], best[2])' "$v" "$arch")
   chmod -R go+rX "$RUBY_ROOT/$v.new"
   rm -rf -- "${RUBY_ROOT:?}/${v:?}"; mv "$RUBY_ROOT/$v.new" "$RUBY_ROOT/$v"
   echo "Ruby $("$RUBY_ROOT/$v/bin/ruby" -e 'print RUBY_VERSION') installed."
+  sync_path
 }
 
 # The system's CA bundle, so prebuilt rubies can reach rubygems.org over HTTPS.
@@ -185,6 +186,7 @@ remove_app() { # user name
   rm -f "/etc/systemd/system/$(unit "$u" "$n").service" "${RUN:?}/${u:?}-${n:?}.sh" "${f:?}"
   systemctl daemon-reload
   if [ -n "$d" ]; then rm -f "${SNIPAPP:?}/${d:?}.conf"; nginx_render "$d" || true; fi
+  sync_path "$u"
 }
 
 # Takes over the apps of this language that the old combined addon (runtimes) ran: their records move
@@ -203,3 +205,6 @@ adopt_old_apps() {
   done
   return 0
 }
+
+# Tells the Account tools addon (when installed) to refresh the accounts' PATH: one account, or all.
+sync_path() { [ -x /usr/local/lib/litepanel/account-path ] && /usr/local/lib/litepanel/account-path sync "$@" >/dev/null 2>&1 || true; }

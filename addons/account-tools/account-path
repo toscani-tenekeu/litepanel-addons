@@ -18,11 +18,13 @@ newest() { ls "$1" 2>/dev/null | sort -V | tail -1; }
 
 # Newest installed version dir under $1 that has a bin folder, preferring $2 (the account's app).
 pick() { local root=$1 want=${2:-}
+  [ "$want" = system ] && return 0   # the app uses the distribution's own (already in PATH)
   if [ -n "$want" ] && [ -d "$root/$want/bin" ]; then echo "$want"; return; fi
   local v; v=$(newest "$root"); if [ -n "$v" ] && [ -d "$root/$v/bin" ]; then echo "$v"; fi
 }
 app_runtime() { # user label: version the account's first app uses, from the runtimes app records
-  grep -rhoE "^runtime=$2 [0-9.]+" "$DATA"/{runtimes,nodejs,python,ruby}/apps/"$1" 2>/dev/null | head -1 | awk '{print $2}'
+  # "runtime=Node.js 24" -> 24; "runtime=Ruby (system)" -> system; an old record without a version -> nothing.
+  grep -rhE "^runtime=$2 " "$DATA"/{runtimes,nodejs,python,ruby}/apps/"$1" 2>/dev/null | head -1 | sed -E 's/^runtime=[^ ]+ //; s/^\(system\)$/system/' | tr -cd '0-9.a-z\n'
 }
 
 sync_user() {
