@@ -402,16 +402,16 @@
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "1293f5a49d8e08888da876f58d17d10a5f58aef855ff48e12250aa34dc7bf0cb",
-      "size": 11212,
+      "sha256": "2f630f312fcbdb162dad4c5d9e8255a57812b0a8aa2d4225a22ec9ceb9ffe63c",
+      "size": 11225,
       "translations": {
         "fr": {
           "Backups": "Sauvegardes",
           "Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server.": "Des sauvegardes que les comptes choisissent eux-mêmes (fichiers des sites, bases de données, email, DNS : chaque partie est son propre addon), planifiées ou à la demande, et la restauration de tout ou d'un dossier, d'une base ou d'une boîte mail. Les admins sauvegardent et restaurent un compte entier, un revendeur avec ses comptes, ou tout le panneau, ici ou sur un autre serveur."
         }
       },
-      "url": "dist/backups-2.0.1.tar.gz",
-      "version": "2.0.1"
+      "url": "dist/backups-2.0.2.tar.gz",
+      "version": "2.0.2"
     },
     {
       "author": "litePanel",
@@ -445,7 +445,7 @@
     {
       "author": "litePanel",
       "category": "Web",
-      "core": ">=0.4.1",
+      "core": ">=0.20.0",
       "description": "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user.",
       "families": [
         "debian",
@@ -461,8 +461,8 @@
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "34874a633706cfacd01bef1e6bde418e7048720a4868d740e76c29f00309cbf9",
-      "size": 3436,
+      "sha256": "e1056dc89ae5193356b8baa4e70d0539bd70e791b09bd9c5c38baaea86d0dffe",
+      "size": 4267,
       "translations": {
         "fr": {
           "Cron jobs": "Tâches planifiées",
@@ -472,8 +472,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/cron-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/cron-1.2.0.tar.gz",
+      "version": "1.2.0"
     },
     {
       "author": "litePanel",
@@ -559,8 +559,8 @@
       ],
       "publisher": "Docker, Inc.",
       "requires": [],
-      "sha256": "180c54d3e041f1c3f89bb3f179920ea18fab2a8b51770594966b241c3e378f6c",
-      "size": 4011,
+      "sha256": "a5c6d690109cfdb7d58fe594adc5f609353fac9e1a7a8583f95f2330c3463781",
+      "size": 4045,
       "translations": {
         "fr": {
           "Adds Docker's official package repository and installs Docker Engine and the Compose plugin": "Ajoute le dépôt officiel de Docker et installe Docker Engine et le plugin Compose",
@@ -570,8 +570,8 @@
           "Keeps stacks in /opt/litepanel-stacks": "Garde les stacks dans /opt/litepanel-stacks"
         }
       },
-      "url": "dist/docker-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/docker-1.0.4.tar.gz",
+      "version": "1.0.4"
     },
     {
       "author": "litePanel",
@@ -640,7 +640,7 @@
     {
       "author": "litePanel",
       "category": "Files",
-      "core": ">=0.13.0",
+      "core": ">=0.20.0",
       "description": "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice.",
       "families": [
         "debian",
@@ -657,16 +657,16 @@
       ],
       "publisher": "Pure-FTPd",
       "requires": [],
-      "sha256": "722e5c8c58a1b328adca400fa20ce50a576afa95cd6f48113e73bd4b4a9676ca",
-      "size": 5231,
+      "sha256": "a064e8e79a7e9140a2f122eae190f4943989999415437526c4c34da97ef3e41f",
+      "size": 5468,
       "translations": {
         "fr": {
           "FTP accounts": "Comptes FTP",
           "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice.": "Des comptes FTP pour les comptes d'hébergement (Pure-FTPd) : chacun ouvre un dossier choisi du compte, chiffré avec TLS. Pour les personnes et outils qui ont besoin de FTP ; SFTP reste le choix le plus sûr."
         }
       },
-      "url": "dist/ftp-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/ftp-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -743,7 +743,7 @@
     {
       "author": "litePanel",
       "category": "Mail",
-      "core": ">=0.19.5",
+      "core": ">=0.20.0",
       "description": "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.",
       "families": [
         "debian",
@@ -756,23 +756,25 @@
       "permissions": [
         "Installs Postfix, Dovecot and OpenDKIM (on AlmaLinux and Rocky from EPEL, with the CRB repository turned on) and replaces their main settings",
         "Stores mail in /home/<user>/mail, owned by each account",
-        "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page"
+        "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page",
+        "When nginx is installed, answers for autoconfig.<domain> and autodiscover.<domain> of each mail domain (file /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)"
       ],
       "publisher": "Postfix, Dovecot",
       "requires": [],
-      "sha256": "39ba379bb2a7e15ccfb205e93188ae647646659e69ddb28bc3c96d72fd905059",
-      "size": 15533,
+      "sha256": "7e905fcd53996a1a5a1ee19a51d30e0217f40c0874bfbc9585f2842743e6ba8d",
+      "size": 18106,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
           "Installs Postfix, Dovecot and OpenDKIM (on AlmaLinux and Rocky from EPEL, with the CRB repository turned on) and replaces their main settings": "Installe Postfix, Dovecot et OpenDKIM (depuis EPEL sur AlmaLinux et Rocky, avec le dépôt CRB activé) et remplace leurs réglages principaux",
           "Mail": "Messagerie",
           "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page": "Nécessite les ports 25, 465, 587, 993 et 995 ouverts sur la page Pare-feu",
-          "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte"
+          "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte",
+          "When nginx is installed, answers for autoconfig.<domain> and autodiscover.<domain> of each mail domain (file /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)": "Si nginx est installé, répond pour autoconfig.<domaine> et autodiscover.<domaine> de chaque domaine de messagerie (fichier /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)"
         }
       },
-      "url": "dist/mail-1.2.1.tar.gz",
-      "version": "1.2.1"
+      "url": "dist/mail-1.3.0.tar.gz",
+      "version": "1.3.0"
     },
     {
       "author": "litePanel",
@@ -810,7 +812,7 @@
     {
       "author": "litePanel",
       "category": "Databases",
-      "core": ">=0.4.0",
+      "core": ">=0.20.0",
       "description": "MySQL-compatible databases. Each account creates its own databases, each with its own user.",
       "families": [
         "debian",
@@ -827,8 +829,8 @@
       ],
       "publisher": "MariaDB Foundation",
       "requires": [],
-      "sha256": "6b884c3e3ffe7686faf9c4d4e77ee8600045dc48eda254408600d77d41095685",
-      "size": 4779,
+      "sha256": "3ef01c9075b0eda287e0b3cf1e85ccd62592487b576921e5e0d0925ec9a10bc2",
+      "size": 5004,
       "translations": {
         "fr": {
           "Creates databases and users named <account>_<name>": "Crée des bases et des utilisateurs nommés <compte>_<nom>",
@@ -838,8 +840,8 @@
           "Writes its settings to the MariaDB config folder (litepanel.cnf)": "Écrit ses réglages dans le dossier de configuration de MariaDB (litepanel.cnf)"
         }
       },
-      "url": "dist/mariadb-1.0.6.tar.gz",
-      "version": "1.0.6"
+      "url": "dist/mariadb-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -873,7 +875,7 @@
     {
       "author": "litePanel",
       "category": "Databases",
-      "core": ">=0.4.0",
+      "core": ">=0.20.0",
       "description": "MongoDB document databases. Each account creates its own databases, each with its own user.",
       "families": [
         "debian",
@@ -890,8 +892,8 @@
       ],
       "publisher": "MongoDB, Inc.",
       "requires": [],
-      "sha256": "5c757ab6a44810c3efba838506e8d7b0d732daa4d6ebf29273df9177fc9bce89",
-      "size": 4736,
+      "sha256": "cc7443718cad789be5aba3d80d1298a7e6e1ab6ece012ad8fc3c25c016d71c2e",
+      "size": 4978,
       "translations": {
         "fr": {
           "Adds MongoDB's official package repository (repo.mongodb.org, signed) and installs MongoDB 8.0": "Ajoute le dépôt officiel de MongoDB (repo.mongodb.org, signé) et installe MongoDB 8.0",
@@ -901,8 +903,8 @@
           "MongoDB document databases. Each account creates its own databases, each with its own user.": "Bases de documents MongoDB. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
         }
       },
-      "url": "dist/mongodb-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/mongodb-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -925,8 +927,8 @@
       ],
       "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "f4eedd4b72ca1c7893d11ea0d23533d601d2d9da3cbefd39d9d8ab1c21f0858b",
-      "size": 9355,
+      "sha256": "acbed4df5ba44082133927b0bd103a1a22769149e3a8ea93fb32cdbd70cf5822",
+      "size": 10742,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -938,13 +940,49 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.1.5.tar.gz",
-      "version": "1.1.5"
+      "url": "dist/nginx-1.2.0.tar.gz",
+      "version": "1.2.0"
     },
     {
       "author": "litePanel",
       "category": "Web",
-      "core": ">=0.3.0",
+      "core": ">=0.20.5",
+      "description": "Accounts run their own Node.js apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nodejs",
+      "id": "nodejs",
+      "logo": "nodedotjs",
+      "name": "Node.js apps",
+      "permissions": [
+        "Installs Node.js (official builds from nodejs.org, checked against their SHA-256) in /opt/litepanel/node",
+        "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
+        "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)"
+      ],
+      "publisher": "OpenJS Foundation",
+      "requires": [
+        "nginx"
+      ],
+      "sha256": "47e10f0227df23207f2e66e25dfdf499c04eb5819204281d5dd74ccd73720b17",
+      "size": 8421,
+      "translations": {
+        "fr": {
+          "Accounts run their own Node.js apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
+          "Installs Node.js (official builds from nodejs.org, checked against their SHA-256) in /opt/litepanel/node": "Installe Node.js (versions officielles de nodejs.org, vérifiées par leur SHA-256) dans /opt/litepanel/node",
+          "Node.js apps": "Applications Node.js",
+          "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)": "Dirige le domaine de l'application vers elle dans nginx (les fichiers du site ne sont plus servis tant que l'application est là)",
+          "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
+        }
+      },
+      "url": "dist/nodejs-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.20.0",
       "description": "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested.",
       "families": [
         "debian",
@@ -957,26 +995,28 @@
       "permissions": [
         "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
         "Adds one PHP-FPM pool per account, running as that account's Linux user",
-        "Writes nginx snippets to /etc/nginx/litepanel/php",
+        "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf",
+        "Writes each account's PHP error log to /home/<user>/logs/php-error.log",
         "On Ubuntu and Debian, when an account picks another PHP version, adds Ondřej Surý's PHP repository (ppa:ondrej/php or packages.sury.org) and installs that version; the server's own PHP stays the default"
       ],
       "publisher": "The PHP Group",
       "requires": [
         "nginx"
       ],
-      "sha256": "5b2b99e36bc19bd96e9391774f313f9057b2ee8943e105540b156521043f48b5",
-      "size": 6706,
+      "sha256": "da351a537c9937e6e95635379b13a6095d3182037281716abee915bb4ec6da97",
+      "size": 8867,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
           "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)": "Installe PHP-FPM et les extensions courantes (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
           "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested.": "Fait tourner les sites PHP. Chaque compte a son propre pool PHP-FPM, qui ne démarre que lorsqu'une page est demandée.",
           "Web": "Web",
-          "Writes nginx snippets to /etc/nginx/litepanel/php": "Écrit des extraits nginx dans /etc/nginx/litepanel/php"
+          "Writes each account's PHP error log to /home/<user>/logs/php-error.log": "Écrit le journal d'erreurs PHP de chaque compte dans /home/<utilisateur>/logs/php-error.log",
+          "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf": "Écrit des extraits nginx dans /etc/nginx/litepanel/php et les réglages par site dans /etc/nginx/conf.d/litepanel-php-ini.conf"
         }
       },
-      "url": "dist/php-1.1.2.tar.gz",
-      "version": "1.1.2"
+      "url": "dist/php-1.2.0.tar.gz",
+      "version": "1.2.0"
     },
     {
       "author": "litePanel",
@@ -1021,7 +1061,7 @@
     {
       "author": "litePanel",
       "category": "Databases",
-      "core": ">=0.4.0",
+      "core": ">=0.20.0",
       "description": "PostgreSQL databases. Each account creates its own databases, each with its own user.",
       "families": [
         "debian",
@@ -1038,8 +1078,8 @@
       ],
       "publisher": "PostgreSQL Global Development Group",
       "requires": [],
-      "sha256": "42e59e52ba763bf94fb407657fa57fed480bacf4d430c2203f1bc3472e5bacac",
-      "size": 4431,
+      "sha256": "1f9312d28a73009ca2d02f1d4654b731c15cebff1f226e187e325f47984f5f0a",
+      "size": 4646,
       "translations": {
         "fr": {
           "Allows password sign-in from 127.0.0.1 (pg_hba.conf)": "Autorise la connexion par mot de passe depuis 127.0.0.1 (pg_hba.conf)",
@@ -1049,8 +1089,46 @@
           "PostgreSQL databases. Each account creates its own databases, each with its own user.": "Bases de données PostgreSQL. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
         }
       },
-      "url": "dist/postgresql-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/postgresql-1.1.0.tar.gz",
+      "version": "1.1.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.20.5",
+      "description": "Accounts run their own Python apps on their domains. Each app runs as the account's user, in its own virtual environment, and nginx sends the site's visitors to it.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/python",
+      "id": "python",
+      "logo": "python",
+      "name": "Python apps",
+      "permissions": [
+        "Installs Python 3 with venv and pip from the system packages",
+        "Installs other Python versions (python-build-standalone releases, checked against their SHA-256) in /opt/litepanel/python",
+        "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
+        "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)"
+      ],
+      "publisher": "Python Software Foundation",
+      "requires": [
+        "nginx"
+      ],
+      "sha256": "18e7ee812d23ad3a0547883f62d6592248e88e5d8eb1732c2ff64f7c376054f4",
+      "size": 8964,
+      "translations": {
+        "fr": {
+          "Accounts run their own Python apps on their domains. Each app runs as the account's user, in its own virtual environment, and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte, dans son propre environnement virtuel, et nginx lui envoie les visiteurs du site.",
+          "Installs Python 3 with venv and pip from the system packages": "Installe Python 3 avec venv et pip depuis les paquets du système",
+          "Installs other Python versions (python-build-standalone releases, checked against their SHA-256) in /opt/litepanel/python": "Installe d'autres versions de Python (versions python-build-standalone, vérifiées par leur SHA-256) dans /opt/litepanel/python",
+          "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)": "Dirige le domaine de l'application vers elle dans nginx (les fichiers du site ne sont plus servis tant que l'application est là)",
+          "Python apps": "Applications Python",
+          "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
+        }
+      },
+      "url": "dist/python-1.0.0.tar.gz",
+      "version": "1.0.0"
     },
     {
       "author": "litePanel",
@@ -1089,37 +1167,68 @@
     {
       "author": "litePanel",
       "category": "Web",
+      "core": ">=0.20.5",
+      "description": "Accounts run their own Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ruby",
+      "id": "ruby",
+      "logo": "ruby",
+      "name": "Ruby apps",
+      "permissions": [
+        "Installs Ruby with Bundler and a C compiler from the system packages, and other Ruby versions (prebuilt rv-ruby releases, checked against their SHA-256) in /opt/litepanel/ruby",
+        "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
+        "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)"
+      ],
+      "publisher": "Ruby core team",
+      "requires": [
+        "nginx"
+      ],
+      "sha256": "d16e4fab3eaad4b9eebf3ea4563d22cd09423fa65679fe7ee8d43f6d1bea6f74",
+      "size": 10007,
+      "translations": {
+        "fr": {
+          "Accounts run their own Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Ruby sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
+          "Installs Ruby with Bundler and a C compiler from the system packages, and other Ruby versions (prebuilt rv-ruby releases, checked against their SHA-256) in /opt/litepanel/ruby": "Installe Ruby avec Bundler et un compilateur C depuis les paquets du système, et d'autres versions de Ruby (versions précompilées rv-ruby, vérifiées par leur SHA-256) dans /opt/litepanel/ruby",
+          "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)": "Dirige le domaine de l'application vers elle dans nginx (les fichiers du site ne sont plus servis tant que l'application est là)",
+          "Ruby apps": "Applications Ruby",
+          "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
+        }
+      },
+      "url": "dist/ruby-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
+      "category": "Web",
       "core": ">=0.10.0",
-      "description": "Accounts run their own Node.js, Python and Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.",
+      "description": "Retired: Node.js, Python and Ruby apps now have their own addons. Existing apps keep running and are taken over by the matching addon. You can remove this one.",
       "families": [
         "debian",
         "rhel"
       ],
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/runtimes",
       "id": "runtimes",
-      "logo": "nodedotjs",
-      "name": "Node.js, Python and Ruby apps",
+      "logo": null,
+      "name": "Language apps (retired)",
       "permissions": [
-        "Installs Node.js (official builds from nodejs.org, checked against their SHA-256) in /opt/litepanel/node",
-        "Installs Python 3 with venv and pip from the system packages",
-        "Installs Ruby with Bundler and a C compiler from the system packages, and other Ruby versions (prebuilt rv-ruby releases, checked against their SHA-256) in /opt/litepanel/ruby",
-        "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
-        "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)"
+        "Installs the Node.js, Python or Ruby addon for the apps that were running here, keeping their settings"
       ],
-      "publisher": "OpenJS Foundation, Python Software Foundation, Ruby core team",
-      "requires": [
-        "nginx"
-      ],
-      "sha256": "a47a838344240b06479c18381aa8cbb43b4b6bca1ba9b6f2f9c828cdf1f7a926",
-      "size": 11789,
+      "publisher": null,
+      "requires": [],
+      "sha256": "be6b48d09b472950569ebbe8fe23ca5048dd6779012f05870fd1ea148ac4045d",
+      "size": 1885,
       "translations": {
         "fr": {
-          "Accounts run their own Node.js, Python and Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js, Python et Ruby sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
-          "Node.js, Python and Ruby apps": "Applications Node.js, Python et Ruby"
+          "Installs the Node.js, Python or Ruby addon for the apps that were running here, keeping their settings": "Installe l'addon Node.js, Python ou Ruby pour les applications qui tournaient ici, en gardant leurs réglages",
+          "Language apps (retired)": "Applications par langage (retiré)",
+          "Retired: Node.js, Python and Ruby apps now have their own addons. Existing apps keep running and are taken over by the matching addon. You can remove this one.": "Retiré : les applications Node.js, Python et Ruby ont maintenant chacune leur addon. Les applications existantes continuent de tourner et sont reprises par l'addon correspondant. Vous pouvez supprimer celui-ci."
         }
       },
-      "url": "dist/runtimes-1.3.0.tar.gz",
-      "version": "1.3.0"
+      "url": "dist/runtimes-2.0.0.tar.gz",
+      "version": "2.0.0"
     },
     {
       "author": "litePanel",
@@ -1169,8 +1278,8 @@
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "a5e15bd3ee247493a24546dac5f2e181a5f306e9d7bcd20ad182f3b499b2e2cc",
-      "size": 3618,
+      "sha256": "9a63c5aad4a506463e62d44ccc29c468c04188c55e1edcfa107ae72551b09be0",
+      "size": 3663,
       "translations": {
         "fr": {
           "Adds /etc/ssh/sshd_config.d/40-litepanel-sftp.conf: hosting accounts get SFTP only (no shell, no tunnels)": "Ajoute /etc/ssh/sshd_config.d/40-litepanel-sftp.conf : les comptes d'hébergement n'ont que le SFTP (pas de shell, pas de tunnels)",
@@ -1180,8 +1289,8 @@
           "Sets account passwords and SSH keys when the account owner asks": "Définit les mots de passe et clés SSH des comptes à la demande de leur titulaire"
         }
       },
-      "url": "dist/sftp-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/sftp-1.0.4.tar.gz",
+      "version": "1.0.4"
     },
     {
       "author": "litePanel",
@@ -1235,8 +1344,8 @@
       ],
       "publisher": "OpenBSD Project",
       "requires": [],
-      "sha256": "594d4340804e424769b3ac01c8b8e5d3da7f086f2d16c57f2969fdd74e04eecc",
-      "size": 8429,
+      "sha256": "e784924ce7a528e66a80ef5285553f91067e97789b89cab50886b1ebc97b51f3",
+      "size": 8435,
       "translations": {
         "fr": {
           "Real shell access over SSH for hosting accounts, per package: git, PHP, Node.js, Python, Ruby, Composer and WP-CLI with the account's own versions. Keys only by default, no tunnels, and an optional jail. Everything is on by default: turn it off per package or per account.": "Un vrai shell en SSH pour les comptes d'hébergement, par forfait : git, PHP, Node.js, Python, Ruby, Composer et WP-CLI avec les versions du compte. Clés uniquement par défaut, pas de tunnels, et une prison optionnelle. Tout est activé par défaut : à désactiver par forfait ou par compte.",
@@ -1244,8 +1353,8 @@
           "Server": "Serveur"
         }
       },
-      "url": "dist/ssh-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/ssh-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -1397,8 +1506,8 @@
       ],
       "publisher": "Linux Containers (Incus)",
       "requires": [],
-      "sha256": "193e2fc8cba35ea1cfad00f70ab657b2b3213bf964d325059634e9021e70e808",
-      "size": 6893,
+      "sha256": "b63f18389013cf4138df8ecf2ded7b2049865eb71913f77ec34905a01f1fb2e5",
+      "size": 6911,
       "translations": {
         "fr": {
           "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.": "Les comptes font tourner leurs propres serveurs Linux sous forme de conteneurs système Incus : Ubuntu, Debian ou AlmaLinux, chacun avec un accès root en SSH et ses propres limites de CPU et de mémoire.",
@@ -1409,8 +1518,8 @@
           "VPS (containers)": "VPS (conteneurs)"
         }
       },
-      "url": "dist/vps-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/vps-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -1451,6 +1560,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796173492,
+  "generated": 1796244056,
   "version": 1
 }
