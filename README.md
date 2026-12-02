@@ -186,6 +186,7 @@ stdin carries JSON: `{"event": ..., "data": {...}, "settings": {...}}`. A script
 | `account.created` | `username`, `role`, `email`, `home`, `package` (limits) |
 | `account.package_changed` | `username`, `home`, `package` |
 | `account.features_changed` | `username`, `home`, `off` (every feature turned off for the account, including its package and reseller) |
+| `account.bandwidth_exceeded` | `username`, `home`, `month` (YYYY-MM), `used_mb`, `limit_mb`; once per account and month (core 0.26.3 or newer) |
 | `account.suspended` / `account.unsuspended` | `username`, `home` |
 | `account.deleted` | `username`, `home`, `domains` |
 | `domain.added` | `domain`, `kind` (`domain`, `subdomain`, `alias`), `parent`, `username`, `home` |
