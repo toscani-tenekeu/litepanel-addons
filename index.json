@@ -19,11 +19,11 @@
       ],
       "publisher": "litePanel",
       "requires": [],
-      "sha256": "0e834e41f29c216329ffc81c13ef605099c74f7e0bd396a8d450994673902a22",
-      "size": 2356,
+      "sha256": "c509727a1106d615ed1b094a4be7967f1eab854c156584891a3da37f07e03cf4",
+      "size": 2475,
       "translations": {},
-      "url": "dist/account-tools-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/account-tools-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -948,25 +948,29 @@
         "Installs nginx",
         "Writes site configs to /etc/nginx/litepanel and /etc/nginx/conf.d/litepanel.conf",
         "Creates each site's folder at /home/<user>/sites/<domain>/public",
+        "Installs the sqlite3 tool and a timer (litepanel-nginx-bandwidth.timer, every 10 minutes) that reads the panel's traffic records, read-only",
+        "Serves a \"bandwidth limit reached\" page (HTTP 509) for the websites of an account that used up its package's bandwidth for the month",
         "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
       ],
       "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "acbed4df5ba44082133927b0bd103a1a22769149e3a8ea93fb32cdbd70cf5822",
-      "size": 10742,
+      "sha256": "74c0b03c42b3aa49c109c3a26b9436484c4c4eae491ecccab3ca2fc556b8434d",
+      "size": 13509,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
           "Installs nginx": "Installe nginx",
+          "Installs the sqlite3 tool and a timer (litepanel-nginx-bandwidth.timer, every 10 minutes) that reads the panel's traffic records, read-only": "Installe l'outil sqlite3 et un minuteur (litepanel-nginx-bandwidth.timer, toutes les 10 minutes) qui lit les relevés de trafic du panneau, en lecture seule",
           "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page": "N'ouvre rien dans le pare-feu : autorisez les ports 80 et 443 sur la page Pare-feu",
+          "Serves a \"bandwidth limit reached\" page (HTTP 509) for the websites of an account that used up its package's bandwidth for the month": "Affiche une page « limite de bande passante atteinte » (HTTP 509) pour les sites d'un compte qui a épuisé la bande passante de son forfait du mois",
           "Serves a website for every domain and subdomain you add. Needed by PHP and SSL.": "Sert un site web pour chaque domaine et sous-domaine ajouté. Nécessaire pour PHP et SSL.",
           "Web": "Web",
           "Writes site configs to /etc/nginx/litepanel and /etc/nginx/conf.d/litepanel.conf": "Écrit la configuration des sites dans /etc/nginx/litepanel et /etc/nginx/conf.d/litepanel.conf",
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.2.0.tar.gz",
-      "version": "1.2.0"
+      "url": "dist/nginx-1.3.0.tar.gz",
+      "version": "1.3.0"
     },
     {
       "author": "litePanel",
@@ -990,8 +994,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "47e10f0227df23207f2e66e25dfdf499c04eb5819204281d5dd74ccd73720b17",
-      "size": 8421,
+      "sha256": "318deb1e2e40619e9463c1c1a56973d987311caa8c70a54df51b49447c7057bf",
+      "size": 8526,
       "translations": {
         "fr": {
           "Accounts run their own Node.js apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
@@ -1001,8 +1005,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/nodejs-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/nodejs-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -1019,6 +1023,8 @@
       "name": "PHP",
       "permissions": [
         "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
+        "Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version",
+        "Tells the Account tools addon (when installed) when an account's PHP version changes, so the Terminal and SSH use it",
         "Adds one PHP-FPM pool per account, running as that account's Linux user",
         "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf",
         "Writes each account's PHP error log to /home/<user>/logs/php-error.log",
@@ -1028,20 +1034,22 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "da351a537c9937e6e95635379b13a6095d3182037281716abee915bb4ec6da97",
-      "size": 8867,
+      "sha256": "4e1a12394ae999aa3743a2c6380c009f1a4abffd30d556f5c31281f0116f6063",
+      "size": 10266,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
+          "Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version": "Installe Composer et WP-CLI dans /usr/local/bin (vérifiés par les sommes de contrôle publiées par leurs projets), et les extensions en ligne de commande dont Composer a besoin (mbstring, iconv, zip, curl) pour chaque version de PHP installée",
           "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)": "Installe PHP-FPM et les extensions courantes (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
           "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested.": "Fait tourner les sites PHP. Chaque compte a son propre pool PHP-FPM, qui ne démarre que lorsqu'une page est demandée.",
+          "Tells the Account tools addon (when installed) when an account's PHP version changes, so the Terminal and SSH use it": "Prévient l'addon Outils de compte (s'il est installé) quand la version de PHP d'un compte change, pour que le Terminal et SSH l'utilisent",
           "Web": "Web",
           "Writes each account's PHP error log to /home/<user>/logs/php-error.log": "Écrit le journal d'erreurs PHP de chaque compte dans /home/<utilisateur>/logs/php-error.log",
           "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf": "Écrit des extraits nginx dans /etc/nginx/litepanel/php et les réglages par site dans /etc/nginx/conf.d/litepanel-php-ini.conf"
         }
       },
-      "url": "dist/php-1.2.0.tar.gz",
-      "version": "1.2.0"
+      "url": "dist/php-1.3.0.tar.gz",
+      "version": "1.3.0"
     },
     {
       "author": "litePanel",
@@ -1140,8 +1148,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "18e7ee812d23ad3a0547883f62d6592248e88e5d8eb1732c2ff64f7c376054f4",
-      "size": 8964,
+      "sha256": "9b85fbc4a83e53c764ed8e1e6add33752b9da8b29db7df1c1023f6e2a3ad2a26",
+      "size": 9059,
       "translations": {
         "fr": {
           "Accounts run their own Python apps on their domains. Each app runs as the account's user, in its own virtual environment, and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte, dans son propre environnement virtuel, et nginx lui envoie les visiteurs du site.",
@@ -1152,8 +1160,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/python-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/python-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -1211,8 +1219,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "d16e4fab3eaad4b9eebf3ea4563d22cd09423fa65679fe7ee8d43f6d1bea6f74",
-      "size": 10007,
+      "sha256": "31d1b4956759c9af1e4d5e7ce5fcfd249c34936f8675fa53f32d5baf437c8bba",
+      "size": 10106,
       "translations": {
         "fr": {
           "Accounts run their own Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Ruby sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
@@ -1222,8 +1230,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/ruby-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/ruby-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -1363,23 +1371,24 @@
       "permissions": [
         "Adds /etc/ssh/sshd_config.d/39-litepanel-ssh.conf: accounts in the litepanel-ssh group get a shell (key login, no tunnels or forwarding)",
         "Changes an account's login shell to a small wrapper around /bin/bash (or the jail) while SSH is on for it, and restores the old one when it is turned off",
-        "Installs git, Composer and WP-CLI; with the jail setting, bubblewrap (and an AppArmor profile for it on Ubuntu)",
+        "Installs git (Composer and WP-CLI come from the PHP addon); with the jail setting, bubblewrap (and an AppArmor profile for it on Ubuntu)",
         "Turns on fail2ban's sshd jail when the Fail2ban addon is installed",
         "Every account whose package allows SSH gets it as soon as this is installed"
       ],
       "publisher": "OpenBSD Project",
       "requires": [],
-      "sha256": "2d2420442abd566f7ccfae813af9502d2cfb056c815e917ba3d3ed0741b98969",
-      "size": 8570,
+      "sha256": "0ec8dc1c732b0b72386f92a1a84b27cb366abcf345426a860aab7bb0b4c3e598",
+      "size": 8339,
       "translations": {
         "fr": {
+          "Installs git (Composer and WP-CLI come from the PHP addon); with the jail setting, bubblewrap (and an AppArmor profile for it on Ubuntu)": "Installe git (Composer et WP-CLI viennent de l'addon PHP) ; avec l'option de prison, bubblewrap (et un profil AppArmor pour lui sur Ubuntu)",
           "Real shell access over SSH for hosting accounts, per package: git, PHP, Node.js, Python, Ruby, Composer and WP-CLI with the account's own versions. Keys only by default, no tunnels, and an optional jail. Everything is on by default: turn it off per package or per account.": "Un vrai shell en SSH pour les comptes d'hébergement, par forfait : git, PHP, Node.js, Python, Ruby, Composer et WP-CLI avec les versions du compte. Clés uniquement par défaut, pas de tunnels, et une prison optionnelle. Tout est activé par défaut : à désactiver par forfait ou par compte.",
           "SSH access": "Accès SSH",
           "Server": "Serveur"
         }
       },
-      "url": "dist/ssh-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/ssh-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -1585,6 +1594,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796244394,
+  "generated": 1796245202,
   "version": 1
 }
