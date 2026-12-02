@@ -1,12 +1,12 @@
 id = "mail"
 name = "Mail"
-version = "1.2.1"
+version = "1.3.0"
 description = "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mail"
 category = "Mail"
 publisher = "Postfix, Dovecot"
-core = ">=0.19.5"
+core = ">=0.20.0"
 families = ["debian", "rhel"]
 order = 25
 services = ["postfix.service", "dovecot.service", "opendkim.service"]
@@ -14,6 +14,7 @@ permissions = [
   "Installs Postfix, Dovecot and OpenDKIM (on AlmaLinux and Rocky from EPEL, with the CRB repository turned on) and replaces their main settings",
   "Stores mail in /home/<user>/mail, owned by each account",
   "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page",
+  "When nginx is installed, answers for autoconfig.<domain> and autodiscover.<domain> of each mail domain (file /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)",
 ]
 
 [scripts]
@@ -98,6 +99,7 @@ delete = "pages/mailboxes-delete.sh"
 delete_confirm = "Delete this email account and all its mail? This cannot be undone."
 columns = [
   { key = "address", label = "Address", copy = true },
+  { key = "status", label = "Status" },
   { key = "quota", label = "Size limit" },
   { key = "used", label = "Used" },
   { key = "server", label = "Mail server", copy = true },
@@ -140,6 +142,24 @@ icon = "external"
 open = true
 
 [[resources.row_actions]]
+id = "connect"
+label = "Connect a device"
+script = "pages/mailboxes-connect.sh"
+
+[[resources.row_actions]]
+id = "suspend"
+label = "Suspend"
+script = "pages/mailboxes-suspend.sh"
+confirm = "Suspend this email account? It can no longer sign in or be read, but mail keeps arriving."
+when = "status=Active"
+
+[[resources.row_actions]]
+id = "unsuspend"
+label = "Unsuspend"
+script = "pages/mailboxes-unsuspend.sh"
+when = "status=Suspended"
+
+[[resources.row_actions]]
 id = "password"
 label = "New password"
 script = "pages/mailboxes-password.sh"
@@ -162,6 +182,21 @@ type = "number"
 required = true
 min = 10
 max = 102400
+
+[[resources]]
+id = "connect"
+label = "Connect a device"
+icon = "mail"
+description = "The settings to put in Thunderbird, Outlook, Apple Mail or your phone, for each email account. The password is the one of the email account. Thunderbird and Outlook can also find these settings by themselves from the address."
+list = "pages/connect-list.sh"
+columns = [
+  { key = "address", label = "Email account" },
+  { key = "protocol", label = "Use for" },
+  { key = "server", label = "Server", copy = true },
+  { key = "port", label = "Port", copy = true },
+  { key = "security", label = "Security" },
+  { key = "username", label = "User name", copy = true },
+]
 
 [[resources]]
 id = "forwarders"
@@ -296,6 +331,17 @@ min = 1
 max = 30
 
 
+# Packages can set these numbers; 0 or empty falls back to the setting of the addon.
+[[limits]]
+id = "mailboxes"
+label = "Email accounts"
+help = "How many mailboxes an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies."
+
+[[limits]]
+id = "forwarders"
+label = "Forwarders"
+help = "How many forwarders an account on this package can have. 0 means no limit."
+
 [translations.fr]
 "Open in webmail" = "Ouvrir dans le webmail"
 "Install the Webmail addon to sign in with one click." = "Installez l'addon Webmail pour vous connecter en un clic."
@@ -396,3 +442,28 @@ max = 30
 "{0} now answers automatically: {1}" = "{0} répond maintenant automatiquement : {1}"
 "Each sender gets the reply at most once every {0} day(s)." = "Chaque expéditeur reçoit la réponse au plus une fois tous les {0} jour(s)."
 "The automatic reply of {0} is off." = "La réponse automatique de {0} est désactivée."
+"Active" = "Actif"
+"Suspended" = "Suspendu"
+"Connect a device" = "Connecter un appareil"
+"Suspend" = "Suspendre"
+"Unsuspend" = "Réactiver"
+"Suspend this email account? It can no longer sign in or be read, but mail keeps arriving." = "Suspendre ce compte e-mail ? Il ne peut plus se connecter ni être lu, mais le courrier continue d'arriver."
+"{0} is suspended: it can no longer sign in." = "{0} est suspendu : il ne peut plus se connecter."
+"{0} can sign in again." = "{0} peut de nouveau se connecter."
+"The settings to put in Thunderbird, Outlook, Apple Mail or your phone, for each email account. The password is the one of the email account. Thunderbird and Outlook can also find these settings by themselves from the address." = "Les réglages à saisir dans Thunderbird, Outlook, Apple Mail ou votre téléphone, pour chaque compte e-mail. Le mot de passe est celui du compte e-mail. Thunderbird et Outlook peuvent aussi trouver ces réglages tout seuls à partir de l'adresse."
+"Use for" = "Utilisation"
+"Server" = "Serveur"
+"Port" = "Port"
+"Security" = "Sécurité"
+"User name" = "Nom d'utilisateur"
+"Incoming (IMAP)" = "Réception (IMAP)"
+"Incoming (POP3)" = "Réception (POP3)"
+"Outgoing (SMTP)" = "Envoi (SMTP)"
+"Incoming: IMAP {0} port 993 (SSL/TLS) or POP3 port 995 (SSL/TLS)." = "Réception : IMAP {0} port 993 (SSL/TLS) ou POP3 port 995 (SSL/TLS)."
+"Outgoing: SMTP {0} port 587 (STARTTLS) or 465 (SSL/TLS)." = "Envoi : SMTP {0} port 587 (STARTTLS) ou 465 (SSL/TLS)."
+"Username: {0}. Password: the one of this email account." = "Nom d'utilisateur : {0}. Mot de passe : celui de ce compte e-mail."
+"Your package allows {0} email accounts." = "Votre forfait autorise {0} comptes e-mail."
+"Your package allows {0} forwarders." = "Votre forfait autorise {0} redirections."
+"How many mailboxes an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies." = "Combien de boîtes un compte de ce forfait peut avoir. 0 : le forfait ne fixe pas de limite, le réglage par compte de l'addon s'applique."
+"How many forwarders an account on this package can have. 0 means no limit." = "Combien de redirections un compte de ce forfait peut avoir. 0 : sans limite."
+"When nginx is installed, answers for autoconfig.<domain> and autodiscover.<domain> of each mail domain (file /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)" = "Si nginx est installé, répond pour autoconfig.<domaine> et autodiscover.<domaine> de chaque domaine de messagerie (fichier /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)"

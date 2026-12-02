@@ -1,20 +1,21 @@
 id = "php"
 name = "PHP"
-version = "1.1.2"
+version = "1.2.0"
 description = "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php"
 category = "Web"
 logo = "php"
 publisher = "The PHP Group"
-core = ">=0.3.0"
+core = ">=0.20.0"
 families = ["debian", "rhel"]
 requires = ["nginx"]
 order = 20
 permissions = [
   "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
   "Adds one PHP-FPM pool per account, running as that account's Linux user",
-  "Writes nginx snippets to /etc/nginx/litepanel/php",
+  "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf",
+  "Writes each account's PHP error log to /home/<user>/logs/php-error.log",
   "On Ubuntu and Debian, when an account picks another PHP version, adds Ondřej Surý's PHP repository (ppa:ondrej/php or packages.sury.org) and installs that version; the server's own PHP stays the default",
 ]
 
@@ -68,6 +69,30 @@ type = "text"
 default = "8.4 8.3 8.2 8.1"
 help = "Versions accounts can pick per website, besides the server's own, separated by spaces. Each one installs the first time a website picks it (Ubuntu and Debian). Empty: only the server's own."
 
+[[settings]]
+key = "cap_memory_mb"
+label = "Most memory a website may set (MB)"
+type = "number"
+default = 512
+min = 32
+max = 8192
+
+[[settings]]
+key = "cap_upload_mb"
+label = "Largest upload a website may set (MB)"
+type = "number"
+default = 1024
+min = 1
+max = 10240
+
+[[settings]]
+key = "cap_exec_seconds"
+label = "Longest run time a website may set (seconds)"
+type = "number"
+default = 600
+min = 30
+max = 3600
+
 [[resources]]
 id = "versions"
 label = "PHP version"
@@ -78,6 +103,8 @@ list = "pages/list.sh"
 columns = [
   { key = "domain", label = "Website" },
   { key = "version", label = "PHP" },
+  { key = "state", label = "Settings" },
+  { key = "settings", label = "Changed values" },
 ]
 
 [[resources.row_actions]]
@@ -92,6 +119,44 @@ label = "PHP version"
 type = "select"
 options = ["Server default", "PHP 8.5", "PHP 8.4", "PHP 8.3", "PHP 8.2", "PHP 8.1", "PHP 8.0", "PHP 7.4"]
 default = "Server default"
+
+[[resources.row_actions]]
+id = "ini"
+label = "PHP settings"
+script = "pages/ini-set.sh"
+
+[[resources.row_actions.fields]]
+key = "memory"
+label = "Memory per request (MB)"
+type = "number"
+min = 1
+help = "Empty keeps the current value. At most the server's limit."
+
+[[resources.row_actions.fields]]
+key = "upload"
+label = "Largest file upload (MB)"
+type = "number"
+min = 1
+
+[[resources.row_actions.fields]]
+key = "post"
+label = "Largest request (MB)"
+type = "number"
+min = 1
+help = "post_max_size: at least the upload size. The website's nginx upload limit follows it."
+
+[[resources.row_actions.fields]]
+key = "time"
+label = "Longest run time (seconds)"
+type = "number"
+min = 1
+
+[[resources.row_actions]]
+id = "ini-reset"
+label = "Reset settings"
+script = "pages/ini-reset.sh"
+confirm = "Use the server's PHP settings for this website again?"
+when = "state=Custom"
 
 [[actions]]
 id = "info"
@@ -118,3 +183,31 @@ script = "actions/info.sh"
 "Change version" = "Changer de version"
 "The website switches PHP version right away. Some apps and plugins only work with certain versions: check the site afterwards." = "Le site change de version de PHP tout de suite. Certaines apps et extensions ne fonctionnent qu'avec certaines versions : vérifiez le site ensuite."
 "Server default" = "Par défaut du serveur"
+"Settings" = "Réglages"
+"Changed values" = "Valeurs modifiées"
+"PHP settings" = "Réglages PHP"
+"Reset settings" = "Réinitialiser les réglages"
+"Use the server's PHP settings for this website again?" = "Utiliser de nouveau les réglages PHP du serveur pour ce site ?"
+"Memory per request (MB)" = "Mémoire par requête (Mo)"
+"Empty keeps the current value. At most the server's limit." = "Vide : garde la valeur actuelle. Au plus la limite du serveur."
+"Largest file upload (MB)" = "Plus gros fichier envoyé (Mo)"
+"Largest request (MB)" = "Plus grosse requête (Mo)"
+"post_max_size: at least the upload size. The website's nginx upload limit follows it." = "post_max_size : au moins la taille d'envoi. La limite d'envoi nginx du site la suit."
+"Longest run time (seconds)" = "Durée d'exécution maximale (secondes)"
+"Most memory a website may set (MB)" = "Mémoire maximale qu'un site peut choisir (Mo)"
+"Largest upload a website may set (MB)" = "Plus gros envoi qu'un site peut choisir (Mo)"
+"Longest run time a website may set (seconds)" = "Durée d'exécution maximale qu'un site peut choisir (secondes)"
+"Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf" = "Écrit des extraits nginx dans /etc/nginx/litepanel/php et les réglages par site dans /etc/nginx/conf.d/litepanel-php-ini.conf"
+"Writes each account's PHP error log to /home/<user>/logs/php-error.log" = "Écrit le journal d'erreurs PHP de chaque compte dans /home/<utilisateur>/logs/php-error.log"
+"Pick one of your websites." = "Choisissez un de vos sites."
+"{0} must be a whole number." = "{0} doit être un nombre entier."
+"{0} must be at least 1." = "{0} doit être au moins 1."
+"{0} can be at most {1} on this server." = "{0} ne peut pas dépasser {1} sur ce serveur."
+"Memory" = "La mémoire"
+"Upload size" = "La taille d'envoi"
+"Post size" = "La taille de requête"
+"Run time" = "La durée d'exécution"
+"Post size must be at least the upload size." = "La taille de requête doit être au moins égale à la taille d'envoi."
+"The change was undone because nginx refused it: {0}" = "Le changement a été annulé car nginx l'a refusé : {0}"
+"PHP settings of {0}: {1}" = "Réglages PHP de {0} : {1}"
+"{0} uses the server's PHP settings." = "{0} utilise les réglages PHP du serveur."

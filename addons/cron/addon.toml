@@ -1,11 +1,11 @@
 id = "cron"
 name = "Cron jobs"
-version = "1.0.3"
+version = "1.1.0"
 description = "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/cron"
 category = "Web"
-core = ">=0.4.1"
+core = ">=0.20.0"
 families = ["debian", "rhel"]
 order = 45
 permissions = [
@@ -76,6 +76,12 @@ required = true
 max_length = 500
 placeholder = "php /home/you/sites/example.com/public/cron.php > /dev/null 2>&1"
 
+# Packages can set this number; 0 or empty falls back to the setting above.
+[[limits]]
+id = "cron_jobs"
+label = "Cron jobs"
+help = "How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies."
+
 [translations.fr]
 "Cron jobs" = "Tâches planifiées"
 "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user." = "Permet aux comptes de lancer des commandes selon un horaire (par exemple un script PHP toutes les heures). Les tâches tournent avec l'utilisateur du compte."
@@ -107,8 +113,9 @@ placeholder = "php /home/you/sites/example.com/public/cron.php > /dev/null 2>&1"
 "The schedule needs 5 parts, like */10 * * * *" = "L'horaire doit avoir 5 parties, comme */10 * * * *"
 "Jobs can run at most every {0} minutes." = "Les tâches peuvent tourner au plus toutes les {0} minutes."
 "Commands can't contain new lines or %." = "Les commandes ne peuvent pas contenir de retours à la ligne ni de %."
-"Your account can have {0} cron jobs." = "Votre compte peut avoir {0} tâches planifiées."
+"Your package allows {0} cron jobs." = "Votre forfait autorise {0} tâches planifiées."
 "Cron job added: {0}." = "Tâche planifiée ajoutée : {0}."
 "Invalid job" = "Tâche invalide"
 "This job no longer exists." = "Cette tâche n'existe plus."
 "Deleted." = "Supprimée."
+"How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies." = "Combien un compte de ce forfait peut en avoir. 0 : le forfait ne fixe pas de limite, le réglage par compte de l'addon s'applique."
