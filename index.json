@@ -706,6 +706,42 @@
     },
     {
       "author": "litePanel",
+      "category": "Web",
+      "core": ">=0.10.0",
+      "description": "A second web engine behind nginx. Accounts pick LiteSpeed (OpenLiteSpeed) for any of their websites: it serves .htaccess rules and PHP over LSAPI, with LSCache for WordPress. nginx keeps ports 80 and 443 and the certificates.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/litespeed",
+      "id": "litespeed",
+      "logo": null,
+      "name": "LiteSpeed web server",
+      "permissions": [
+        "Adds the LiteSpeed package repository and installs OpenLiteSpeed and lsphp (the packages are signed by LiteSpeed)",
+        "Runs OpenLiteSpeed on 127.0.0.1 only (default port 8088); nginx keeps ports 80 and 443 and the certificates",
+        "Moves its WebAdmin (port 7080) to 127.0.0.1 only",
+        "Rewrites /usr/local/lsws/conf/httpd_config.conf and the per-site configs (changes there are overwritten)",
+        "For sites on LiteSpeed, writes /etc/nginx/litepanel/app/<domain>.conf so nginx hands the site over to OpenLiteSpeed",
+        "Runs each site's PHP as the account's own user"
+      ],
+      "publisher": "LiteSpeed Technologies",
+      "requires": [
+        "nginx"
+      ],
+      "sha256": "3b6995a0cc49ed56f3c7b2bc18fa5a88288ede224c691ae92aed511e61f68c53",
+      "size": 8564,
+      "translations": {
+        "fr": {
+          "A second web engine behind nginx. Accounts pick LiteSpeed (OpenLiteSpeed) for any of their websites: it serves .htaccess rules and PHP over LSAPI, with LSCache for WordPress. nginx keeps ports 80 and 443 and the certificates.": "Un second moteur web derrière nginx. Les comptes choisissent LiteSpeed (OpenLiteSpeed) pour n'importe lequel de leurs sites : il applique les règles .htaccess et exécute PHP via LSAPI, avec LSCache pour WordPress. nginx garde les ports 80 et 443 et les certificats.",
+          "LiteSpeed web server": "Serveur web LiteSpeed"
+        }
+      },
+      "url": "dist/litespeed-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Mail",
       "core": ">=0.19.5",
       "description": "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.",
@@ -889,8 +925,8 @@
       ],
       "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "377333c79b90bfff30ca1250b460d5cc8e5aeaada52e05bc873fd4e1b276c975",
-      "size": 9235,
+      "sha256": "f4eedd4b72ca1c7893d11ea0d23533d601d2d9da3cbefd39d9d8ab1c21f0858b",
+      "size": 9355,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -902,8 +938,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.1.4.tar.gz",
-      "version": "1.1.4"
+      "url": "dist/nginx-1.1.5.tar.gz",
+      "version": "1.1.5"
     },
     {
       "author": "litePanel",
@@ -928,8 +964,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "d27ddddb936e22662224ec80ad3644164b009bf951e1a93709e0304457d35533",
-      "size": 6616,
+      "sha256": "5b2b99e36bc19bd96e9391774f313f9057b2ee8943e105540b156521043f48b5",
+      "size": 6706,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
@@ -939,8 +975,8 @@
           "Writes nginx snippets to /etc/nginx/litepanel/php": "Écrit des extraits nginx dans /etc/nginx/litepanel/php"
         }
       },
-      "url": "dist/php-1.1.1.tar.gz",
-      "version": "1.1.1"
+      "url": "dist/php-1.1.2.tar.gz",
+      "version": "1.1.2"
     },
     {
       "author": "litePanel",
@@ -1179,6 +1215,40 @@
     },
     {
       "author": "litePanel",
+      "category": "Server",
+      "core": ">=0.21.0",
+      "description": "Real shell access over SSH for hosting accounts, per package: git, PHP, Node.js, Python, Ruby, Composer and WP-CLI with the account's own versions. Keys only by default, no tunnels, and an optional jail. Everything is on by default: turn it off per package or per account.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ssh",
+      "id": "ssh",
+      "logo": "gnubash",
+      "name": "SSH access",
+      "permissions": [
+        "Adds /etc/ssh/sshd_config.d/39-litepanel-ssh.conf: accounts in the litepanel-ssh group get a shell (key login, no tunnels or forwarding)",
+        "Changes an account's login shell to a small wrapper around /bin/bash (or the jail) while SSH is on for it, and restores the old one when it is turned off",
+        "Installs git, Composer and WP-CLI; with the jail setting, bubblewrap (and an AppArmor profile for it on Ubuntu)",
+        "Turns on fail2ban's sshd jail when the Fail2ban addon is installed",
+        "Every account whose package allows SSH gets it as soon as this is installed"
+      ],
+      "publisher": "OpenBSD Project",
+      "requires": [],
+      "sha256": "594d4340804e424769b3ac01c8b8e5d3da7f086f2d16c57f2969fdd74e04eecc",
+      "size": 8429,
+      "translations": {
+        "fr": {
+          "Real shell access over SSH for hosting accounts, per package: git, PHP, Node.js, Python, Ruby, Composer and WP-CLI with the account's own versions. Keys only by default, no tunnels, and an optional jail. Everything is on by default: turn it off per package or per account.": "Un vrai shell en SSH pour les comptes d'hébergement, par forfait : git, PHP, Node.js, Python, Ruby, Composer et WP-CLI avec les versions du compte. Clés uniquement par défaut, pas de tunnels, et une prison optionnelle. Tout est activé par défaut : à désactiver par forfait ou par compte.",
+          "SSH access": "Accès SSH",
+          "Server": "Serveur"
+        }
+      },
+      "url": "dist/ssh-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Web",
       "core": ">=0.3.0",
       "description": "Free Let's Encrypt certificates for every site, issued when a domain is added and renewed automatically.",
@@ -1379,6 +1449,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796171764,
+  "generated": 1796172631,
   "version": 1
 }
