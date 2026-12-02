@@ -6,6 +6,8 @@ owned_domain "$d" || { echo "That domain is not yours." >&2; exit 1; }
 valid_addr "$addr" || { echo "Use letters, digits, dots, - and _ for the name." >&2; exit 1; }
 grep -q "^$addr|" "$MB" && { echo "$addr is an email account already." >&2; exit 1; }
 grep -q "^$addr|" "$FW" && { echo "$addr is already forwarded. Delete it first." >&2; exit 1; }
+max=$(num "${LP_LIMIT_FORWARDERS:-}" 0)
+if [ "$max" -gt 0 ] && [ "$(awk -F'|' -v u="$LP_USER" '$2==u' "$FW" | wc -l)" -ge "$max" ]; then echo "Your package allows $max forwarders." >&2; exit 1; fi
 dests=""
 IFS=', ' read -ra list <<< "$LP_INPUT_TO"
 for x in "${list[@]}"; do

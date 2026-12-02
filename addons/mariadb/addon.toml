@@ -1,13 +1,13 @@
 id = "mariadb"
 name = "MariaDB"
-version = "1.0.6"
+version = "1.1.0"
 description = "MySQL-compatible databases. Each account creates its own databases, each with its own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mariadb"
 category = "Databases"
 logo = "mariadb"
 publisher = "MariaDB Foundation"
-core = ">=0.4.0"
+core = ">=0.20.0"
 families = ["debian", "rhel"]
 order = 15
 services = ["mariadb.service"]
@@ -97,6 +97,12 @@ label = "New password"
 script = "pages/password.sh"
 confirm = "Make a new password for this database user? Apps using the old one stop working until you update them."
 
+# Packages can set this number; 0 or empty falls back to the setting above.
+[[limits]]
+id = "mariadb_databases"
+label = "MariaDB databases"
+help = "How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies."
+
 [translations.fr]
 "MySQL-compatible databases. Each account creates its own databases, each with its own user." = "Bases de données compatibles MySQL. Chaque compte crée ses propres bases, chacune avec son propre utilisateur."
 "Databases" = "Bases de données"
@@ -125,7 +131,7 @@ confirm = "Make a new password for this database user? Apps using the old one st
 "Service: {0}" = "Service : {0}"
 "Databases: {0}" = "Bases de données : {0}"
 "Use lowercase letters, digits and _ for the name." = "Utilisez des lettres minuscules, des chiffres et _ pour le nom."
-"Your account can have {0} databases." = "Votre compte peut avoir {0} bases de données."
+"Your package allows {0} databases." = "Votre forfait autorise {0} bases de données."
 "{0} already exists." = "{0} existe déjà."
 "The password can use letters, digits and !#%+,.:=?@^_~- (8 to 64 characters)." = "Le mot de passe peut contenir des lettres, des chiffres et !#%+,.:=?@^_~- (8 à 64 caractères)."
 "Database {0} is ready." = "La base de données {0} est prête."
@@ -136,3 +142,5 @@ confirm = "Make a new password for this database user? Apps using the old one st
 "New password for {0}: {1}   (shown only once)" = "Nouveau mot de passe pour {0} : {1}   (affiché une seule fois)"
 "MariaDB (MySQL-compatible). Connect with host localhost, the database name, and its user. Each database has its own user and password. With the phpMyAdmin addon, manage them in the browser." = "MariaDB (compatible MySQL). Connectez-vous avec l'hôte localhost, le nom de la base et son utilisateur. Chaque base a son propre utilisateur et mot de passe. Avec l'addon phpMyAdmin, gérez-les dans le navigateur."
 "Engine" = "Moteur"
+"MariaDB databases" = "Bases de données MariaDB"
+"How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies." = "Combien un compte de ce forfait peut en avoir. 0 : le forfait ne fixe pas de limite, le réglage par compte de l'addon s'applique."

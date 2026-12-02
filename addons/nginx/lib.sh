@@ -196,6 +196,9 @@ write_extra() { # domain
   read -r user _ < "$REG/$d"
   {
     echo "# Managed by litePanel (nginx addon): redirects, protected folders, error pages."
+    # The PHP addon's per-website post_max_size also sets the upload limit of the site.
+    local pm; pm=$(sed -n 's/^post_max_size=\([0-9]*\)M$/\1/p' "/var/lib/litepanel-addons/data/php/site/$d" 2>/dev/null | head -1 || true)
+    [ -z "$pm" ] || echo "client_max_body_size ${pm}m;"
     while IFS='|' read -r id u dom code page; do
       [ "$dom" = "$d" ] || continue
       echo "error_page $code $page;"

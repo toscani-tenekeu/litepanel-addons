@@ -1,12 +1,12 @@
 id = "ftp"
 name = "FTP accounts"
-version = "1.0.3"
+version = "1.1.0"
 description = "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ftp"
 category = "Files"
 publisher = "Pure-FTPd"
-core = ">=0.13.0"
+core = ">=0.20.0"
 families = ["debian", "rhel"]
 order = 41
 services = ["pure-ftpd.service"]
@@ -114,6 +114,12 @@ label = "New password"
 type = "password"
 required = true
 
+# Packages can set this number; 0 or empty falls back to the setting above.
+[[limits]]
+id = "ftp_accounts"
+label = "FTP accounts"
+help = "How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies."
+
 [translations.fr]
 "FTP accounts" = "Comptes FTP"
 "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice." = "Des comptes FTP pour les comptes d'hébergement (Pure-FTPd) : chacun ouvre un dossier choisi du compte, chiffré avec TLS. Pour les personnes et outils qui ont besoin de FTP ; SFTP reste le choix le plus sûr."
@@ -137,3 +143,5 @@ required = true
 "Password" = "Mot de passe"
 "Change password" = "Changer le mot de passe"
 "New password" = "Nouveau mot de passe"
+"How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies." = "Combien un compte de ce forfait peut en avoir. 0 : le forfait ne fixe pas de limite, le réglage par compte de l'addon s'applique."
+"Your package allows {0} FTP accounts." = "Votre forfait autorise {0} comptes FTP."

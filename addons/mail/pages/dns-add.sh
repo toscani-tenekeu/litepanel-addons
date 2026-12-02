@@ -19,6 +19,9 @@ case "$t|$label" in
     parts=""; while [ -n "$v" ]; do parts="$parts\"${v:0:255}\" "; v=${v:255}; done
     pu replace-rrset "$d" "$(rname "$d" default._domainkey)" TXT 3600 "${parts% }" >/dev/null ;;
   "TXT|_dmarc") pu replace-rrset "$d" "$(rname "$d" _dmarc)" TXT 3600 '"v=DMARC1; p=quarantine"' >/dev/null ;;
+  "CNAME|autoconfig"|"CNAME|autodiscover") pu replace-rrset "$d" "$(rname "$d" "$label")" CNAME 3600 "$host." >/dev/null ;;
+  "SRV|_imaps._tcp") pu replace-rrset "$d" "$(rname "$d" _imaps._tcp)" SRV 3600 "0 1 993 $host." >/dev/null ;;
+  "SRV|_submission._tcp") pu replace-rrset "$d" "$(rname "$d" _submission._tcp)" SRV 3600 "0 1 587 $host." >/dev/null ;;
   *) echo "Unknown record" >&2; exit 1 ;;
 esac
 pu rectify-zone "$d" >/dev/null 2>&1 || true

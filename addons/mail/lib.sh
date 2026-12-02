@@ -103,6 +103,44 @@ regen() {
   rm -rf -- "${tmpd:?}"
   postfix reload >/dev/null 2>&1 || systemctl reload postfix
   systemctl reload opendkim 2>/dev/null || systemctl restart opendkim
+  autoconfig_write || true
+}
+
+# Thunderbird (autoconfig.<domain>) and Outlook (autodiscover.<domain>) find the settings by
+# themselves: nginx answers for these names on every mail domain. Own file, so the nginx
+# addon never overwrites it. Skipped when nginx is not here.
+AUTOCONF=/etc/nginx/conf.d/litepanel-mail-autoconfig.conf
+autoconfig_write() {
+  command -v nginx >/dev/null 2>&1 && [ -d /etc/nginx/conf.d ] || return 0
+  local h d out="" prev=""
+  h=$(mailhost)
+  for d in $(awk '{print $1}' "$PF/domains" 2>/dev/null | sort -u); do
+    out="$out
+server {
+    listen 80;
+    listen [::]:80;
+    server_name autoconfig.$d autodiscover.$d;
+    default_type application/xml;
+    location = /mail/config-v1.1.xml {
+        return 200 '<?xml version=\"1.0\" encoding=\"UTF-8\"?><clientConfig version=\"1.1\"><emailProvider id=\"$d\"><domain>$d</domain><displayName>$d mail</displayName><displayShortName>$d</displayShortName><incomingServer type=\"imap\"><hostname>$h</hostname><port>993</port><socketType>SSL</socketType><authentication>password-cleartext</authentication><username>%EMAILADDRESS%</username></incomingServer><incomingServer type=\"pop3\"><hostname>$h</hostname><port>995</port><socketType>SSL</socketType><authentication>password-cleartext</authentication><username>%EMAILADDRESS%</username></incomingServer><outgoingServer type=\"smtp\"><hostname>$h</hostname><port>587</port><socketType>STARTTLS</socketType><authentication>password-cleartext</authentication><username>%EMAILADDRESS%</username></outgoingServer></emailProvider></clientConfig>';
+    }
+    location ~* ^/autodiscover/autodiscover\\.xml\$ {
+        return 200 '<?xml version=\"1.0\" encoding=\"utf-8\"?><Autodiscover xmlns=\"http://schemas.microsoft.com/exchange/autodiscover/responseschema/2006\"><Response xmlns=\"http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a\"><Account><AccountType>email</AccountType><Action>settings</Action><Protocol><Type>IMAP</Type><Server>$h</Server><Port>993</Port><SSL>on</SSL><SPA>off</SPA><AuthRequired>on</AuthRequired></Protocol><Protocol><Type>SMTP</Type><Server>$h</Server><Port>587</Port><SSL>on</SSL><Encryption>TLS</Encryption><SPA>off</SPA><AuthRequired>on</AuthRequired></Protocol></Account></Response></Autodiscover>';
+    }
+    location / { return 404; }
+}"
+  done
+  if [ -z "$out" ]; then rm -f "$AUTOCONF"; else
+    [ -f "$AUTOCONF" ] && prev=$(cat "$AUTOCONF")
+    printf '# Managed by litePanel (mail addon): mail client auto-setup.%s\n' "$out" > "$AUTOCONF.new"
+    mv -f "$AUTOCONF.new" "$AUTOCONF"
+    if ! nginx -t >/dev/null 2>&1; then
+      # Never leave nginx broken: put the previous file back.
+      if [ -n "$prev" ]; then printf '%s\n' "$prev" > "$AUTOCONF"; else rm -f "$AUTOCONF"; fi
+      return 0
+    fi
+  fi
+  systemctl reload nginx >/dev/null 2>&1 || true
 }
 
 # The account's mail folder, made by the account's own user.

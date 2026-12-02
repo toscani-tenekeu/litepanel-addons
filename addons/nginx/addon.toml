@@ -1,6 +1,6 @@
 id = "nginx"
 name = "nginx web server"
-version = "1.1.5"
+version = "1.2.0"
 description = "Serves a website for every domain and subdomain you add. Needed by PHP and SSL."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nginx"
@@ -177,6 +177,38 @@ max_length = 200
 default = "/404.html"
 
 
+[[resources]]
+id = "logs"
+label = "Logs"
+icon = "file"
+description = "What happened on your websites: who visited (access), what went wrong (error) and PHP errors. A 500 error or a blank page is usually explained in the error log."
+list = "pages/logs-list.sh"
+columns = [
+  { key = "domain", label = "Website" },
+  { key = "log", label = "Log" },
+  { key = "size", label = "Size today" },
+  { key = "status", label = "Status" },
+]
+
+[[resources.row_actions]]
+id = "view"
+label = "View"
+script = "pages/logs-view.sh"
+
+[[resources.row_actions.fields]]
+key = "lines"
+label = "Last lines"
+type = "select"
+options = ["50", "200", "500", "1000"]
+default = "200"
+
+[[resources.row_actions.fields]]
+key = "filter"
+label = "Only lines containing"
+type = "text"
+max_length = 100
+help = "Optional, for example 500 or a file name."
+
 [translations.fr]
 "nginx web server" = "Serveur web nginx"
 "Serves a website for every domain and subdomain you add. Needed by PHP and SSL." = "Sert un site web pour chaque domaine et sous-domaine ajouté. Nécessaire pour PHP et SSL."
@@ -226,3 +258,21 @@ default = "/404.html"
 "Redirect removed." = "Redirection supprimée."
 "The folder is open again." = "Le dossier est de nouveau ouvert."
 "The default error page is back." = "La page d'erreur par défaut est revenue."
+"Logs" = "Journaux"
+"What happened on your websites: who visited (access), what went wrong (error) and PHP errors. A 500 error or a blank page is usually explained in the error log." = "Ce qui s'est passé sur vos sites : qui est venu (accès), ce qui a échoué (erreurs) et les erreurs PHP. Une erreur 500 ou une page blanche s'explique le plus souvent dans le journal d'erreurs."
+"Log" = "Journal"
+"Size today" = "Taille du jour"
+"Status" = "État"
+"Active" = "Actif"
+"Suspended" = "Suspendu"
+"View" = "Afficher"
+"Last lines" = "Dernières lignes"
+"Only lines containing" = "Seulement les lignes contenant"
+"Optional, for example 500 or a file name." = "Facultatif, par exemple 500 ou un nom de fichier."
+"Pick one of your websites." = "Choisissez un de vos sites."
+"Unknown log." = "Journal inconnu."
+"No {0} log yet for {1}." = "Pas encore de journal {0} pour {1}."
+"No PHP errors logged yet." = "Aucune erreur PHP enregistrée pour l'instant."
+"Nothing matches." = "Aucune ligne ne correspond."
+"Access" = "Accès"
+"PHP errors" = "Erreurs PHP"

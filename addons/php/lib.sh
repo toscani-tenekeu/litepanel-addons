@@ -71,8 +71,35 @@ num() { case "${1:-}" in ''|*[!0-9]*) echo "$2" ;; *) echo "$1" ;; esac; }
 
 members() { getent group litepanel-users | cut -d: -f4 | tr ',' '\n' | sed '/^$/d'; }
 
+# Per-website PHP settings: $SITEINI/<domain> holds "key=value" lines. nginx hands them to
+# PHP-FPM on every request (PHP_ADMIN_VALUE) through a map keyed by the site's first name.
+SITEINI="${LP_DATA_DIR:-/var/lib/litepanel-addons/data/php}/site"
+INIMAP=/etc/nginx/conf.d/litepanel-php-ini.conf
+write_ini_map() {
+  local f d k v body out
+  out='# Managed by litePanel (PHP addon): PHP settings per website.
+map $server_name $lp_php_admin {
+    default "";'
+  for f in "$SITEINI"/*; do
+    [ -s "$f" ] || continue
+    d=$(basename "$f"); body=""
+    while IFS='=' read -r k v; do
+      [[ "$k" =~ ^[a-z_.]+$ ]] && [[ "$v" =~ ^[A-Za-z0-9_/.+-]+$ ]] || continue
+      body="$body$k=$v
+"
+    done < "$f"
+    [ -n "$body" ] || continue
+    out="$out
+    \"$d\" \"${body%$'\n'}\";"
+  done
+  out="$out
+}"
+  printf '%s\n' "$out" > "$INIMAP.new" && mv -f "$INIMAP.new" "$INIMAP"
+}
+
 write_pool() { # user [version]
   local u=$1 ver="${2:-}" mem up kids disable="" POOLD=$POOLD SOCKDIR=$SOCKDIR name=$1
+  [ -f "$INIMAP" ] || write_ini_map
   if [ -n "$ver" ]; then POOLD=/etc/php/$ver/fpm/pool.d; name="$u-$ver"; fi
   id "$u" >/dev/null 2>&1 || return 0
   mem=$(num "${LP_SETTING_MEMORY_LIMIT_MB:-}" 256)
@@ -103,7 +130,10 @@ php_admin_value[upload_max_filesize] = ${up}M
 php_admin_value[post_max_size] = ${up}M
 php_admin_value[disable_functions] = $disable
 php_admin_flag[expose_php] = off
+php_admin_flag[log_errors] = on
+php_admin_value[error_log] = /home/$u/logs/php-error.log
 CONF
+  install -d -m 755 -o "$u" -g "$u" "/home/$u/logs"
   cat > "$SNIP/$name.conf" <<CONF
 # Managed by litePanel (PHP addon).
 # Also /index.php/some/path (PATH_INFO), which apps like Nextcloud and Joomla use.
@@ -117,6 +147,7 @@ location ~ \.php(?:$|/) {
     fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
     fastcgi_param PATH_INFO \$lp_path_info;
     fastcgi_read_timeout 300;
+    fastcgi_param PHP_ADMIN_VALUE \$lp_php_admin;
 }
 CONF
   echo 'rewrite ^ /index.php last;' > "$SNIP/$name-front.conf"
