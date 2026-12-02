@@ -1,6 +1,3 @@
 #!/bin/bash
-. "$LP_ADDON_DIR/lib.sh"
-systemctl disable --now litepanel-backup.timer 2>/dev/null || true
-rm -f -- /etc/systemd/system/litepanel-backup.timer /etc/systemd/system/litepanel-backup.service /etc/litepanel/backup.conf
-systemctl daemon-reload
-echo "Backups stopped. Existing backups in $STORE were kept."
+# Nothing to undo: the old backups in /var/backups/litepanel belong to the Backups addon now and are kept.
+echo "Retired addon removed. Old backups in /var/backups/litepanel were kept."
