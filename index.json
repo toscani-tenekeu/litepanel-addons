@@ -2,6 +2,31 @@
   "addons": [
     {
       "author": "litePanel",
+      "category": "Server",
+      "core": ">=0.21.0",
+      "description": "Gives every hosting account its tools in the web Terminal and in SSH: its PHP version, Node.js, Python, Ruby, Composer and WP-CLI when installed, plus git and the database client.",
+      "families": [
+        "debian",
+        "rhel"
+      ],
+      "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/account-tools",
+      "id": "account-tools",
+      "logo": "terminal",
+      "name": "Account tools",
+      "permissions": [
+        "Writes /etc/litepanel/path/<account> (root-owned, one PATH line) and /usr/local/lib/litepanel/bin/<account>/php for each hosting account",
+        "Installs git and the MariaDB/MySQL client when they are missing"
+      ],
+      "publisher": "litePanel",
+      "requires": [],
+      "sha256": "0e834e41f29c216329ffc81c13ef605099c74f7e0bd396a8d450994673902a22",
+      "size": 2356,
+      "translations": {},
+      "url": "dist/account-tools-1.0.0.tar.gz",
+      "version": "1.0.0"
+    },
+    {
+      "author": "litePanel",
       "category": "Monitoring",
       "core": ">=0.4.2",
       "description": "Watches disk, memory, load, services and certificates every 5 minutes, and tells you by email, Telegram or webhook when something goes wrong and when it's fixed.",
@@ -1344,8 +1369,8 @@
       ],
       "publisher": "OpenBSD Project",
       "requires": [],
-      "sha256": "e784924ce7a528e66a80ef5285553f91067e97789b89cab50886b1ebc97b51f3",
-      "size": 8435,
+      "sha256": "2d2420442abd566f7ccfae813af9502d2cfb056c815e917ba3d3ed0741b98969",
+      "size": 8570,
       "translations": {
         "fr": {
           "Real shell access over SSH for hosting accounts, per package: git, PHP, Node.js, Python, Ruby, Composer and WP-CLI with the account's own versions. Keys only by default, no tunnels, and an optional jail. Everything is on by default: turn it off per package or per account.": "Un vrai shell en SSH pour les comptes d'hébergement, par forfait : git, PHP, Node.js, Python, Ruby, Composer et WP-CLI avec les versions du compte. Clés uniquement par défaut, pas de tunnels, et une prison optionnelle. Tout est activé par défaut : à désactiver par forfait ou par compte.",
@@ -1560,6 +1585,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796244056,
+  "generated": 1796244394,
   "version": 1
 }
