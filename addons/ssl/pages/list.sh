@@ -4,16 +4,17 @@
 rows=()
 for d in ${LP_DOMAINS:-}; do
   [ -f "$NGX/sites/$d" ] || continue
-  f="$CERTS/$d/fullchain.pem"
-  if [ -s "$f" ]; then
-    end=$(openssl x509 -in "$f" -noout -enddate 2>/dev/null | cut -d= -f2)
-    endt=$(date -d "$end" +%s 2>/dev/null || echo 0)
-    left=$(( (endt - $(date +%s)) / 86400 ))
-    names=$(cat "$CERTS/$d/names" 2>/dev/null || echo "$d")
-    if [ "$left" -lt 0 ]; then st="Expired"; else st="Active"; fi
-    exp=$(date -d "@$endt" '+%Y-%m-%d')
-  elif resolves "$d"; then st="Missing"; names=""; exp=""
-  else st="Not pointing here yet"; names=""; exp=""; fi
-  rows+=("$(python3 -c 'import json,sys; print(json.dumps(dict(zip(["id","domain","status","names","expires"], sys.argv[1:]))))' "$d" "$d" "$st" "$names" "$exp")")
+  cert_facts "$d"
+  names="" exp="" left="" issuer="" auto="" red="" st="$C_STATUS"
+  if [ "$C_STATE" != none ]; then
+    names=$C_SANS exp=$C_END left=$C_LEFT issuer=$C_ISSUER
+    if [ "$C_STATE" = custom ]; then auto="No (uploaded)"; else auto="Yes"; fi
+    if redirect_on "$d"; then red="On"; else red="Off"; fi
+  elif ! resolves "$d"; then names="Not pointing here yet"
+  fi
+  rows+=("$(python3 -c '
+import json,sys
+k=["id","domain","status","names","expires","days","issuer","auto","redirect","state","has"]
+print(json.dumps(dict(zip(k, sys.argv[1:]))))' "$d" "$d" "$st" "$names" "$exp" "$left" "$issuer" "$auto" "$red" "$C_STATE" "$([ "$C_STATE" = none ] && echo no || echo yes)")")
 done
 (IFS=,; echo "[${rows[*]}]")
