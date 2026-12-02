@@ -227,9 +227,9 @@
     },
     {
       "author": "litePanel",
-      "category": "Files",
-      "core": ">=0.4.1",
-      "description": "Daily backups of every account's files and databases, kept on this server and optionally copied to another server over SFTP. Accounts can back up and restore on their own.",
+      "category": "Backups",
+      "core": ">=0.19.0",
+      "description": "Retired: the Backups addon replaces it, with its own schedules, restores and remote copy. Your old backups stay in /var/backups/litepanel and Backups can list and restore them. You can remove this one.",
       "families": [
         "debian",
         "rhel"
@@ -237,28 +237,25 @@
       "homepage": "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup",
       "id": "backup",
       "logo": null,
-      "name": "Backups",
+      "name": "Backups (old, retired)",
       "permissions": [
-        "Saves backups in /var/backups/litepanel (root only)",
-        "Adds a daily timer (litepanel-backup.timer)",
-        "With a remote server set, copies backups there over SFTP with its own SSH key"
+        "Installs the Backups addon (and Backup: remote copy if you used SFTP), keeping your schedule and remote server",
+        "Turns off the old daily timer (litepanel-backup.timer). Old backups in /var/backups/litepanel are never deleted"
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "46e67b0bd738a0ac9d8b2d25bfad4defba6fddaa79fa731ed44ad96f64887ed2",
-      "size": 7117,
+      "sha256": "bb593cd407183e8eed1a0bfe6c7783fb05a3570eab5b03f596d864a14f15f991",
+      "size": 2489,
       "translations": {
         "fr": {
-          "Adds a daily timer (litepanel-backup.timer)": "Ajoute un minuteur quotidien (litepanel-backup.timer)",
-          "Backups": "Sauvegardes",
-          "Daily backups of every account's files and databases, kept on this server and optionally copied to another server over SFTP. Accounts can back up and restore on their own.": "Sauvegardes quotidiennes des fichiers et bases de données de chaque compte, gardées sur ce serveur et éventuellement copiées vers un autre serveur en SFTP. Les comptes peuvent sauvegarder et restaurer eux-mêmes.",
-          "Files": "Fichiers",
-          "Saves backups in /var/backups/litepanel (root only)": "Enregistre les sauvegardes dans /var/backups/litepanel (root uniquement)",
-          "With a remote server set, copies backups there over SFTP with its own SSH key": "Si un serveur distant est indiqué, y copie les sauvegardes en SFTP avec sa propre clé SSH"
+          "Backups (old, retired)": "Sauvegardes (ancien, retiré)",
+          "Installs the Backups addon (and Backup: remote copy if you used SFTP), keeping your schedule and remote server": "Installe l'addon Backups (et Backup: copie distante si vous utilisiez SFTP), en gardant votre planification et votre serveur distant",
+          "Retired: the Backups addon replaces it, with its own schedules, restores and remote copy. Your old backups stay in /var/backups/litepanel and Backups can list and restore them. You can remove this one.": "Retiré : l'addon Backups le remplace, avec ses propres planifications, restaurations et copie distante. Vos anciennes sauvegardes restent dans /var/backups/litepanel et Backups peut les lister et les restaurer. Vous pouvez supprimer celui-ci.",
+          "Turns off the old daily timer (litepanel-backup.timer). Old backups in /var/backups/litepanel are never deleted": "Arrête l'ancien minuteur quotidien (litepanel-backup.timer). Les anciennes sauvegardes dans /var/backups/litepanel ne sont jamais supprimées"
         }
       },
-      "url": "dist/backup-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/backup-2.0.0.tar.gz",
+      "version": "2.0.0"
     },
     {
       "author": "litePanel",
@@ -1594,6 +1591,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796245202,
+  "generated": 1796247744,
   "version": 1
 }
