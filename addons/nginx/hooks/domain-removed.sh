@@ -2,8 +2,15 @@
 . "$LP_ADDON_DIR/lib.sh"
 d="$LP_EVENT_DOMAIN"
 if [ "$LP_EVENT_KIND" = alias ]; then
-  rm -f "$ALIASES/$LP_EVENT_PARENT/$d"
-  render "$LP_EVENT_PARENT"
+  # Removing an alone alias comes without its parent: find the site it belonged to.
+  parent="${LP_EVENT_PARENT:-}"
+  if [ -z "$parent" ]; then
+    for f in "$ALIASES"/*/"$d"; do [ -e "$f" ] && parent=$(basename "$(dirname "$f")"); done
+  fi
+  if [ -n "$parent" ]; then
+    rm -f "$ALIASES/$parent/$d"
+    render "$parent"
+  fi
 else
   rm -f "$REG/$d" "$SITES/$d.conf"
   rm -rf "$ALIASES/$d"
