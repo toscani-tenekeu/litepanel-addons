@@ -24,6 +24,9 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 | [Backups](addons/backup) | Daily backups of files and databases, optional SFTP copy, restore by the account itself | Ubuntu, Debian, AlmaLinux, Rocky |
 | [SFTP access](addons/sftp) | SFTP for accounts with a password or SSH key; no shell, no tunnels | Ubuntu, Debian, AlmaLinux, Rocky |
 | [SSH access](addons/ssh) | Real shell over SSH per package (keys only by default, no tunnels, optional bubblewrap jail), with the account's own PHP, Node.js, Python | Ubuntu, Debian, AlmaLinux, Rocky |
+| [Node.js apps](addons/nodejs) | Run Node.js apps on a domain, each as the account's user, with versions from nodejs.org | Ubuntu, Debian, AlmaLinux, Rocky |
+| [Python apps](addons/python) | Run Python apps on a domain, each in its own virtual environment, with several Python versions | Ubuntu, Debian, AlmaLinux, Rocky |
+| [Ruby apps](addons/ruby) | Run Ruby apps (Rack, Sinatra, Rails) on a domain, with Bundler and several Ruby versions | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Cron jobs](addons/cron) | Scheduled commands that run as the account's own user | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Fail2ban](addons/fail2ban) | Bans IPs that keep failing to sign in over SSH or to litePanel | Ubuntu, Debian, AlmaLinux, Rocky |
 

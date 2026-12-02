@@ -1,6 +1,6 @@
 id = "sftp"
 name = "SFTP access"
-version = "1.0.3"
+version = "1.0.4"
 description = "Lets accounts upload files with any SFTP client (FileZilla, WinSCP, Cyberduck) using a password or an SSH key. No shell access."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sftp"
@@ -71,6 +71,7 @@ placeholder = "ssh-ed25519 AAAA... you@laptop"
 id = "clear"
 label = "Turn off"
 script = "pages/clear.sh"
+when = "on=yes"
 confirm = "Remove your SFTP password and all SSH keys? You can set them again later."
 danger = true
 

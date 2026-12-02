@@ -1,6 +1,6 @@
 id = "backups"
 name = "Backups"
-version = "2.0.1"
+version = "2.0.2"
 description = "Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backups"
@@ -111,6 +111,7 @@ default = true
 id = "restore"
 label = "Restore"
 script = "pages/restore.sh"
+when = "status=Ready"
 danger = true
 confirm = "What is in this backup replaces what your account has now. Continue?"
 
@@ -132,6 +133,7 @@ help = "A folder (sites/example.com/public), a database (alice_shop) or a mailbo
 id = "copy"
 label = "Copy to my files"
 script = "pages/copy.sh"
+when = "status=Ready"
 confirm = "Put a copy in backups/ in your files, to download it? It uses your disk space until you delete it."
 
 [[resources]]
@@ -226,6 +228,7 @@ help = "An https:// link to a backup made by litePanel on another server."
 id = "restore"
 label = "Restore"
 script = "admin/restore.sh"
+when = "status=Ready"
 danger = true
 confirm = "Accounts in this backup are created again if missing, and what the backup holds replaces what they have now. Continue?"
 
