@@ -214,13 +214,24 @@ ensure_cli_extensions() {
   done
   # shellcheck disable=SC2086
   DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq unzip $pk >/dev/null 2>&1 || echo "Some PHP command-line extensions could not be installed."
-  # A version whose extensions are installed but not switched on (an empty conf.d) is repaired.
-  local m
+  # A version whose extensions are installed but not switched on (a conf.d emptied by hand or by a
+  # broken upgrade) gets every installed extension back, for the CLI and FPM alike: WordPress needs
+  # mysqli, gd, intl and opcache as much as Composer needs mbstring.
+  local m sapi mods
   for v in $(ls /etc/php 2>/dev/null); do
     [ -x "/usr/bin/php$v" ] || continue
-    for m in phar mbstring iconv zip curl xml dom simplexml ctype tokenizer fileinfo posix; do
-      "/usr/bin/php$v" -m 2>/dev/null | grep -qix "$m" || phpenmod -v "$v" "$m" >/dev/null 2>&1 || true
+    mods=$(ls "/etc/php/$v/mods-available" 2>/dev/null | sed -n 's/\.ini$//p')
+    [ -n "$mods" ] || continue
+    for sapi in cli fpm; do
+      [ -d "/etc/php/$v/$sapi/conf.d" ] || continue
+      for m in $mods; do
+        ls "/etc/php/$v/$sapi/conf.d/"*"-$m.ini" >/dev/null 2>&1 && continue
+        # An extension the admin switched off on purpose stays off.
+        [ -e "/var/lib/php/modules/$v/$sapi/disabled_by_admin/$m" ] && continue
+        phpenmod -v "$v" -s "$sapi" "$m" >/dev/null 2>&1 || true
+      done
     done
+    systemctl try-restart "php$v-fpm" >/dev/null 2>&1 || true
   done
   # Installing a version can move the "php" command: it stays the server's own.
   update-alternatives --set php "/usr/bin/php$(system_version)" >/dev/null 2>&1 || true
