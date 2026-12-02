@@ -30,6 +30,8 @@ if ! apply || ! nginx_render "$d"; then
   sync_user_versions "$u"; apply >/dev/null 2>&1 || true; nginx_render "$d" >/dev/null 2>&1 || true
   echo "The change was undone because PHP or nginx refused it." >&2; exit 1
 fi
+# A site on LiteSpeed follows the choice (its lsphp version is part of the LiteSpeed addon's config).
+[ -f /var/lib/litepanel-addons/installed/litespeed/sync.sh ] && [ -f "/var/lib/litepanel-addons/data/litespeed/sites/$d" ] && LP_ADDON_DIR=/var/lib/litepanel-addons/installed/litespeed LP_DATA_DIR=/var/lib/litepanel-addons/data/litespeed bash /var/lib/litepanel-addons/installed/litespeed/sync.sh >/dev/null 2>&1 || true
 echo "$d now runs PHP $v."
 [ "$v" != "$sys" ] && echo "Check your site: some apps need updates for another PHP version."
 exit 0
