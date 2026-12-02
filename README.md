@@ -201,6 +201,10 @@ litepanel addon install-dir ./my-addon
 litepanel addon list
 ```
 
+### Account PATH contract
+
+The web Terminal and SSH give each hosting account the PATH in `/etc/litepanel/path/<username>`: one line of colon-separated absolute folders, root-owned and not writable by anyone else (the core ignores the file otherwise). The **Account tools** addon owns it: addons that add a language or version should run `/usr/local/lib/litepanel/account-path sync [username]` (all accounts without a name) after they install, remove or change a version or an account's app, and must never write the file themselves. Per-account symlinks (such as `php`) live in `/usr/local/lib/litepanel/bin/<username>/`.
+
 ## Publishing (maintainers)
 
 ```sh

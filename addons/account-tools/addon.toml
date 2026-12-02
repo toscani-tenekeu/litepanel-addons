@@ -1,0 +1,28 @@
+id = "account-tools"
+name = "Account tools"
+version = "1.0.0"
+description = "Gives every hosting account its tools in the web Terminal and in SSH: its PHP version, Node.js, Python, Ruby, Composer and WP-CLI when installed, plus git and the database client."
+author = "litePanel"
+homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/account-tools"
+category = "Server"
+logo = "terminal"
+publisher = "litePanel"
+core = ">=0.21.0"
+families = ["debian", "rhel"]
+order = 38
+services = []
+permissions = [
+  "Writes /etc/litepanel/path/<account> (root-owned, one PATH line) and /usr/local/lib/litepanel/bin/<account>/php for each hosting account",
+  "Installs git and the MariaDB/MySQL client when they are missing",
+]
+
+[scripts]
+install = "install.sh"
+uninstall = "uninstall.sh"
+
+[hooks]
+"account.created" = "hooks/sync.sh"
+"account.package_changed" = "hooks/sync.sh"
+"account.features_changed" = "hooks/sync.sh"
+"account.unsuspended" = "hooks/sync.sh"
+"account.deleted" = "hooks/sync.sh"

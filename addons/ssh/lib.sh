@@ -86,7 +86,14 @@ P
 
 # What an account's PATH starts with: its PHP, Node.js, Python and Ruby versions.
 write_path() { # user
-  local u=$1 p v bin="$STATE/bin/$1"
+  local u=$1 p v bin="$STATE/bin/$1" gen=/usr/local/lib/litepanel/account-path
+  # With the Account tools addon the PATH comes from its file (/etc/litepanel/path/<user>, the same one the web Terminal
+  # uses). The account itself cannot read /etc/litepanel, so the login shell reads a copy here.
+  if [ -x "$gen" ] && "$gen" sync "$u" && [ -s "/etc/litepanel/path/$u" ]; then
+    install -d -m 755 "$STATE/path"
+    install -m 644 "/etc/litepanel/path/$u" "$STATE/path/$u"
+    return 0
+  fi
   install -d -m 755 "$bin"
   v=$(awk -v u="$u" '$2 == u {print $3; exit}' "$PHPDOM" 2>/dev/null || true)
   if [[ "$v" =~ ^[0-9]\.[0-9]+$ ]] && [ -x "/usr/bin/php$v" ]; then ln -sfn "/usr/bin/php$v" "$bin/php"; else rm -f "${bin:?}/php"; fi

@@ -1,0 +1,56 @@
+#!/bin/bash
+# Managed by litePanel (Account tools addon). The one place that decides an account's PATH.
+#   account-path sync [user]   write /etc/litepanel/path/<user> (all hosting accounts without a user)
+#   account-path remove user
+# The litePanel core reads /etc/litepanel/path/<user> for the web Terminal; the SSH addon reads it too.
+set -uo pipefail
+cd /
+STATE=/etc/litepanel
+BINDIR=/usr/local/lib/litepanel/bin   # outside /etc/litepanel: the SSH jail hides that folder
+NODE_ROOT=/opt/litepanel/node
+PY_ROOT=/opt/litepanel/python
+RB_ROOT=/opt/litepanel/ruby
+DATA=/var/lib/litepanel-addons/data
+PHPDOM=$DATA/php/domains
+PHPSYS=$DATA/php/system-version
+valid_user() { [[ "${1:-}" =~ ^[a-z][a-z0-9]{2,15}$ ]]; }
+newest() { ls "$1" 2>/dev/null | sort -V | tail -1; }
+
+# Newest installed version dir under $1 that has a bin folder, preferring $2 (the account's app).
+pick() { local root=$1 want=${2:-}
+  if [ -n "$want" ] && [ -d "$root/$want/bin" ]; then echo "$want"; return; fi
+  local v; v=$(newest "$root"); if [ -n "$v" ] && [ -d "$root/$v/bin" ]; then echo "$v"; fi
+}
+app_runtime() { # user label: version the account's first app uses, from the runtimes app records
+  grep -rhoE "^runtime=$2 [0-9.]+" "$DATA"/{runtimes,nodejs,python,ruby}/apps/"$1" 2>/dev/null | head -1 | awk '{print $2}'
+}
+
+sync_user() {
+  local u=$1 bin="$BINDIR/$1" p v tmp
+  valid_user "$u" && id "$u" >/dev/null 2>&1 || return 0
+  install -d -m 755 -o root -g root "$STATE/path" "$BINDIR" "$bin"
+  # PHP: the account's domains' version, else the server default.
+  v=$(awk -v u="$u" '$2 == u {print $3; exit}' "$PHPDOM" 2>/dev/null)
+  [[ "$v" =~ ^[0-9]\.[0-9]+$ ]] && [ -x "/usr/bin/php$v" ] || v=$(head -c 10 "$PHPSYS" 2>/dev/null | tr -d '\n')
+  if [[ "$v" =~ ^[0-9]\.[0-9]+$ ]] && [ -x "/usr/bin/php$v" ]; then ln -sfn "/usr/bin/php$v" "$bin/php"; else rm -f "${bin:?}/php"; fi
+  p="$bin"
+  v=$(pick "$NODE_ROOT" "$(app_runtime "$u" 'Node\.js')"); [ -z "$v" ] || p="$p:$NODE_ROOT/$v/bin"
+  v=$(pick "$PY_ROOT" "$(app_runtime "$u" Python)"); [ -z "$v" ] || p="$p:$PY_ROOT/$v/bin"
+  v=$(pick "$RB_ROOT" "$(app_runtime "$u" Ruby)"); [ -z "$v" ] || p="$p:$RB_ROOT/$v/bin"
+  tmp=$(mktemp "$STATE/path/.tmp.XXXXXX") || return 1
+  printf '%s\n' "$p" > "$tmp"
+  chmod 644 "$tmp"
+  mv -f "$tmp" "$STATE/path/$u"
+}
+
+remove_user() { valid_user "$1" || return 0; rm -rf "${BINDIR:?}/${1:?}" "${STATE:?}/path/${1:?}"; }
+
+case "${1:-}" in
+  sync)
+    if [ -n "${2:-}" ]; then sync_user "$2"
+    else
+      while read -r u _; do sync_user "$u"; done < <(litepanel accounts --features 2>/dev/null)
+    fi ;;
+  remove) remove_user "${2:-}" ;;
+  *) echo "usage: account-path sync [user] | remove user" >&2; exit 2 ;;
+esac
