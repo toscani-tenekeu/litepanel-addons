@@ -11,7 +11,7 @@ if [ "$LP_FAMILY" = rhel ]; then
       fi
     done
   fi
-  dnf install -y -q php-fpm php-cli php-mysqlnd php-gd php-mbstring php-xml php-intl php-opcache php-pdo php-process
+  dnf install -y -q php-fpm php-cli php-mysqlnd php-gd php-mbstring php-xml php-intl php-opcache php-pdo php-process php-pgsql php-bcmath
 else
   apt-get update -qq
   apt-get install -y -qq php-fpm php-cli php-mysql php-curl php-gd php-mbstring php-xml php-zip php-intl >/dev/null

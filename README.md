@@ -8,8 +8,8 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 
 | Addon | What it does | Systems |
 |---|---|---|
-| [nginx](addons/nginx) | A website for every domain and subdomain, with aliases, a suspended page and a "bandwidth limit reached" (509) page for accounts over their package | Ubuntu, Debian, AlmaLinux, Rocky |
-| [PHP](addons/php) | PHP-FPM, one on-demand pool per account running as that account's user, plus Composer and WP-CLI. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
+| [nginx](addons/nginx) | A website for every domain and subdomain, with aliases, a suspended page and a "bandwidth limit reached" (509) page for accounts over their package (at once on the core's `account.bandwidth_exceeded` event). A *Websites* page picks each site's document root (`public`, `public/public` for Laravel, `public/dist` for a React or Vue build...) and a single-page app mode | Ubuntu, Debian, AlmaLinux, Rocky |
+| [PHP](addons/php) | PHP-FPM, one on-demand pool per account running as that account's user, with the pgsql, sqlite3, bcmath and redis extensions, plus Composer and WP-CLI. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Apache](addons/apache) | A third web engine behind nginx, picked per website: .htaccess, mod_rewrite, PHP in the account's own PHP-FPM pool. Listens on 127.0.0.1 only. Needs nginx and PHP | Ubuntu, Debian, AlmaLinux, Rocky (EL untested) |
 | [SSL certificates](addons/ssl) | Let's Encrypt for every site, issued when a domain is added and renewed automatically. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
 | [MariaDB](addons/mariadb) | Databases for every account, each with its own user. Accounts manage them on a *Databases* page | Ubuntu, Debian, AlmaLinux, Rocky |
@@ -27,7 +27,7 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 | [Node.js apps](addons/nodejs) | Run Node.js apps on a domain, each as the account's user, with versions from nodejs.org | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Python apps](addons/python) | Run Python apps on a domain, each in its own virtual environment, with several Python versions | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Ruby apps](addons/ruby) | Run Ruby apps (Rack, Sinatra, Rails) on a domain, with Bundler and several Ruby versions | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Cron jobs](addons/cron) | Scheduled commands that run as the account's own user | Ubuntu, Debian, AlmaLinux, Rocky |
+| [Cron jobs](addons/cron) | Scheduled commands that run as the account's own user, with its PATH (its PHP, Node.js and Python versions) | Ubuntu, Debian, AlmaLinux, Rocky |
 | [Fail2ban](addons/fail2ban) | Bans IPs that keep failing to sign in over SSH or to litePanel | Ubuntu, Debian, AlmaLinux, Rocky |
 
 ## How the registry is trusted

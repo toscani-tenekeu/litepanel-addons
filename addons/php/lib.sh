@@ -56,6 +56,8 @@ install_version() { # 8.2
   add_php_repo
   DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq "php$v-fpm" "php$v-cli" "php$v-mysql" "php$v-curl" "php$v-gd" \
     "php$v-mbstring" "php$v-xml" "php$v-zip" "php$v-intl" >/dev/null 2>&1 || { echo "PHP $v could not be installed." >&2; return 1; }
+  # shellcheck disable=SC2046
+  apt_try $(ext_packages "$v") || true
   # The "php" command stays the server's own version.
   update-alternatives --set php "/usr/bin/php$sys" >/dev/null 2>&1 || true
   [ -f "/etc/php/$v/fpm/pool.d/www.conf" ] && sed -i 's/^pm = dynamic/pm = ondemand/' "/etc/php/$v/fpm/pool.d/www.conf"
@@ -198,14 +200,41 @@ nginx_render() {
 # Tells the Account tools addon (when installed) to refresh the accounts' PATH (their PHP): one account, or all.
 sync_path() { [ -x /usr/local/lib/litepanel/account-path ] && /usr/local/lib/litepanel/account-path sync "$@" >/dev/null 2>&1 || true; }
 
+# Extensions apps commonly need besides the basics: PostgreSQL, SQLite, BCMath (Laravel) and Redis.
+EXTRA_EXT="pgsql sqlite3 bcmath redis"
+ext_packages() { # version -> its packages for EXTRA_EXT that are not installed yet
+  local e p
+  for e in $EXTRA_EXT; do
+    p="php$1-$e"
+    dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'install ok installed' || echo "$p"
+  done
+}
+# apt-get install of several packages; when that fails, one by one, so that one missing package
+# (php8.1-redis without the Ondřej Surý repository...) never keeps the others out.
+apt_try() {
+  [ $# -gt 0 ] || return 0
+  DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq "$@" >/dev/null 2>&1 && return 0
+  local p rc=0
+  for p in "$@"; do
+    DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq "$p" >/dev/null 2>&1 || { echo "Could not install $p."; rc=1; }
+  done
+  return $rc
+}
+
 # ---- command-line tools: Composer and WP-CLI ----
-# Every installed PHP gets the command-line extensions Composer needs (mbstring, iconv, zip, curl).
+# Every installed PHP gets the command-line extensions Composer needs (mbstring, iconv, zip, curl),
+# and the ones apps commonly need (EXTRA_EXT), for the command line and PHP-FPM alike.
 ensure_cli_extensions() {
   local v pk=""
   if [ "$LP_FAMILY" = rhel ]; then
     # iconv, curl and phar are part of php-common/php-cli there; zip comes from EPEL/Remi when offered.
+    # php-pdo carries pdo_sqlite and sqlite3. Redis comes from EPEL/Remi when the PHP stream has it.
     dnf install -y -q php-cli php-mbstring php-xml unzip >/dev/null 2>&1 || true
+    dnf install -y -q php-pgsql php-bcmath php-pdo >/dev/null 2>&1 || echo "Some PHP extensions (pgsql, bcmath, sqlite3) could not be installed."
     php -m 2>/dev/null | grep -qix zip || dnf install -y -q php-pecl-zip >/dev/null 2>&1 || true
+    php -m 2>/dev/null | grep -qix redis || dnf install -y -q php-pecl-redis6 >/dev/null 2>&1 || dnf install -y -q php-pecl-redis5 >/dev/null 2>&1 \
+      || echo "The PHP redis extension is not offered for this PHP on this system; skipped."
+    systemctl try-restart php-fpm >/dev/null 2>&1 || true
     return 0
   fi
   for v in $(ls /etc/php 2>/dev/null); do
@@ -214,6 +243,13 @@ ensure_cli_extensions() {
   done
   # shellcheck disable=SC2086
   DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq unzip $pk >/dev/null 2>&1 || echo "Some PHP command-line extensions could not be installed."
+  pk=""
+  for v in $(ls /etc/php 2>/dev/null); do
+    [ -x "/usr/bin/php$v" ] || continue
+    pk="$pk $(ext_packages "$v" | tr '\n' ' ')"
+  done
+  # shellcheck disable=SC2086
+  apt_try $pk || echo "Some PHP extensions (pgsql, sqlite3, bcmath, redis) could not be installed."
   # A version whose extensions are installed but not switched on (a conf.d emptied by hand or by a
   # broken upgrade) gets every installed extension back, for the CLI and FPM alike: WordPress needs
   # mysqli, gd, intl and opcache as much as Composer needs mbstring.
@@ -225,6 +261,12 @@ ensure_cli_extensions() {
     for sapi in cli fpm; do
       [ -d "/etc/php/$v/$sapi/conf.d" ] || continue
       for m in $mods; do
+        # PDO drivers (pdo_pgsql, pdo_sqlite...) can't load without pdo: when the admin switched pdo
+        # off, its drivers stay off too (a newly installed one would print a warning on every run).
+        if [[ "$m" == pdo_* ]] && [ -e "/var/lib/php/modules/$v/$sapi/disabled_by_admin/pdo" ]; then
+          if ls "/etc/php/$v/$sapi/conf.d/"*"-$m.ini" >/dev/null 2>&1; then phpdismod -v "$v" -s "$sapi" "$m" >/dev/null 2>&1 || true; fi
+          continue
+        fi
         ls "/etc/php/$v/$sapi/conf.d/"*"-$m.ini" >/dev/null 2>&1 && continue
         # An extension the admin switched off on purpose stays off.
         [ -e "/var/lib/php/modules/$v/$sapi/disabled_by_admin/$m" ] && continue
