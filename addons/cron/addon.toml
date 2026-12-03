@@ -1,6 +1,6 @@
 id = "cron"
 name = "Cron jobs"
-version = "1.2.0"
+version = "1.3.0"
 description = "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/cron"
@@ -11,6 +11,7 @@ order = 45
 permissions = [
   "Installs the cron service (cron or cronie)",
   "Edits each account's own crontab when the account owner asks",
+  "Runs jobs with bash and the account's PATH (from the Account tools addon), so php, node and python are the versions its websites and apps use: adds SHELL, BASH_ENV and PATH lines to each account's crontab and installs /usr/local/lib/litepanel-cron/env.sh",
 ]
 
 [scripts]
@@ -139,3 +140,4 @@ help = "How many an account on this package can have. 0 means the package sets n
 "This job no longer exists." = "Cette tâche n'existe plus."
 "Deleted." = "Supprimée."
 "How many an account on this package can have. 0 means the package sets no limit: the addon's own per-account setting applies." = "Combien un compte de ce forfait peut en avoir. 0 : le forfait ne fixe pas de limite, le réglage par compte de l'addon s'applique."
+"Runs jobs with bash and the account's PATH (from the Account tools addon), so php, node and python are the versions its websites and apps use: adds SHELL, BASH_ENV and PATH lines to each account's crontab and installs /usr/local/lib/litepanel-cron/env.sh" = "Lance les tâches avec bash et le PATH du compte (de l'addon Outils du compte), pour que php, node et python soient les versions de ses sites et apps : ajoute des lignes SHELL, BASH_ENV et PATH à la crontab de chaque compte et installe /usr/local/lib/litepanel-cron/env.sh"

@@ -1,6 +1,6 @@
 id = "php"
 name = "PHP"
-version = "1.3.0"
+version = "1.4.0"
 description = "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php"
@@ -13,6 +13,7 @@ requires = ["nginx"]
 order = 20
 permissions = [
   "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
+  "Adds the PostgreSQL, SQLite, BCMath and Redis extensions to every installed PHP version (Redis on AlmaLinux and Rocky only when EPEL or Remi offers it)",
   "Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version",
   "Tells the Account tools addon (when installed) when an account's PHP version changes, so the Terminal and SSH use it",
   "Adds one PHP-FPM pool per account, running as that account's Linux user",
@@ -169,6 +170,9 @@ script = "actions/info.sh"
 "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested." = "Fait tourner les sites PHP. Chaque compte a son propre pool PHP-FPM, qui ne démarre que lorsqu'une page est demandée."
 "Web" = "Web"
 "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)" = "Installe PHP-FPM et les extensions courantes (MySQL, cURL, GD, mbstring, XML, ZIP, intl)"
+"Adds the PostgreSQL, SQLite, BCMath and Redis extensions to every installed PHP version (Redis on AlmaLinux and Rocky only when EPEL or Remi offers it)" = "Ajoute les extensions PostgreSQL, SQLite, BCMath et Redis à chaque version de PHP installée (Redis sur AlmaLinux et Rocky seulement si EPEL ou Remi la propose)"
+"Some PHP extensions (pgsql, sqlite3, bcmath, redis) could not be installed." = "Certaines extensions PHP (pgsql, sqlite3, bcmath, redis) n'ont pas pu être installées."
+"Could not install {0}." = "Impossible d'installer {0}."
 "Adds one PHP-FPM pool per account, running as that account's Linux user" = "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte"
 "Writes nginx snippets to /etc/nginx/litepanel/php" = "Écrit des extraits nginx dans /etc/nginx/litepanel/php"
 "Memory per PHP request (MB)" = "Mémoire par requête PHP (Mo)"

@@ -242,9 +242,17 @@ EOF
   mv -f "$CONF.new" "$CONF"
 }
 
+# The folder the website serves, relative to its site folder (the vhost root): the one the nginx addon
+# drew (its Websites page can move it, for example to public/public for Laravel) when it is inside the
+# site folder, else public.
+doc_root() { # user domain
+  local r base="/home/$1/sites/$2/"; r=$(head -1 "$NGINX_DATA/roots/$2" 2>/dev/null | head -c 300 || true)
+  if [[ "$r" =~ ^/[A-Za-z0-9._/-]+$ ]] && [[ "$r" == "$base"?* ]] && [[ "$r" != *..* ]]; then echo "${r#"$base"}"; else echo public; fi
+}
+
 write_vhost() { # domain
-  local d=$1 u v mem up kids disable="" dir
-  u=$(owner_of "$d"); v=$(php_for "$d" "$u")
+  local d=$1 u v mem up kids disable="" dir dr
+  u=$(owner_of "$d"); v=$(php_for "$d" "$u"); dr=$(doc_root "$u" "$d")
   mem=$(num "${LP_SETTING_MEMORY_LIMIT_MB:-}" 256); up=$(num "${LP_SETTING_UPLOAD_MB:-}" 64); kids=$(num "${LP_SETTING_MAX_CHILDREN:-}" 5)
   [ "${LP_SETTING_BLOCK_SHELL:-1}" = 1 ] && disable="exec,passthru,shell_exec,system,proc_open,popen,pcntl_exec"
   dir="$LS/conf/vhosts/lp-$d"
@@ -252,7 +260,7 @@ write_vhost() { # domain
   install -d -m 700 -o "$u" -g "$u" "/home/$u/tmp" 2>/dev/null || true
   cat > "$dir/vhconf.conf" <<EOF
 $MARK
-docRoot                   \$VH_ROOT/public/
+docRoot                   \$VH_ROOT/$dr/
 enableGzip                1
 
 index {
