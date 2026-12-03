@@ -696,7 +696,7 @@
       "author": "litePanel",
       "category": "Web",
       "core": ">=0.20.5",
-      "description": "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key.",
+      "description": "Accounts put a Git repository on one of their domains or in an app folder, update it with one click or every 10 minutes, and run deploy steps after each pull (Composer, npm, pip...). Apps running from the folder restart. Private repositories work with a deploy key.",
       "families": [
         "debian",
         "rhel"
@@ -708,25 +708,27 @@
       "permissions": [
         "Installs git",
         "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories",
-        "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account"
+        "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account",
+        "Runs the deploy steps as the account, in a systemd unit of its own, then restarts the account's apps that run from the folder"
       ],
       "publisher": "Git project",
       "requires": [
         "nginx"
       ],
-      "sha256": "5a0b151c395a18bf75b74f8f4bdd44ec97f9be0bd92127286440095b89809ab4",
-      "size": 4557,
+      "sha256": "2d21965e67909271d5965ddfbeaf21461b64ab1014ece5109047db4f54a87e6b",
+      "size": 9695,
       "translations": {
         "fr": {
-          "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key.": "Les comptes mettent un dépôt Git sur l'un de leurs domaines, le mettent à jour en un clic, ou le laissent se mettre à jour toutes les 10 minutes. Les dépôts privés fonctionnent avec une clé de déploiement.",
+          "Accounts put a Git repository on one of their domains or in an app folder, update it with one click or every 10 minutes, and run deploy steps after each pull (Composer, npm, pip...). Apps running from the folder restart. Private repositories work with a deploy key.": "Les comptes mettent un dépôt Git sur l'un de leurs domaines ou dans le dossier d'une application, le mettent à jour en un clic ou toutes les 10 minutes, et lancent des étapes de déploiement après chaque mise à jour (Composer, npm, pip...). Les applications de ce dossier redémarrent. Les dépôts privés fonctionnent avec une clé de déploiement.",
           "Git deploy": "Déploiement Git",
           "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories": "Donne à chaque compte une clé de déploiement (~/.ssh/litepanel_deploy) pour lire les dépôts privés",
           "Installs git": "Installe git",
-          "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account": "Lance toutes les 10 minutes une mise à jour des dépôts qui le demandent, avec leur compte"
+          "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account": "Lance toutes les 10 minutes une mise à jour des dépôts qui le demandent, avec leur compte",
+          "Runs the deploy steps as the account, in a systemd unit of its own, then restarts the account's apps that run from the folder": "Lance les étapes de déploiement avec le compte, dans une unité systemd à part, puis redémarre les applications du compte qui tournent depuis ce dossier"
         }
       },
-      "url": "dist/git-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/git-1.2.0.tar.gz",
+      "version": "1.2.0"
     },
     {
       "author": "litePanel",
@@ -995,8 +997,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "318deb1e2e40619e9463c1c1a56973d987311caa8c70a54df51b49447c7057bf",
-      "size": 8526,
+      "sha256": "eab39a6900f07681973ea0363d3397a5d763872b61023be241e74b17c585b799",
+      "size": 14297,
       "translations": {
         "fr": {
           "Accounts run their own Node.js apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
@@ -1006,8 +1008,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/nodejs-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/nodejs-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -1151,8 +1153,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "9b85fbc4a83e53c764ed8e1e6add33752b9da8b29db7df1c1023f6e2a3ad2a26",
-      "size": 9059,
+      "sha256": "bae5fd905c431aa447daa12d2acf1cda8947e41bcaafe1e286c3e8949f5f32e2",
+      "size": 15252,
       "translations": {
         "fr": {
           "Accounts run their own Python apps on their domains. Each app runs as the account's user, in its own virtual environment, and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte, dans son propre environnement virtuel, et nginx lui envoie les visiteurs du site.",
@@ -1163,8 +1165,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/python-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/python-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -1222,8 +1224,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "31d1b4956759c9af1e4d5e7ce5fcfd249c34936f8675fa53f32d5baf437c8bba",
-      "size": 10106,
+      "sha256": "f9ce309abb9d7c4055b255ea7aca519b4435873f8d513d9209ec5fc5ee6dbea7",
+      "size": 15584,
       "translations": {
         "fr": {
           "Accounts run their own Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Ruby sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
@@ -1233,8 +1235,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/ruby-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/ruby-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     {
       "author": "litePanel",
@@ -1597,6 +1599,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796261698,
+  "generated": 1796261787,
   "version": 1
 }
