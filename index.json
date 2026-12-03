@@ -695,7 +695,7 @@
     {
       "author": "litePanel",
       "category": "Web",
-      "core": ">=0.20.5",
+      "core": ">=0.28.0",
       "description": "Accounts put a Git repository on one of their domains or in an app folder, update it with one click or every 10 minutes, and run deploy steps after each pull (Composer, npm, pip...). Apps running from the folder restart. Private repositories work with a deploy key.",
       "families": [
         "debian",
@@ -709,16 +709,18 @@
         "Installs git",
         "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories",
         "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account",
-        "Runs the deploy steps as the account, in a systemd unit of its own, then restarts the account's apps that run from the folder"
+        "Runs the deploy steps as the account, in a systemd unit of its own, then restarts the account's apps that run from the folder",
+        "Accepts push notifications (webhooks) from GitHub, GitLab and Gitea at the panel's address, each repository with its own secret address and signature"
       ],
       "publisher": "Git project",
       "requires": [
         "nginx"
       ],
-      "sha256": "2d21965e67909271d5965ddfbeaf21461b64ab1014ece5109047db4f54a87e6b",
-      "size": 9695,
+      "sha256": "a8c31b45ff3df04bddfdb07e13f919c91192923e64506dcf444c409b2f29ad32",
+      "size": 11816,
       "translations": {
         "fr": {
+          "Accepts push notifications (webhooks) from GitHub, GitLab and Gitea at the panel's address, each repository with its own secret address and signature": "Accepte les notifications de push (webhooks) de GitHub, GitLab et Gitea à l'adresse du panneau, chaque dépôt avec sa propre adresse secrète et sa signature",
           "Accounts put a Git repository on one of their domains or in an app folder, update it with one click or every 10 minutes, and run deploy steps after each pull (Composer, npm, pip...). Apps running from the folder restart. Private repositories work with a deploy key.": "Les comptes mettent un dépôt Git sur l'un de leurs domaines ou dans le dossier d'une application, le mettent à jour en un clic ou toutes les 10 minutes, et lancent des étapes de déploiement après chaque mise à jour (Composer, npm, pip...). Les applications de ce dossier redémarrent. Les dépôts privés fonctionnent avec une clé de déploiement.",
           "Git deploy": "Déploiement Git",
           "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories": "Donne à chaque compte une clé de déploiement (~/.ssh/litepanel_deploy) pour lire les dépôts privés",
@@ -727,8 +729,8 @@
           "Runs the deploy steps as the account, in a systemd unit of its own, then restarts the account's apps that run from the folder": "Lance les étapes de déploiement avec le compte, dans une unité systemd à part, puis redémarre les applications du compte qui tournent depuis ce dossier"
         }
       },
-      "url": "dist/git-1.2.0.tar.gz",
-      "version": "1.2.0"
+      "url": "dist/git-1.3.0.tar.gz",
+      "version": "1.3.0"
     },
     {
       "author": "litePanel",
@@ -1418,8 +1420,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "2ad7b197d6a20d42e4dcd673a8b96755cc1fc20d99787c148305944be8f0002a",
-      "size": 9228,
+      "sha256": "b01daeebbab97e0acc7d441391ec28b539fe9dea3a9e800b271fac4d1c5e75b1",
+      "size": 9339,
       "translations": {
         "fr": {
           "Adds a daily renewal timer (litepanel-ssl-renew.timer)": "Ajoute un minuteur de renouvellement quotidien (litepanel-ssl-renew.timer)",
@@ -1431,8 +1433,8 @@
           "Writes HTTPS snippets to /etc/nginx/litepanel/ssl": "Écrit des extraits HTTPS dans /etc/nginx/litepanel/ssl"
         }
       },
-      "url": "dist/ssl-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/ssl-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -1599,6 +1601,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796261787,
+  "generated": 1796264192,
   "version": 1
 }
