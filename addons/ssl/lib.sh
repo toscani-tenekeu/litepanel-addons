@@ -50,28 +50,32 @@ is_panel_host() { # domain
   return 1
 }
 
-# Facts about one certificate, read into C_* variables.
-cert_facts() { # domain
-  local d=$1 f="$CERTS/$1/fullchain.pem" txt end endt start algo bits
+# Facts about one certificate, read into C_* variables. One openssl call is enough for the list
+# (it runs for every site, so it must stay fast); the key type needs a second one: pass "full".
+cert_facts() { # domain [full]
+  local d=$1 f="$CERTS/$1/fullchain.pem" out end endt start algo bits txt
   C_STATE=none; C_END=""; C_START=""; C_LEFT=""; C_ISSUER=""; C_SANS=""; C_KEY=""; C_STATUS=None
   [ -s "$f" ] || return 0
-  end=$(openssl x509 -in "$f" -noout -enddate 2>/dev/null | cut -d= -f2) || true
+  out=$(openssl x509 -in "$f" -noout -enddate -startdate -issuer -ext subjectAltName 2>/dev/null) || true
+  end=$(printf '%s\n' "$out" | sed -n 's/^notAfter=//p')
   [ -n "$end" ] || return 0
   endt=$(date -d "$end" +%s 2>/dev/null || echo 0)
   C_LEFT=$(( (endt - $(date +%s)) / 86400 ))
   [ "$(( endt - $(date +%s) ))" -lt 0 ] && [ "$C_LEFT" -ge 0 ] && C_LEFT=-1
   C_END=$(date -d "@$endt" '+%Y-%m-%d')
-  start=$(openssl x509 -in "$f" -noout -startdate 2>/dev/null | cut -d= -f2) || true
+  start=$(printf '%s\n' "$out" | sed -n 's/^notBefore=//p')
   C_START=$(date -d "$start" '+%Y-%m-%d' 2>/dev/null || true)
-  C_ISSUER=$(openssl x509 -in "$f" -noout -issuer 2>/dev/null | sed -n 's/.*CN *= *\([^,\/]*\).*/\1/p') || true
-  [ -n "$C_ISSUER" ] || C_ISSUER=$(openssl x509 -in "$f" -noout -issuer 2>/dev/null | sed -n 's/.*O *= *\([^,\/]*\).*/\1/p') || true
-  C_SANS=$(openssl x509 -in "$f" -noout -ext subjectAltName 2>/dev/null | tr ',' '\n' | sed -n 's/^ *DNS://p' | tr '\n' ' ' | sed 's/ *$//') || true
+  C_ISSUER=$(printf '%s\n' "$out" | sed -n 's/^issuer=.*CN *= *\([^,\/]*\).*/\1/p' | head -1) || true
+  [ -n "$C_ISSUER" ] || C_ISSUER=$(printf '%s\n' "$out" | sed -n 's/^issuer=.*O *= *\([^,\/]*\).*/\1/p' | head -1) || true
+  C_SANS=$(printf '%s\n' "$out" | tr ',' '\n' | sed -n 's/^ *DNS://p' | tr '\n' ' ' | sed 's/ *$//') || true
   [ -n "$C_SANS" ] || C_SANS=$d
-  txt=$(openssl x509 -in "$f" -noout -text 2>/dev/null) || true
-  algo=$(printf '%s\n' "$txt" | sed -n 's/.*Public Key Algorithm: *//p' | head -1)
-  bits=$(printf '%s\n' "$txt" | sed -n 's/.*Public-Key: (\([0-9]*\) bit).*/\1/p' | head -1)
-  case "$algo" in rsaEncryption) algo=RSA ;; id-ecPublicKey) algo=ECDSA ;; esac
-  C_KEY="$algo $bits"
+  if [ "${2:-}" = full ]; then
+    txt=$(openssl x509 -in "$f" -noout -text 2>/dev/null) || true
+    algo=$(printf '%s\n' "$txt" | sed -n 's/.*Public Key Algorithm: *//p' | head -1)
+    bits=$(printf '%s\n' "$txt" | sed -n 's/.*Public-Key: (\([0-9]*\) bit).*/\1/p' | head -1)
+    case "$algo" in rsaEncryption) algo=RSA ;; id-ecPublicKey) algo=ECDSA ;; esac
+    C_KEY="$algo $bits"
+  fi
   if [ "$C_LEFT" -lt 0 ]; then C_STATUS=Expired; elif [ "$C_LEFT" -le 14 ]; then C_STATUS=Expiring; else C_STATUS=Active; fi
   if [ -f "$CERTS/$d/custom" ]; then C_STATE=custom; else C_STATE=auto; fi
 }
