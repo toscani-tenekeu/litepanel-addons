@@ -1,6 +1,6 @@
 id = "git"
 name = "Git deploy"
-version = "1.3.0"
+version = "1.4.0"
 description = "Accounts put a Git repository on one of their domains or in an app folder, update it with one click or every 10 minutes, and run deploy steps after each pull (Composer, npm, pip...). Apps running from the folder restart. Private repositories work with a deploy key."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/git"
@@ -16,6 +16,7 @@ permissions = [
   "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories",
   "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account",
   "Runs the deploy steps as the account, in a systemd unit of its own, then restarts the account's apps that run from the folder",
+  "When a project's composer.json asks for a PHP version (require.php) that its website does not run, switches that website to the lowest installed PHP version that meets it, through the PHP addon, and runs Composer with it; the deploy fails when none is installed",
   "Accepts push notifications (webhooks) from GitHub, GitLab and Gitea at the panel's address, each repository with its own secret address and signature",
 ]
 
@@ -160,6 +161,7 @@ when = "auto_on=1"
 confirm = "The site will update only when you press Pull now."
 
 [translations.fr]
+"When a project's composer.json asks for a PHP version (require.php) that its website does not run, switches that website to the lowest installed PHP version that meets it, through the PHP addon, and runs Composer with it; the deploy fails when none is installed" = "Quand le composer.json d'un projet demande une version de PHP (require.php) que son site n'utilise pas, passe ce site à la plus basse version de PHP installée qui convient, via l'addon PHP, et lance Composer avec elle ; le déploiement échoue si aucune n'est installée"
 "Webhook" = "Webhook"
 "Regenerate webhook" = "Régénérer le webhook"
 "The current webhook address and secret stop working. You will have to paste the new ones in GitHub, GitLab or Gitea." = "L'adresse et le secret actuels du webhook cessent de fonctionner. Il faudra coller les nouveaux dans GitHub, GitLab ou Gitea."
