@@ -84,8 +84,8 @@
         "nginx",
         "php"
       ],
-      "sha256": "36b6ce809c2c7b74624da8840b56941797cace26893bbbddc198011bad5c7d04",
-      "size": 6541,
+      "sha256": "d34931cbe4bb6fef74626c2fd7ff2bb36e4a20bfae416e9fa2fe1769d94071ab",
+      "size": 6712,
       "translations": {
         "fr": {
           "Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool.": "Apache comme troisième moteur web derrière nginx. Les comptes le choisissent par site pour .htaccess et les apps qui attendent Apache. PHP tourne toujours dans le pool PHP-FPM du compte.",
@@ -98,8 +98,8 @@
           "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site": "Écrit un extrait nginx dans /etc/nginx/litepanel/app qui envoie un site vers Apache, et demande à l'addon nginx de redessiner ce site"
         }
       },
-      "url": "dist/apache-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/apache-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -479,23 +479,25 @@
       "name": "Cron jobs",
       "permissions": [
         "Installs the cron service (cron or cronie)",
-        "Edits each account's own crontab when the account owner asks"
+        "Edits each account's own crontab when the account owner asks",
+        "Runs jobs with bash and the account's PATH (from the Account tools addon), so php, node and python are the versions its websites and apps use: adds SHELL, BASH_ENV and PATH lines to each account's crontab and installs /usr/local/lib/litepanel-cron/env.sh"
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "e1056dc89ae5193356b8baa4e70d0539bd70e791b09bd9c5c38baaea86d0dffe",
-      "size": 4267,
+      "sha256": "015fd98038fa3fd4f9f6432d7bdc62996ab8c7b1fa55070d15248e2a5d2edb36",
+      "size": 5245,
       "translations": {
         "fr": {
           "Cron jobs": "Tâches planifiées",
           "Edits each account's own crontab when the account owner asks": "Modifie la crontab de chaque compte à la demande de son titulaire",
           "Installs the cron service (cron or cronie)": "Installe le service cron (cron ou cronie)",
           "Lets accounts run commands on a schedule (for example a PHP script every hour). Jobs run as the account's own user.": "Permet aux comptes de lancer des commandes selon un horaire (par exemple un script PHP toutes les heures). Les tâches tournent avec l'utilisateur du compte.",
+          "Runs jobs with bash and the account's PATH (from the Account tools addon), so php, node and python are the versions its websites and apps use: adds SHELL, BASH_ENV and PATH lines to each account's crontab and installs /usr/local/lib/litepanel-cron/env.sh": "Lance les tâches avec bash et le PATH du compte (de l'addon Outils du compte), pour que php, node et python soient les versions de ses sites et apps : ajoute des lignes SHELL, BASH_ENV et PATH à la crontab de chaque compte et installe /usr/local/lib/litepanel-cron/env.sh",
           "Web": "Web"
         }
       },
-      "url": "dist/cron-1.2.0.tar.gz",
-      "version": "1.2.0"
+      "url": "dist/cron-1.3.0.tar.gz",
+      "version": "1.3.0"
     },
     {
       "author": "litePanel",
@@ -751,16 +753,16 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "3b6995a0cc49ed56f3c7b2bc18fa5a88288ede224c691ae92aed511e61f68c53",
-      "size": 8564,
+      "sha256": "b06d0422d7183aa9a0acee72c53f96e4ce8d83f1935f4d4e67002a9dc8bc6d44",
+      "size": 8783,
       "translations": {
         "fr": {
           "A second web engine behind nginx. Accounts pick LiteSpeed (OpenLiteSpeed) for any of their websites: it serves .htaccess rules and PHP over LSAPI, with LSCache for WordPress. nginx keeps ports 80 and 443 and the certificates.": "Un second moteur web derrière nginx. Les comptes choisissent LiteSpeed (OpenLiteSpeed) pour n'importe lequel de leurs sites : il applique les règles .htaccess et exécute PHP via LSAPI, avec LSCache pour WordPress. nginx garde les ports 80 et 443 et les certificats.",
           "LiteSpeed web server": "Serveur web LiteSpeed"
         }
       },
-      "url": "dist/litespeed-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/litespeed-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -931,7 +933,7 @@
     {
       "author": "litePanel",
       "category": "Web",
-      "core": ">=0.3.0",
+      "core": ">=0.26.3",
       "description": "Serves a website for every domain and subdomain you add. Needed by PHP and SSL.",
       "families": [
         "debian",
@@ -945,19 +947,21 @@
         "Installs nginx",
         "Writes site configs to /etc/nginx/litepanel and /etc/nginx/conf.d/litepanel.conf",
         "Creates each site's folder at /home/<user>/sites/<domain>/public",
+        "Lets each account serve a website from another folder of its home (like public/public for Laravel or public/dist for a React or Vue app), and send unknown paths to index.html for single-page apps",
         "Installs the sqlite3 tool and a timer (litepanel-nginx-bandwidth.timer, every 10 minutes) that reads the panel's traffic records, read-only",
         "Serves a \"bandwidth limit reached\" page (HTTP 509) for the websites of an account that used up its package's bandwidth for the month",
         "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
       ],
       "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "74c0b03c42b3aa49c109c3a26b9436484c4c4eae491ecccab3ca2fc556b8434d",
-      "size": 13509,
+      "sha256": "ef582d182837cd9822a3a2e02ccd2dc44a4915363d3446cf67f4b4a1f264e3c6",
+      "size": 17531,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
           "Installs nginx": "Installe nginx",
           "Installs the sqlite3 tool and a timer (litepanel-nginx-bandwidth.timer, every 10 minutes) that reads the panel's traffic records, read-only": "Installe l'outil sqlite3 et un minuteur (litepanel-nginx-bandwidth.timer, toutes les 10 minutes) qui lit les relevés de trafic du panneau, en lecture seule",
+          "Lets each account serve a website from another folder of its home (like public/public for Laravel or public/dist for a React or Vue app), and send unknown paths to index.html for single-page apps": "Permet à chaque compte de servir un site depuis un autre dossier de son répertoire (comme public/public pour Laravel ou public/dist pour une app React ou Vue), et d'envoyer les chemins inconnus vers index.html pour les applications monopages",
           "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page": "N'ouvre rien dans le pare-feu : autorisez les ports 80 et 443 sur la page Pare-feu",
           "Serves a \"bandwidth limit reached\" page (HTTP 509) for the websites of an account that used up its package's bandwidth for the month": "Affiche une page « limite de bande passante atteinte » (HTTP 509) pour les sites d'un compte qui a épuisé la bande passante de son forfait du mois",
           "Serves a website for every domain and subdomain you add. Needed by PHP and SSL.": "Sert un site web pour chaque domaine et sous-domaine ajouté. Nécessaire pour PHP et SSL.",
@@ -966,8 +970,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.3.0.tar.gz",
-      "version": "1.3.0"
+      "url": "dist/nginx-1.4.0.tar.gz",
+      "version": "1.4.0"
     },
     {
       "author": "litePanel",
@@ -1020,6 +1024,7 @@
       "name": "PHP",
       "permissions": [
         "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
+        "Adds the PostgreSQL, SQLite, BCMath and Redis extensions to every installed PHP version (Redis on AlmaLinux and Rocky only when EPEL or Remi offers it)",
         "Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version",
         "Tells the Account tools addon (when installed) when an account's PHP version changes, so the Terminal and SSH use it",
         "Adds one PHP-FPM pool per account, running as that account's Linux user",
@@ -1031,11 +1036,12 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "4e1a12394ae999aa3743a2c6380c009f1a4abffd30d556f5c31281f0116f6063",
-      "size": 10266,
+      "sha256": "78a0bb24049a28cb045464854cb5e4b9f1f8edbfe5b107e30685852be7977554",
+      "size": 11078,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
+          "Adds the PostgreSQL, SQLite, BCMath and Redis extensions to every installed PHP version (Redis on AlmaLinux and Rocky only when EPEL or Remi offers it)": "Ajoute les extensions PostgreSQL, SQLite, BCMath et Redis à chaque version de PHP installée (Redis sur AlmaLinux et Rocky seulement si EPEL ou Remi la propose)",
           "Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version": "Installe Composer et WP-CLI dans /usr/local/bin (vérifiés par les sommes de contrôle publiées par leurs projets), et les extensions en ligne de commande dont Composer a besoin (mbstring, iconv, zip, curl) pour chaque version de PHP installée",
           "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)": "Installe PHP-FPM et les extensions courantes (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
           "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested.": "Fait tourner les sites PHP. Chaque compte a son propre pool PHP-FPM, qui ne démarre que lorsqu'une page est demandée.",
@@ -1045,8 +1051,8 @@
           "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf": "Écrit des extraits nginx dans /etc/nginx/litepanel/php et les réglages par site dans /etc/nginx/conf.d/litepanel-php-ini.conf"
         }
       },
-      "url": "dist/php-1.3.0.tar.gz",
-      "version": "1.3.0"
+      "url": "dist/php-1.4.0.tar.gz",
+      "version": "1.4.0"
     },
     {
       "author": "litePanel",
@@ -1591,6 +1597,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796247744,
+  "generated": 1796261698,
   "version": 1
 }
