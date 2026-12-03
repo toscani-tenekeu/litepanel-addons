@@ -3,7 +3,7 @@
 . "$LP_ADDON_DIR/lib.sh"
 d="$LP_ROW_ID"
 own_site "$d" || exit 1
-cert_facts "$d"
+cert_facts "$d" full
 [ "$C_STATE" != none ] || { echo "$d has no certificate." >&2; exit 1; }
 echo "Certificate for $d"
 echo "Status: $C_STATUS"
