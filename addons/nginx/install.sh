@@ -2,7 +2,7 @@
 . "$LP_ADDON_DIR/lib.sh"
 
 if [ "$LP_FAMILY" = rhel ]; then
-  dnf install -y -q nginx
+  dnf install -y -q nginx >/dev/null
   if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then
     setsebool -P httpd_enable_homedirs 1 || true
   fi

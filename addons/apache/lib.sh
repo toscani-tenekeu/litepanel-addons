@@ -43,12 +43,17 @@ nginx_render() {
 
 # The PHP-FPM pool socket of the site: the account's own, or the PHP addon's choice for this domain.
 fpm_socket() { # user domain
-  local f="$PHPSNIP/by-domain/$2" v name="$1"
+  local f="$PHPSNIP/by-domain/$2" v name="$1" dir=$SOCKDIR
   if [ -s "$f" ]; then
     v=$(head -c 40 "$f")
-    [[ "$v" =~ ^$1-[0-9]\.[0-9]+$ ]] && name=$v
+    if [[ "$v" =~ ^$1-[0-9]\.[0-9]+$ ]]; then
+      name=$v
+      # AlmaLinux/Rocky: another version is one of Remi's collections, with its own run folder.
+      v=${v##*-}
+      [ "$LP_FAMILY" = rhel ] && dir="/var/opt/remi/php${v//./}/run/php-fpm"
+    fi
   fi
-  echo "$SOCKDIR/lp-$name.sock"
+  echo "$dir/lp-$name.sock"
 }
 
 # Names a domain answers to, as nginx draws them: the domain, its aliases and www.<name>.

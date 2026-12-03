@@ -1,6 +1,6 @@
 id = "mariadb"
 name = "MariaDB"
-version = "1.1.0"
+version = "1.1.1"
 description = "MySQL-compatible databases. Each account creates its own databases, each with its own user."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mariadb"
