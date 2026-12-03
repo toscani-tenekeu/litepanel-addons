@@ -2,6 +2,7 @@
 . "$LP_ADDON_DIR/lib.sh"
 detect
 for f in "$POOLD"/lp-*.conf; do if [ -e "$f" ]; then rm -f "$f"; fi; done
+for u in $(ls "$WORKERS" 2>/dev/null); do for n in $(workers_of "$u"); do remove_worker "$u" "$n"; done; done
 rm -f "$SNIP"/*.conf
 nginx -t 2>/dev/null && systemctl reload nginx || true
 systemctl disable --now "$SVC" 2>/dev/null || true
