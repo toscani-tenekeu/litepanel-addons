@@ -25,6 +25,13 @@ folder_of() { local f; f=$(get "$(reg_file "$1" "$2")" folder); echo "${f:-sites
 dir_of() { echo "/home/$1/$(folder_of "$1" "$2")"; }
 valid_folder() { [[ "$1" =~ ^[A-Za-z0-9._/-]{1,200}$ ]] && [[ "/$1/" != *"/../"* ]] && [[ "/$1/" != *"/./"* ]]; }
 clean_folder() { local f=$1; f="${f#/}"; f="${f%/}"; echo "$f"; }
+# Push-to-deploy webhooks: each repository has a random token (in the address) and a secret (signs the request).
+rand_hex() { head -c "$1" /dev/urandom | od -An -tx1 | tr -d ' \n'; }
+ensure_hook() { # registry file: adds a token and a secret when it has none
+  [ -z "$(get "$1" token)" ] || [ -z "$(get "$1" secret)" ] || return 0
+  sed -i '/^token=/d;/^secret=/d' "$1"
+  printf 'token=%s\nsecret=%s\n' "$(rand_hex 24)" "$(rand_hex 32)" >> "$1"
+}
 as_user() { runuser -u "$1" -- env HOME="/home/$1" "${@:2}"; }
 
 # Deploy steps: the "After each pull" commands, run as the account in the folder after each update.

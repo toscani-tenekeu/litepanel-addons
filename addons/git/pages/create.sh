@@ -40,6 +40,7 @@ else
 fi
 install -d -m 700 "$REG"
 printf 'domain=%s\nurl=%s\nbranch=%s\nauto=%s\nfolder=%s\n' "$d" "$url" "$b" "$auto" "$folder" > "$(reg_file "$u" "$d")"
+ensure_hook "$(reg_file "$u" "$d")"
 # Empty: the steps are guessed from the repository's files; "-": none.
 steps="${LP_INPUT_DEPLOY:-}"
 [ -n "$steps" ] || steps=$(detect_deploy "$u" "$dir")
