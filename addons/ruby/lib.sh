@@ -1,14 +1,9 @@
 # Shared by the Ruby app scripts.
 set -euo pipefail
 cd /
-APPS="$LP_DATA_DIR/apps"        # apps/<user>/<name>: key=value lines
-RUN=/var/lib/litepanel-apps/run  # <user>-<name>.sh: the start script, readable by that account only
-SNIPAPP=/etc/nginx/litepanel/app
-NGINX_DIR=/var/lib/litepanel-addons/installed/nginx
-NGINX_DATA=/var/lib/litepanel-addons/data/nginx
-# Each app addon keeps its own list; ports and domains are unique across all of them.
-ALL_APPS="/var/lib/litepanel-addons/data/nodejs/apps /var/lib/litepanel-addons/data/python/apps /var/lib/litepanel-addons/data/ruby/apps /var/lib/litepanel-addons/data/runtimes/apps"
-all_app_files() { local d f; for d in $ALL_APPS; do for f in "$d"/*/*; do [ -f "$f" ] && echo "$f"; done; done; return 0; }
+LANG_TITLE="Ruby apps"
+RT_PREFIX="Ruby"
+. "$LP_ADDON_DIR/apps.sh"
 RUBY_ROOT=/opt/litepanel/ruby
 
 # "system" is the distribution's Ruby; the others are prebuilt rubies.
@@ -94,117 +89,48 @@ if best: print(best[1], best[2])' "$v" "$arch")
 
 # The system's CA bundle, so prebuilt rubies can reach rubygems.org over HTTPS.
 
-unit() { echo "lp-app-$1-$2"; }  # user name
-get() { sed -n "s/^$2=//p" "$1" | head -1; }  # file key
+list_runtime() { if [ "$1" = "Ruby (system)" ]; then echo "Ruby $(ruby -e 'print RUBY_VERSION.split(".")[0, 2].join(".")' 2>/dev/null) (system)"; else echo "$1"; fi; }
+# The system's CA bundle, so prebuilt rubies can reach rubygems.org over HTTPS.
+ca_file() { local f; for f in /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt; do [ -f "$f" ] && { echo "$f"; return 0; }; done; return 0; }
+unit_env() { echo "Environment=RACK_ENV=production RAILS_ENV=production$( [ -n "$(ca_file)" ] && echo " SSL_CERT_FILE=$(ca_file)")"; }
+unit_env_args() { echo "-E RACK_ENV=production -E RAILS_ENV=production$( [ -n "$(ca_file)" ] && echo " -E SSL_CERT_FILE=$(ca_file)")"; }
 
-# Asks the nginx addon to redraw one site (it serves the app when $SNIPAPP/<domain>.conf exists).
-nginx_render() {
-  ( export LP_ADDON_DIR="$NGINX_DIR" LP_DATA_DIR="$NGINX_DATA"
-    . "$NGINX_DIR/lib.sh"
-    render "$1"
-    apply )
+# Shell lines that install the app's gems in vendor/bundle (run as the account in its folder).
+deps_steps() { # user name
+  local dir; dir="/home/$1/$(get "$APPS/$1/$2" folder)"
+  [ -f "$dir/Gemfile" ] || return 0
+  echo "bundle config set --local path vendor/bundle"
+  echo "bundle install --quiet"
 }
 
-write_unit() { # user name
-  local u=$1 n=$2 f="$APPS/$1/$2" uid folder port runtime extra=""
-  uid=$(id -u "$u"); folder=$(get "$f" folder); port=$(get "$f" port); runtime=$(get "$f" runtime)
-  extra="Environment=RACK_ENV=production$( [ -n "$(ca_file)" ] && echo " SSL_CERT_FILE=$(ca_file)")"
-  install -d -m 711 /var/lib/litepanel-apps "$RUN"
-  { echo '#!/bin/bash'; echo "# Managed by litePanel: starts $u/$n."; printf 'exec bash -c %q\n' "$(get "$f" command)"; } > "$RUN/$u-$n.sh"
-  chown "root:$u" "$RUN/$u-$n.sh"; chmod 750 "$RUN/$u-$n.sh"
-  cat > "/etc/systemd/system/$(unit "$u" "$n").service" <<UNIT
-# Managed by litePanel (Ruby apps).
-[Unit]
-Description=litePanel app $u/$n
-After=network.target
-
-[Service]
-User=$u
-Group=$u
-Slice=user-$uid.slice
-WorkingDirectory=/home/$u/$folder
-Environment=PORT=$port HOST=127.0.0.1 HOME=/home/$u PATH=$(app_path "$runtime" "/home/$u/$folder")
-$extra
-ExecStart=$RUN/$u-$n.sh
-Restart=on-failure
-RestartSec=3
-NoNewPrivileges=yes
-PrivateTmp=yes
-ProtectSystem=full
-
-[Install]
-WantedBy=multi-user.target
-UNIT
-  systemctl daemon-reload
+# Rails: rails server; a config.ru: puma; else ruby app.rb.
+detect_app() { # user (in the app folder)
+  local start=""
+  if as_user "$1" grep -qE "^[[:space:]]*gem ['\"]rails['\"]" Gemfile 2>/dev/null; then
+    start='bundle exec rails server -b 127.0.0.1 -p $PORT'
+  elif as_user "$1" test -f config.ru; then
+    start='bundle exec puma -b tcp://127.0.0.1:$PORT'
+  elif as_user "$1" test -f app.rb; then
+    start="ruby app.rb"
+  fi
+  printf '%s\x1f\x1f\n' "$start"
 }
 
-write_proxy() { # domain port
-  install -d -m 755 "$SNIPAPP"
-  cat > "$SNIPAPP/$1.conf" <<CONF
-# Managed by litePanel (Ruby apps).
-proxy_pass http://127.0.0.1:$2;
-proxy_http_version 1.1;
-proxy_set_header Host \$host;
-proxy_set_header X-Real-IP \$remote_addr;
-proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-proxy_set_header X-Forwarded-Proto \$scheme;
-proxy_set_header Upgrade \$http_upgrade;
-proxy_set_header Connection "upgrade";
-proxy_read_timeout 300s;
-CONF
+write_starter() { # user dir
+as_user "$1" tee "$2/Gemfile" >/dev/null <<'GEMS'
+# A starter app from litePanel. Add your gems here, then use Install and build.
+source "https://rubygems.org"
+gem "rack"
+gem "puma"
+GEMS
+as_user "$1" tee "$2/config.ru" >/dev/null <<'RB'
+# A starter app from litePanel. Replace it with your own (Rack, Sinatra, Rails...).
+run ->(env) {
+  [200, { "content-type" => "text/html; charset=utf-8" },
+   ["<!doctype html><title>It works</title><h1>Your Ruby app is running</h1><p>Edit config.ru, then restart the app from litePanel.</p>"]]
 }
-
-free_port() {
-  local p used
-  used=$(all_app_files | xargs -r cat 2>/dev/null | sed -n 's/^port=//p')
-  for p in $(seq 20000 29999); do
-    case " $(echo $used) " in *" $p "*) continue ;; esac
-    ss -ltnH "sport = :$p" 2>/dev/null | grep -q . && continue
-    echo "$p"; return 0
-  done
-  return 1
+RB
 }
-
-as_user() { runuser -u "$1" -- env HOME="/home/$1" "${@:2}"; }
-
-# Installs the app's gems as the account (bundle install).
-install_deps() { # user name
-  local u=$1 f="$APPS/$1/$2" dir runtime p
-  dir="/home/$u/$(get "$f" folder)"; runtime=$(get "$f" runtime); p=$(app_path "$runtime" "$dir")
-  # Gems go to vendor/bundle in the app's folder; .bundle/config keeps that for bundle exec.
-  [ -f "$dir/Gemfile" ] && ( cd "$dir" && as_user "$u" PATH="$p" SSL_CERT_FILE="$(ca_file)" bundle config set --local path vendor/bundle >/dev/null \
-    && as_user "$u" PATH="$p" SSL_CERT_FILE="$(ca_file)" bundle install --quiet 2>&1 | tail -5 )
-  return 0
-}
-
-apps_of() { local f; for f in "$APPS/$1"/*; do [ -f "$f" ] && basename "$f"; done; return 0; }
-
-remove_app() { # user name
-  local u=$1 n=$2 f="$APPS/$1/$2" d
-  d=$(get "$f" domain)
-  systemctl disable --now "$(unit "$u" "$n")" >/dev/null 2>&1 || true
-  rm -f "/etc/systemd/system/$(unit "$u" "$n").service" "${RUN:?}/${u:?}-${n:?}.sh" "${f:?}"
-  systemctl daemon-reload
-  if [ -n "$d" ]; then rm -f "${SNIPAPP:?}/${d:?}.conf"; nginx_render "$d" || true; fi
-  sync_path "$u"
-}
-
-# Takes over the apps of this language that the old combined addon (runtimes) ran: their records move
-# here; the systemd units, ports and nginx files stay as they are, so nothing stops.
-adopt_old_apps() {
-  local old=/var/lib/litepanel-addons/data/runtimes/apps f u n
-  [ -d "$old" ] || return 0
-  for f in "$old"/*/*; do
-    [ -f "$f" ] || continue
-    case "$(get "$f" runtime)" in Ruby*) ;; *) continue ;; esac
-    u=$(basename "$(dirname "$f")"); n=$(basename "$f")
-    install -d -m 700 "$APPS/$u"
-    [ -e "$APPS/$u/$n" ] || mv -- "$f" "$APPS/$u/$n"
-    # Rewrites the unit so it carries this addon's note; the app is not restarted.
-    if [ -f "/etc/systemd/system/$(unit "$u" "$n").service" ]; then write_unit "$u" "$n" || true; fi
-  done
-  return 0
-}
-
-# Tells the Account tools addon (when installed) to refresh the accounts' PATH: one account, or all.
-sync_path() { [ -x /usr/local/lib/litepanel/account-path ] && /usr/local/lib/litepanel/account-path sync "$@" >/dev/null 2>&1 || true; }
+default_command() { echo 'bundle exec puma -b tcp://127.0.0.1:$PORT'; }
+# Built gems are tied to one Ruby.
+reset_packages() { as_user "$1" rm -rf -- "${2:?}/vendor/bundle"; }
