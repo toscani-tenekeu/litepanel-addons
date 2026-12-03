@@ -717,8 +717,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "e2741fcaecbf692dcc2d886cb3185ee82130d4223f7fdcd9a86721ed9cea1bf6",
-      "size": 15641,
+      "sha256": "efa68375eecb275b1fc970ab11fd70c968054084ce1fcff9b4b3ce9260ab5526",
+      "size": 15738,
       "translations": {
         "fr": {
           "Accepts push notifications (webhooks) from GitHub, GitLab and Gitea at the panel's address, each repository with its own secret address and signature": "Accepte les notifications de push (webhooks) de GitHub, GitLab et Gitea à l'adresse du panneau, chaque dépôt avec sa propre adresse secrète et sa signature",
@@ -731,8 +731,8 @@
           "When a project's composer.json asks for a PHP version (require.php) that its website does not run, switches that website to the lowest installed PHP version that meets it, through the PHP addon, and runs Composer with it; the deploy fails when none is installed": "Quand le composer.json d'un projet demande une version de PHP (require.php) que son site n'utilise pas, passe ce site à la plus basse version de PHP installée qui convient, via l'addon PHP, et lance Composer avec elle ; le déploiement échoue si aucune n'est installée"
         }
       },
-      "url": "dist/git-1.4.1.tar.gz",
-      "version": "1.4.1"
+      "url": "dist/git-1.4.2.tar.gz",
+      "version": "1.4.2"
     },
     {
       "author": "litePanel",
@@ -1033,6 +1033,7 @@
         "Adds the PostgreSQL, SQLite, BCMath and Redis extensions to every installed PHP version (Redis on AlmaLinux and Rocky only when EPEL or Remi offers it)",
         "Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version",
         "Tells the Account tools addon (when installed) when an account's PHP version changes, so the Terminal and SSH use it",
+        "Runs each background worker an account sets up (a Laravel queue, schedule:work...) as a systemd service (lp-phpworker-<account>-<name>) under the account's own user and limits, with the PHP version it picks",
         "Adds one PHP-FPM pool per account, running as that account's Linux user",
         "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf",
         "Writes each account's PHP error log to /home/<user>/logs/php-error.log",
@@ -1042,8 +1043,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "78a0bb24049a28cb045464854cb5e4b9f1f8edbfe5b107e30685852be7977554",
-      "size": 11078,
+      "sha256": "131999d96d5caf1ceb2347f9949d23ceb527da41e850a6dbeee4821953c821b3",
+      "size": 15570,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
@@ -1051,14 +1052,15 @@
           "Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version": "Installe Composer et WP-CLI dans /usr/local/bin (vérifiés par les sommes de contrôle publiées par leurs projets), et les extensions en ligne de commande dont Composer a besoin (mbstring, iconv, zip, curl) pour chaque version de PHP installée",
           "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)": "Installe PHP-FPM et les extensions courantes (MySQL, cURL, GD, mbstring, XML, ZIP, intl)",
           "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested.": "Fait tourner les sites PHP. Chaque compte a son propre pool PHP-FPM, qui ne démarre que lorsqu'une page est demandée.",
+          "Runs each background worker an account sets up (a Laravel queue, schedule:work...) as a systemd service (lp-phpworker-<account>-<name>) under the account's own user and limits, with the PHP version it picks": "Fait tourner chaque worker en arrière-plan d'un compte (file Laravel, schedule:work...) comme service systemd (lp-phpworker-<compte>-<nom>), sous l'utilisateur et les limites du compte, avec la version de PHP choisie",
           "Tells the Account tools addon (when installed) when an account's PHP version changes, so the Terminal and SSH use it": "Prévient l'addon Outils de compte (s'il est installé) quand la version de PHP d'un compte change, pour que le Terminal et SSH l'utilisent",
           "Web": "Web",
           "Writes each account's PHP error log to /home/<user>/logs/php-error.log": "Écrit le journal d'erreurs PHP de chaque compte dans /home/<utilisateur>/logs/php-error.log",
           "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf": "Écrit des extraits nginx dans /etc/nginx/litepanel/php et les réglages par site dans /etc/nginx/conf.d/litepanel-php-ini.conf"
         }
       },
-      "url": "dist/php-1.4.0.tar.gz",
-      "version": "1.4.0"
+      "url": "dist/php-1.5.0.tar.gz",
+      "version": "1.5.0"
     },
     {
       "author": "litePanel",
@@ -1603,6 +1605,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796264660,
+  "generated": 1796279914,
   "version": 1
 }
