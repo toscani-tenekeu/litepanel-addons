@@ -1,6 +1,7 @@
 #!/bin/bash
 # Bandwidth limit of the accounts' packages (nginx addon).
 #   bandwidth.sh check          block accounts over their limit, lift the ones that no longer are (timer, every 10 minutes)
+#   bandwidth.sh block <user>   block one account now (the core's account.bandwidth_exceeded event)
 #   bandwidth.sh lift <user|all> lift by hand until the month ends
 #   bandwidth.sh list           who is blocked
 # Reads the panel's own traffic records (read-only), so a monthly reset, a package change and a raised
@@ -19,7 +20,8 @@ allowed() { # user
   [ "$(cat "$LIFTED/$1" 2>/dev/null)" = "$month" ]
 }
 
-# Accounts whose traffic this month reached their package's limit (0 = unlimited).
+# Accounts whose traffic this month reached their package's limit (0 = unlimited): the same rule as
+# the core's account.bandwidth_exceeded event, so this check never lifts a block the event put.
 over_accounts() {
   [ -r "$DB" ] || return 0
   command -v sqlite3 >/dev/null || return 0
@@ -35,14 +37,29 @@ redraw() { # users...
   apply
 }
 
+# Marks one account blocked for this month; true when it was not blocked yet (it needs a redraw).
+block_user() { # user
+  valid_user "$1" || return 1
+  [ -e "$BW/off" ] && return 1
+  allowed "$1" && return 1
+  [ -e "$BWBLOCK/$1" ] && return 1
+  echo "$month" > "$BWBLOCK/$1"
+}
+
+# The core's event: block at once, without waiting for the timer.
+block() { # user
+  valid_user "${1:-}" || { echo "Give an account name." >&2; return 1; }
+  if block_user "$1"; then redraw "$1"; echo "Blocked: $1 (bandwidth limit reached for $month)."
+  elif [ -e "$BWBLOCK/$1" ]; then echo "$1 is already blocked."
+  else echo "$1 is not blocked: blocking is off, or the account is let through this month."; fi
+}
+
 check() {
   local over u f changed=()
   over=$(over_accounts)
   [ -e "$BW/off" ] && over=''
   for u in $over; do
-    valid_user "$u" || continue
-    allowed "$u" && continue
-    [ -e "$BWBLOCK/$u" ] || { echo "$month" > "$BWBLOCK/$u"; changed+=("$u"); }
+    block_user "$u" && changed+=("$u")
   done
   for f in "$BWBLOCK"/*; do
     [ -e "$f" ] || continue
@@ -75,7 +92,8 @@ list() {
 
 case "${1:-}" in
   check) check ;;
+  block) block "${2:-}" ;;
   lift) lift "${2:-}" ;;
   list) list ;;
-  *) echo "usage: bandwidth.sh check | lift <user|all> | list" >&2; exit 2 ;;
+  *) echo "usage: bandwidth.sh check | block <user> | lift <user|all> | list" >&2; exit 2 ;;
 esac

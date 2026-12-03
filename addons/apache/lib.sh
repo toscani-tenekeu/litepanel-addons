@@ -66,9 +66,16 @@ site_names() { # domain
   echo "$names"
 }
 
+# The folder the website serves, as the nginx addon drew it (its Websites page can move it, for
+# example to public/public for Laravel); the default when nginx has not drawn it.
+site_root() { # user domain
+  local r; r=$(head -1 "$NGINX_DATA/roots/$2" 2>/dev/null | head -c 300 || true)
+  if [[ "$r" =~ ^/[A-Za-z0-9._/-]+$ ]] && [[ "$r" == "/home/$1/"* ]] && [[ "$r" != *..* ]]; then echo "$r"; else echo "/home/$1/sites/$2/public"; fi
+}
+
 write_vhost() { # domain user
   local d=$1 u=$2 names root sock p
-  names=$(site_names "$d"); root="/home/$u/sites/$d/public"; sock=$(fpm_socket "$u" "$d"); p=$(active_port)
+  names=$(site_names "$d"); root=$(site_root "$u" "$d"); sock=$(fpm_socket "$u" "$d"); p=$(active_port)
   install -d -m 755 "$SITES"
   cat > "$SITES/$d.conf.new" <<VH
 $MARK Changes here are overwritten.

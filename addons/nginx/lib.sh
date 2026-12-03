@@ -8,12 +8,16 @@ REG="$LP_DATA_DIR/sites"        # sites/<domain> holds "<user> <kind>"
 ALIASES="$LP_DATA_DIR/aliases"  # aliases/<domain>/<alias>
 SUSP="$LP_DATA_DIR/suspended"   # suspended/<user>
 BWBLOCK="$LP_DATA_DIR/bandwidth/blocked"  # blocked/<user>: the month the limit was reached (see bandwidth.sh)
+DOCROOT="$LP_DATA_DIR/docroot"  # docroot/<domain>: the folder the account picked on the Websites page (default: public)
+ROOTS="$LP_DATA_DIR/roots"      # roots/<domain>: the folder nginx serves, as drawn (Apache and LiteSpeed read it)
+SPA="$LP_DATA_DIR/spa"          # spa/<domain>: unknown paths get /index.html (single-page apps)
 
 web_user() { if [ "$LP_FAMILY" = rhel ]; then echo nginx; else echo www-data; fi; }
 
 ensure_dirs() {
   install -d -m 755 "$SNIP" "$SITES" "$SNIP/php" "$SNIP/ssl" "$SNIP/app" "$SNIP/extra" /var/log/nginx/litepanel "$ACME"
-  install -d -m 700 "$REG" "$ALIASES" "$SUSP"
+  install -d -m 700 "$REG" "$ALIASES" "$SUSP" "$DOCROOT" "$SPA"
+  install -d -m 755 "$ROOTS"
   write_logrotate
 }
 
@@ -83,6 +87,51 @@ php_snip() { # user domain
   echo "$1"
 }
 
+# ---- document root: a folder of the site (public, public/public for Laravel, public/dist...) or of the home
+# Turns a choice into the absolute folder nginx serves, or fails. Relative choices are inside the site
+# folder (/home/<user>/sites/<domain>/); "~/x" and "/home/<user>/x" are inside the home. The folder must
+# stay in the home once links are followed, and can't be the home itself, a hidden folder, mail, tmp or logs.
+resolve_root() { # user domain choice
+  local u=$1 d=$2 c=$3 home hr p r rel
+  home="/home/$u"
+  [[ "$c" =~ ^[A-Za-z0-9._/~-]{1,200}$ ]] || return 1
+  [[ "$c" == *..* ]] && return 1
+  case "$c" in
+    "~/"*) p="$home/${c#"~/"}" ;;
+    "$home/"*) p="$c" ;;
+    /*|*~*|-*) return 1 ;;
+    *) p="$home/sites/$d/$c" ;;
+  esac
+  hr=$(realpath -m -- "$home" 2>/dev/null) || return 1
+  r=$(realpath -m -- "$p" 2>/dev/null) || return 1
+  # Links are followed, so check the real folder again (its name goes into the nginx config).
+  [[ "$r" =~ ^/[A-Za-z0-9._/-]{1,300}$ ]] || return 1
+  case "$r" in "$hr"/?*) ;; *) return 1 ;; esac
+  rel="${r#"$hr"/}"
+  case "/$rel" in */.*) return 1 ;; esac
+  case "$rel" in mail|mail/*|tmp|tmp/*|logs|logs/*) return 1 ;; esac
+  # nginx gets the path as written (under /home/<user>, like PHP's open_basedir), cleaned of // and /.
+  realpath -ms -- "$p"
+}
+default_root() { echo "/home/$1/sites/$2/public"; }  # user domain
+# The folder a site serves: the account's choice while it is still valid, else the default.
+site_root() { # user domain
+  local c r
+  if [ -s "$DOCROOT/$2" ]; then
+    c=$(head -1 "$DOCROOT/$2" | head -c 200)
+    if r=$(resolve_root "$1" "$2" "$c"); then echo "$r"; return 0; fi
+  fi
+  default_root "$1" "$2"
+}
+# What the account sees: "public", "public/dist", "~/apps/shop/public".
+root_label() { # user domain
+  local c; c=$(head -1 "$DOCROOT/$2" 2>/dev/null | head -c 200 || true)
+  if [ -n "$c" ] && resolve_root "$1" "$2" "$c" >/dev/null; then
+    case "$c" in "/home/$1/"*) c="~/${c#"/home/$1/"}" ;; esac
+    echo "${c%/}"
+  else echo public; fi
+}
+
 render() { # domain
   local d=$1 user kind names root conf
   [ -f "$REG/$d" ] || return 0
@@ -98,8 +147,14 @@ render() { # domain
     case " $names " in *" www.$n "*) continue ;; esac
     [ -f "$REG/www.$n" ] || names="$names www.$n"
   done
-  root="/home/$user/sites/$d/public"
+  root=$(site_root "$user" "$d")
+  install -d -m 755 "$ROOTS"; echo "$root" > "$ROOTS/$d"
   conf="$SITES/$d.conf"
+  # Single-page apps (React, Vue...): an unknown path gets /index.html, so deep links work. Otherwise
+  # PHP sites send it to index.php (@lp_front), the front controller of WordPress, Laravel...
+  local front='location / { try_files $uri $uri/ @lp_front; }'
+  [ -e "$SPA/$d" ] && front='location / { try_files $uri $uri/ /index.html =404; }'
+
   local php; php=$(php_snip "$user" "$d")
   write_extra "$d" 2>/dev/null || true
   if [ -e "$SUSP/$user" ]; then
@@ -169,7 +224,7 @@ server {
     include $SNIP/php/$php[.]conf;
     location ~ \.php$ { return 403; }
     location ~ /\.(?!well-known) { deny all; }
-    location / { try_files \$uri \$uri/ @lp_front; }
+    $front
     location @lp_front {
         include $SNIP/php/$php-front[.]conf;
         return 404;
@@ -179,6 +234,9 @@ CONF
   fi
   mv -f "$conf.new" "$conf"
 }
+
+# Forgets a site's document root and single-page setting (the domain is gone).
+forget_root() { rm -f -- "${DOCROOT:?}/${1:?}" "${SPA:?}/${1:?}" "${ROOTS:?}/${1:?}"; }
 
 sites_of() { # user
   local f
