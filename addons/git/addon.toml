@@ -1,7 +1,7 @@
 id = "git"
 name = "Git deploy"
-version = "1.1.0"
-description = "Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key."
+version = "1.2.0"
+description = "Accounts put a Git repository on one of their domains or in an app folder, update it with one click or every 10 minutes, and run deploy steps after each pull (Composer, npm, pip...). Apps running from the folder restart. Private repositories work with a deploy key."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/git"
 category = "Web"
@@ -15,6 +15,7 @@ permissions = [
   "Installs git",
   "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories",
   "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account",
+  "Runs the deploy steps as the account, in a systemd unit of its own, then restarts the account's apps that run from the folder",
 ]
 
 [scripts]
@@ -29,7 +30,7 @@ id = "repos"
 label = "Git"
 logo = "git"
 icon = "download"
-description = "Put a Git repository on one of your domains. For a private repository, add the deploy key (Deploy key button) to it first, with read access, and use its SSH address (git@...)."
+description = "Put a Git repository on one of your domains, or in a folder for a Node.js, Python or Ruby app. After each pull, the deploy steps run and the apps of that folder restart. For a private repository, add the deploy key (Deploy key button) to it first, with read access, and use its SSH address (git@...)."
 list = "pages/list.sh"
 create = "pages/create.sh"
 create_label = "Add a repository"
@@ -39,7 +40,9 @@ columns = [
   { key = "domain", label = "Domain" },
   { key = "url", label = "Repository", copy = true },
   { key = "branch", label = "Branch" },
+  { key = "folder", label = "Folder" },
   { key = "commit", label = "Last commit" },
+  { key = "deploy", label = "Last deploy" },
   { key = "auto", label = "Updates" },
 ]
 
@@ -65,6 +68,21 @@ default = "main"
 max_length = 100
 
 [[resources.fields]]
+key = "folder"
+label = "Folder"
+type = "text"
+max_length = 200
+help = "In your home. Leave empty for the website folder (sites/<domain>/public). For an app, use its folder, like apps/myapp. A folder that is already a clone of this repository is kept as it is."
+
+[[resources.fields]]
+key = "deploy"
+label = "After each pull"
+type = "textarea"
+max_length = 5000
+placeholder = "composer install --no-dev\nphp artisan migrate --force"
+help = "Commands run in the folder as your account after each update, one per line; the first that fails stops the deploy. Leave empty to guess them from the repository (Laravel, Composer, npm, pip, Bundler); - for none."
+
+[[resources.fields]]
 key = "auto"
 label = "Update every 10 minutes"
 type = "bool"
@@ -74,6 +92,38 @@ default = false
 id = "pull"
 label = "Pull now"
 script = "pages/pull.sh"
+when = "deploying=no"
+confirm = "Pull the last commit, run the deploy steps, then restart the apps of this folder?"
+
+[[resources.row_actions]]
+id = "logs"
+label = "Deploy log"
+script = "pages/logs.sh"
+
+[[resources.row_actions]]
+id = "edit"
+label = "Edit"
+script = "pages/edit.sh"
+
+[[resources.row_actions.fields]]
+key = "branch"
+label = "Branch"
+type = "text"
+max_length = 100
+help = "Empty keeps the current branch."
+
+[[resources.row_actions.fields]]
+key = "deploy"
+label = "After each pull"
+type = "textarea"
+max_length = 5000
+help = "Empty keeps the current steps (Deploy log shows them); - removes them. Otherwise these lines replace them."
+
+[[resources.row_actions.fields]]
+key = "detect"
+label = "Guess the steps again from the repository"
+type = "bool"
+default = false
 
 [[resources.row_actions]]
 id = "key"
@@ -100,11 +150,9 @@ confirm = "The site will update only when you press Pull now."
 "The site will pull new commits by itself every 10 minutes." = "Le site récupérera les nouveaux commits tout seul toutes les 10 minutes."
 "The site will update only when you press Pull now." = "Le site ne se mettra à jour que quand vous appuyez sur Récupérer."
 "Git deploy" = "Déploiement Git"
-"Accounts put a Git repository on one of their domains, update it with one click, or let it update itself every 10 minutes. Private repositories work with a deploy key." = "Les comptes mettent un dépôt Git sur l'un de leurs domaines, le mettent à jour en un clic, ou le laissent se mettre à jour toutes les 10 minutes. Les dépôts privés fonctionnent avec une clé de déploiement."
 "Installs git" = "Installe git"
 "Gives each account a deploy key (~/.ssh/litepanel_deploy) to read private repositories" = "Donne à chaque compte une clé de déploiement (~/.ssh/litepanel_deploy) pour lire les dépôts privés"
 "Runs a timer every 10 minutes that pulls the repositories set to update themselves, as their account" = "Lance toutes les 10 minutes une mise à jour des dépôts qui le demandent, avec leur compte"
-"Put a Git repository on one of your domains. For a private repository, add the deploy key (Deploy key button) to it first, with read access, and use its SSH address (git@...)." = "Mettez un dépôt Git sur l'un de vos domaines. Pour un dépôt privé, ajoutez-y d'abord la clé de déploiement (bouton Clé de déploiement), en lecture, et utilisez son adresse SSH (git@...)."
 "Add a repository" = "Ajouter un dépôt"
 "Stop deploying this repository? Its files stay in the folder." = "Arrêter de déployer ce dépôt ? Ses fichiers restent dans le dossier."
 "Domain" = "Domaine"
@@ -120,3 +168,37 @@ confirm = "The site will update only when you press Pull now."
 "Auto update on/off" = "Mise à jour auto oui/non"
 "Every 10 minutes" = "Toutes les 10 minutes"
 "By hand" = "À la main"
+"Accounts put a Git repository on one of their domains or in an app folder, update it with one click or every 10 minutes, and run deploy steps after each pull (Composer, npm, pip...). Apps running from the folder restart. Private repositories work with a deploy key." = "Les comptes mettent un dépôt Git sur l'un de leurs domaines ou dans le dossier d'une application, le mettent à jour en un clic ou toutes les 10 minutes, et lancent des étapes de déploiement après chaque mise à jour (Composer, npm, pip...). Les applications de ce dossier redémarrent. Les dépôts privés fonctionnent avec une clé de déploiement."
+"Runs the deploy steps as the account, in a systemd unit of its own, then restarts the account's apps that run from the folder" = "Lance les étapes de déploiement avec le compte, dans une unité systemd à part, puis redémarre les applications du compte qui tournent depuis ce dossier"
+"Put a Git repository on one of your domains, or in a folder for a Node.js, Python or Ruby app. After each pull, the deploy steps run and the apps of that folder restart. For a private repository, add the deploy key (Deploy key button) to it first, with read access, and use its SSH address (git@...)." = "Mettez un dépôt Git sur l'un de vos domaines, ou dans le dossier d'une application Node.js, Python ou Ruby. Après chaque mise à jour, les étapes de déploiement sont lancées et les applications de ce dossier redémarrent. Pour un dépôt privé, ajoutez-y d'abord la clé de déploiement (bouton Clé de déploiement), en lecture, et utilisez son adresse SSH (git@...)."
+"Folder" = "Dossier"
+"Last deploy" = "Dernier déploiement"
+"In your home. Leave empty for the website folder (sites/<domain>/public). For an app, use its folder, like apps/myapp. A folder that is already a clone of this repository is kept as it is." = "Dans votre dossier personnel. Laissez vide pour le dossier du site (sites/<domaine>/public). Pour une application, utilisez son dossier, comme apps/monapp. Un dossier qui est déjà un clone de ce dépôt est gardé tel quel."
+"After each pull" = "Après chaque mise à jour"
+"Commands run in the folder as your account after each update, one per line; the first that fails stops the deploy. Leave empty to guess them from the repository (Laravel, Composer, npm, pip, Bundler); - for none." = "Commandes lancées dans le dossier avec votre compte après chaque mise à jour, une par ligne ; la première qui échoue arrête le déploiement. Laissez vide pour les deviner depuis le dépôt (Laravel, Composer, npm, pip, Bundler) ; - pour aucune."
+"Pull the last commit, run the deploy steps, then restart the apps of this folder?" = "Récupérer le dernier commit, lancer les étapes de déploiement, puis redémarrer les applications de ce dossier ?"
+"Deploy log" = "Journal de déploiement"
+"Edit" = "Modifier"
+"Empty keeps the current branch." = "Vide garde la branche actuelle."
+"Empty keeps the current steps (Deploy log shows them); - removes them. Otherwise these lines replace them." = "Vide garde les étapes actuelles (le journal de déploiement les montre) ; - les supprime. Sinon ces lignes les remplacent."
+"Guess the steps again from the repository" = "Deviner de nouveau les étapes depuis le dépôt"
+"OK" = "OK"
+"Failed" = "Échec"
+"Running" = "En cours"
+"{0} ({1}) is in {2} for {3}." = "{0} ({1}) est dans {2} pour {3}."
+"Last commit: {0}" = "Dernier commit : {0}"
+"After each pull:" = "Après chaque mise à jour :"
+"(nothing)" = "(rien)"
+"Last deploy:" = "Dernier déploiement :"
+"No deploy yet." = "Pas encore de déploiement."
+"Updated {0} to: {1}" = "{0} mis à jour vers : {1}"
+"Restarted: {0}" = "Redémarrées : {0}"
+"The update of {0} failed. Deploy log shows why." = "La mise à jour de {0} a échoué. Le journal de déploiement montre pourquoi."
+"Still updating {0}; the list shows when it is done. Deploy log shows the progress." = "Mise à jour de {0} en cours ; la liste indique quand c'est fini. Le journal de déploiement montre l'avancement."
+"An update of {0} is already running." = "Une mise à jour de {0} est déjà en cours."
+"Saved. Pull now runs the update with these settings." = "Enregistré. Mettre à jour lance la mise à jour avec ces réglages."
+"Use a folder inside your home, like apps/myapp." = "Utilisez un dossier dans votre dossier personnel, comme apps/monapp."
+"Another repository already uses the folder {0}." = "Un autre dépôt utilise déjà le dossier {0}."
+"Could not create the folder {0}." = "Impossible de créer le dossier {0}."
+"The folder {0} is already a clone of another repository ({1})." = "Le dossier {0} est déjà un clone d'un autre dépôt ({1})."
+"The folder {0} isn't empty. Move or delete its files first." = "Le dossier {0} n'est pas vide. Déplacez ou supprimez d'abord ses fichiers."

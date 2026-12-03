@@ -1,6 +1,6 @@
 id = "ruby"
 name = "Ruby apps"
-version = "1.0.1"
+version = "1.1.0"
 description = "Accounts run their own Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ruby"
@@ -62,6 +62,7 @@ columns = [
   { key = "folder", label = "Folder" },
   { key = "command", label = "Start command" },
   { key = "status", label = "Status" },
+  { key = "build", label = "Last build" },
 ]
 
 [[resources.fields]]
@@ -76,7 +77,12 @@ help = "Lowercase letters, digits and -."
 key = "domain"
 label = "Domain"
 type = "domain"
-required = true
+
+[[resources.fields]]
+key = "worker"
+label = "Background worker, no website"
+type = "bool"
+default = false
 
 [[resources.fields]]
 key = "runtime"
@@ -92,19 +98,72 @@ key = "folder"
 label = "Folder"
 type = "text"
 max_length = 200
-help = "In your home, for example apps/myapp. Leave empty for apps/<name>."
+help = "In your home, for example apps/myapp. Leave empty for apps/<name>. A folder from Git deploy works too."
 
 [[resources.fields]]
 key = "command"
 label = "Start command"
 type = "text"
 max_length = 300
-help = "Leave empty for \"bundle exec puma\" when the folder has a config.ru, else \"ruby app.rb\"."
+help = "Leave empty to guess it: Rails (rails server), a config.ru (puma), else ruby app.rb. Listen on 127.0.0.1:$PORT."
+
+[[resources.fields]]
+key = "build"
+label = "Build command"
+type = "text"
+max_length = 500
+help = "Run after bundle install, for example bundle exec rails assets:precompile."
+
+[[resources.fields]]
+key = "env"
+label = "Environment variables"
+type = "textarea"
+max_length = 20000
+placeholder = "SECRET_KEY=...\nDEBUG=false"
+help = "One KEY=VALUE per line, for example DATABASE_URL=... or SECRET_KEY=... The app gets them, and so do its install and build. Only your account can read them."
 
 [[resources.row_actions]]
 id = "logs"
 label = "Logs"
 script = "pages/logs.sh"
+
+[[resources.row_actions]]
+id = "info"
+label = "Details"
+script = "pages/info.sh"
+
+[[resources.row_actions]]
+id = "edit"
+label = "Edit"
+script = "pages/edit.sh"
+
+[[resources.row_actions.fields]]
+key = "folder"
+label = "Folder"
+type = "text"
+max_length = 200
+help = "Empty keeps the current value. Details shows the current values."
+
+[[resources.row_actions.fields]]
+key = "command"
+label = "Start command"
+type = "text"
+max_length = 300
+help = "Empty keeps the current value."
+
+[[resources.row_actions.fields]]
+key = "build"
+label = "Build command"
+type = "text"
+max_length = 500
+help = "Empty keeps the current value; - removes it. A new build command runs at once."
+
+[[resources.row_actions.fields]]
+key = "env"
+label = "Environment variables"
+type = "textarea"
+max_length = 20000
+help = "Empty keeps the current variables; - alone removes them all. Otherwise this list replaces them."
 
 [[resources.row_actions]]
 id = "restart"
@@ -126,15 +185,17 @@ when = "running=no"
 
 [[resources.row_actions]]
 id = "deps"
-label = "Install dependencies"
+label = "Install and build"
 script = "pages/deps.sh"
-confirm = "Run bundle install in the app's folder (gems go to vendor/bundle), then restart it?"
+when = "building=no"
+confirm = "Run bundle install and the build command in the app's folder, then restart it?"
 
 [[resources.row_actions]]
 id = "version"
 label = "Change version"
 script = "pages/version.sh"
-confirm = "The app stops, its gems are installed again for the new version, then it starts."
+when = "building=no"
+confirm = "The app stops, its packages are installed again for the new version, then it starts."
 
 [[resources.row_actions.fields]]
 key = "version"
@@ -162,14 +223,10 @@ default = "Ruby (system)"
 "Name" = "Nom"
 "Lowercase letters, digits and -." = "Lettres minuscules, chiffres et -."
 "The server offers some of these; the others are refused with the list of what is offered." = "Le serveur en propose certaines ; les autres sont refusées avec la liste de celles proposées."
-"In your home, for example apps/myapp. Leave empty for apps/<name>." = "Dans votre dossier personnel, par exemple apps/monapp. Laissez vide pour apps/<nom>."
-"Leave empty for \"bundle exec puma\" when the folder has a config.ru, else \"ruby app.rb\"." = "Laissez vide pour « bundle exec puma » quand le dossier a un config.ru, sinon « ruby app.rb »."
 "Logs" = "Journaux"
 "Restart" = "Redémarrer"
 "Stop" = "Arrêter"
 "Start" = "Démarrer"
-"Install dependencies" = "Installer les dépendances"
-"Run bundle install in the app's folder (gems go to vendor/bundle), then restart it?" = "Lancer bundle install dans le dossier de l'app (les gems vont dans vendor/bundle), puis la redémarrer ?"
 "Change version" = "Changer de version"
 "The app stops, its gems are installed again for the new version, then it starts." = "L'app s'arrête, ses gems sont réinstallées pour la nouvelle version, puis elle redémarre."
 "Running" = "En marche"
@@ -203,3 +260,46 @@ default = "Ruby (system)"
 "Installs Ruby with Bundler and a C compiler from the system packages, and other Ruby versions (prebuilt rv-ruby releases, checked against their SHA-256) in /opt/litepanel/ruby" = "Installe Ruby avec Bundler et un compilateur C depuis les paquets du système, et d'autres versions de Ruby (versions précompilées rv-ruby, vérifiées par leur SHA-256) dans /opt/litepanel/ruby"
 "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits" = "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
 "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)" = "Dirige le domaine de l'application vers elle dans nginx (les fichiers du site ne sont plus servis tant que l'application est là)"
+"Last build" = "Dernière construction"
+"Background worker, no website" = "Tâche de fond, sans site web"
+"Background worker" = "Tâche de fond"
+"In your home, for example apps/myapp. Leave empty for apps/<name>. A folder from Git deploy works too." = "Dans votre dossier personnel, par exemple apps/monapp. Laissez vide pour apps/<nom>. Un dossier de Déploiement Git convient aussi."
+"Leave empty to guess it: Rails (rails server), a config.ru (puma), else ruby app.rb. Listen on 127.0.0.1:$PORT." = "Laissez vide pour la deviner : Rails (rails server), un config.ru (puma), sinon ruby app.rb. Écoutez sur 127.0.0.1:$PORT."
+"Build command" = "Commande de construction"
+"Run after bundle install, for example bundle exec rails assets:precompile." = "Lancée après bundle install, par exemple bundle exec rails assets:precompile."
+"Environment variables" = "Variables d'environnement"
+"One KEY=VALUE per line, for example DATABASE_URL=... or SECRET_KEY=... The app gets them, and so do its install and build. Only your account can read them." = "Une ligne CLÉ=VALEUR par variable, par exemple DATABASE_URL=... ou SECRET_KEY=... L'application les reçoit, ainsi que son installation et sa construction. Seul votre compte peut les lire."
+"Details" = "Détails"
+"Edit" = "Modifier"
+"Empty keeps the current value. Details shows the current values." = "Vide garde la valeur actuelle. Détails montre les valeurs actuelles."
+"Empty keeps the current value." = "Vide garde la valeur actuelle."
+"Empty keeps the current value; - removes it. A new build command runs at once." = "Vide garde la valeur actuelle ; - la supprime. Une nouvelle commande de construction est lancée tout de suite."
+"Empty keeps the current value; - removes it." = "Vide garde la valeur actuelle ; - la supprime."
+"Empty keeps the current variables; - alone removes them all. Otherwise this list replaces them." = "Vide garde les variables actuelles ; - seul les supprime toutes. Sinon cette liste les remplace."
+"Install and build" = "Installer et construire"
+"Run bundle install and the build command in the app's folder, then restart it?" = "Lancer bundle install et la commande de construction dans le dossier de l'application, puis la redémarrer ?"
+"OK" = "OK"
+"App {0} is set up as a background worker with {1} (folder {2})." = "L'application {0} est installée comme tâche de fond avec {1} (dossier {2})."
+"Start command: {0}" = "Commande de démarrage : {0}"
+"Build command: {0}" = "Commande de construction : {0}"
+"Installed and built; {0} is running." = "Installée et construite ; {0} tourne."
+"Installed and built, but {0} did not start. Open Logs to see why." = "Installée et construite, mais {0} n'a pas démarré. Ouvrez les journaux pour voir pourquoi."
+"Installed and built; {0} is stopped. Start runs it." = "Installée et construite ; {0} est arrêtée. Démarrer la lance."
+"The install or build failed; {0} was not restarted. Open Logs to see why." = "L'installation ou la construction a échoué ; {0} n'a pas été redémarrée. Ouvrez les journaux pour voir pourquoi."
+"Still installing and building; the list shows when it is done. Logs shows the progress." = "Installation et construction en cours ; la liste indique quand c'est fini. Les journaux montrent l'avancement."
+"A build of {0} is already running." = "Une construction de {0} est déjà en cours."
+"Saved the changes to {0}." = "Modifications de {0} enregistrées."
+"The folder {0} does not exist." = "Le dossier {0} n'existe pas."
+"{0} now runs on {1}. Its packages are installed again." = "{0} tourne maintenant avec {1}. Ses paquets sont réinstallés."
+"Use a folder inside the app's folder for static files, like staticfiles." = "Utilisez un dossier dans celui de l'application pour les fichiers statiques, comme staticfiles."
+"Write one KEY=VALUE per line (letters, digits and _ in the key): {0}" = "Écrivez une CLÉ=VALEUR par ligne (lettres, chiffres et _ dans la clé) : {0}"
+"{0} is set by the panel; use another name." = "{0} est défini par le panneau ; utilisez un autre nom."
+"Last install and build:" = "Dernière installation et construction :"
+"App output:" = "Sortie de l'application :"
+"Domain: {0}" = "Domaine : {0}"
+"Domain: none (background worker)" = "Domaine : aucun (tâche de fond)"
+"Folder: {0}" = "Dossier : {0}"
+"Static folder: {0}" = "Dossier statique : {0}"
+"Port: {0}" = "Port : {0}"
+"Environment variables:" = "Variables d'environnement :"
+"The app stops, its packages are installed again for the new version, then it starts." = "L'app s'arrête, ses paquets sont réinstallés pour la nouvelle version, puis elle redémarre."

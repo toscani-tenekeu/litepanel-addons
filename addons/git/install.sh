@@ -1,7 +1,8 @@
 #!/bin/bash
 . "$LP_ADDON_DIR/lib.sh"
 if [ "$LP_FAMILY" = rhel ]; then dnf install -y -q git-core openssh-clients; else apt-get install -y -qq git openssh-client >/dev/null; fi
-install -d -m 700 "$REG"
+install -d -m 700 "$REG" "$DEPLOY" "$LOGS"
+install -d -m 711 /var/lib/litepanel-git "$STEPS"
 cat > /etc/systemd/system/litepanel-git-pull.service <<UNIT
 [Unit]
 Description=litePanel: update the Git repositories set to update themselves

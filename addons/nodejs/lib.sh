@@ -1,14 +1,9 @@
 # Shared by the Node.js app scripts.
 set -euo pipefail
 cd /
-APPS="$LP_DATA_DIR/apps"        # apps/<user>/<name>: key=value lines
-RUN=/var/lib/litepanel-apps/run  # <user>-<name>.sh: the start script, readable by that account only
-SNIPAPP=/etc/nginx/litepanel/app
-NGINX_DIR=/var/lib/litepanel-addons/installed/nginx
-NGINX_DATA=/var/lib/litepanel-addons/data/nginx
-# Each app addon keeps its own list; ports and domains are unique across all of them.
-ALL_APPS="/var/lib/litepanel-addons/data/nodejs/apps /var/lib/litepanel-addons/data/python/apps /var/lib/litepanel-addons/data/ruby/apps /var/lib/litepanel-addons/data/runtimes/apps"
-all_app_files() { local d f; for d in $ALL_APPS; do for f in "$d"/*/*; do [ -f "$f" ] && echo "$f"; done; done; return 0; }
+LANG_TITLE="Node.js apps"
+RT_PREFIX="Node.js"
+. "$LP_ADDON_DIR/apps.sh"
 NODE_ROOT=/opt/litepanel/node
 
 node_versions() { local v="${LP_SETTING_NODE_VERSIONS:-24 26 22}"; echo "$v" | tr -cs '0-9' ' '; }
@@ -47,114 +42,58 @@ install_node() { # major
   sync_path
 }
 
-unit() { echo "lp-app-$1-$2"; }  # user name
-get() { sed -n "s/^$2=//p" "$1" | head -1; }  # file key
+list_runtime() { if [ "$1" = "Node.js" ]; then echo "Node.js $(default_node)"; else echo "$1"; fi; }
+unit_env() { echo "Environment=NODE_ENV=production"; }
+# Installs run without NODE_ENV=production: a build needs the development packages.
+unit_env_args() { :; }
 
-# Asks the nginx addon to redraw one site (it serves the app when $SNIPAPP/<domain>.conf exists).
-nginx_render() {
-  ( export LP_ADDON_DIR="$NGINX_DIR" LP_DATA_DIR="$NGINX_DATA"
-    . "$NGINX_DIR/lib.sh"
-    render "$1"
-    apply )
+# Shell lines that install the app's packages (run as the account in its folder).
+deps_steps() { # user name
+  local dir; dir="/home/$1/$(get "$APPS/$1/$2" folder)"
+  [ -f "$dir/package.json" ] || return 0
+  if [ -f "$dir/package-lock.json" ]; then echo "npm ci --no-audit --no-fund"; else echo "npm install --no-audit --no-fund"; fi
 }
 
-write_unit() { # user name
-  local u=$1 n=$2 f="$APPS/$1/$2" uid folder port runtime extra=""
-  uid=$(id -u "$u"); folder=$(get "$f" folder); port=$(get "$f" port); runtime=$(get "$f" runtime)
-  install -d -m 711 /var/lib/litepanel-apps "$RUN"
-  { echo '#!/bin/bash'; echo "# Managed by litePanel: starts $u/$n."; printf 'exec bash -c %q\n' "$(get "$f" command)"; } > "$RUN/$u-$n.sh"
-  chown "root:$u" "$RUN/$u-$n.sh"; chmod 750 "$RUN/$u-$n.sh"
-  cat > "/etc/systemd/system/$(unit "$u" "$n").service" <<UNIT
-# Managed by litePanel (Node.js apps).
-[Unit]
-Description=litePanel app $u/$n
-After=network.target
-
-[Service]
-User=$u
-Group=$u
-Slice=user-$uid.slice
-WorkingDirectory=/home/$u/$folder
-Environment=PORT=$port HOST=127.0.0.1 NODE_ENV=production HOME=/home/$u PATH=$(app_path "$runtime" "/home/$u/$folder")
-$extra
-ExecStart=$RUN/$u-$n.sh
-Restart=on-failure
-RestartSec=3
-NoNewPrivileges=yes
-PrivateTmp=yes
-ProtectSystem=full
-
-[Install]
-WantedBy=multi-user.target
-UNIT
-  systemctl daemon-reload
+# Next.js: build + npm start; a "build" script: npm run build; start: the "start" script, else main/server.js/app.js/index.js.
+detect_app() { # user (in the app folder)
+  as_user "$1" python3 -I -c '
+import json, os
+start = build = ""
+try:
+    pkg = json.load(open("package.json"))
+except Exception:
+    pkg = None
+if isinstance(pkg, dict):
+    scripts = pkg.get("scripts") or {}
+    deps = dict(pkg.get("devDependencies") or {}, **(pkg.get("dependencies") or {}))
+    if "build" in scripts:
+        build = "npm run build"
+    if "start" in scripts:
+        start = "npm start"
+    elif "next" in deps:
+        start = "npx next start"
+    else:
+        for m in [pkg.get("main") or "", "server.js", "app.js", "index.js"]:
+            if m and os.path.isfile(m):
+                start = "node " + m
+                break
+print(start + "\x1f" + build + "\x1f")
+' 2>/dev/null
 }
 
-write_proxy() { # domain port
-  install -d -m 755 "$SNIPAPP"
-  cat > "$SNIPAPP/$1.conf" <<CONF
-# Managed by litePanel (Node.js apps).
-proxy_pass http://127.0.0.1:$2;
-proxy_http_version 1.1;
-proxy_set_header Host \$host;
-proxy_set_header X-Real-IP \$remote_addr;
-proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-proxy_set_header X-Forwarded-Proto \$scheme;
-proxy_set_header Upgrade \$http_upgrade;
-proxy_set_header Connection "upgrade";
-proxy_read_timeout 300s;
-CONF
+write_starter() { # user dir
+as_user "$1" tee "$2/package.json" >/dev/null <<'JSON'
+{ "name": "app", "private": true, "scripts": { "start": "node server.js" } }
+JSON
+as_user "$1" tee "$2/server.js" >/dev/null <<'JS'
+// A starter app from litePanel. Replace it with your own; listen on the PORT variable.
+const http = require('http')
+http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
+  res.end('<!doctype html><title>It works</title><h1>Your Node.js app is running</h1><p>Edit server.js, then restart the app from litePanel.</p>')
+}).listen(process.env.PORT, '127.0.0.1')
+JS
 }
-
-free_port() {
-  local p used
-  used=$(all_app_files | xargs -r cat 2>/dev/null | sed -n 's/^port=//p')
-  for p in $(seq 20000 29999); do
-    case " $(echo $used) " in *" $p "*) continue ;; esac
-    ss -ltnH "sport = :$p" 2>/dev/null | grep -q . && continue
-    echo "$p"; return 0
-  done
-  return 1
-}
-
-as_user() { runuser -u "$1" -- env HOME="/home/$1" "${@:2}"; }
-
-# Installs the app's packages as the account (npm install).
-install_deps() { # user name
-  local u=$1 f="$APPS/$1/$2" dir runtime p
-  dir="/home/$u/$(get "$f" folder)"; runtime=$(get "$f" runtime); p=$(app_path "$runtime" "$dir")
-  [ -f "$dir/package.json" ] && ( cd "$dir" && as_user "$u" PATH="$p" npm install --no-audit --no-fund 2>&1 | tail -5 )
-  return 0
-}
-
-apps_of() { local f; for f in "$APPS/$1"/*; do [ -f "$f" ] && basename "$f"; done; return 0; }
-
-remove_app() { # user name
-  local u=$1 n=$2 f="$APPS/$1/$2" d
-  d=$(get "$f" domain)
-  systemctl disable --now "$(unit "$u" "$n")" >/dev/null 2>&1 || true
-  rm -f "/etc/systemd/system/$(unit "$u" "$n").service" "${RUN:?}/${u:?}-${n:?}.sh" "${f:?}"
-  systemctl daemon-reload
-  if [ -n "$d" ]; then rm -f "${SNIPAPP:?}/${d:?}.conf"; nginx_render "$d" || true; fi
-  sync_path "$u"
-}
-
-# Takes over the apps of this language that the old combined addon (runtimes) ran: their records move
-# here; the systemd units, ports and nginx files stay as they are, so nothing stops.
-adopt_old_apps() {
-  local old=/var/lib/litepanel-addons/data/runtimes/apps f u n
-  [ -d "$old" ] || return 0
-  for f in "$old"/*/*; do
-    [ -f "$f" ] || continue
-    case "$(get "$f" runtime)" in Node.js*) ;; *) continue ;; esac
-    u=$(basename "$(dirname "$f")"); n=$(basename "$f")
-    install -d -m 700 "$APPS/$u"
-    [ -e "$APPS/$u/$n" ] || mv -- "$f" "$APPS/$u/$n"
-    # Rewrites the unit so it carries this addon's note; the app is not restarted.
-    if [ -f "/etc/systemd/system/$(unit "$u" "$n").service" ]; then write_unit "$u" "$n" || true; fi
-  done
-  return 0
-}
-
-# Tells the Account tools addon (when installed) to refresh the accounts' PATH: one account, or all.
-sync_path() { [ -x /usr/local/lib/litepanel/account-path ] && /usr/local/lib/litepanel/account-path sync "$@" >/dev/null 2>&1 || true; }
+default_command() { echo "npm start"; }
+# Native modules are tied to one Node.js.
+reset_packages() { as_user "$1" rm -rf -- "${2:?}/node_modules"; }
