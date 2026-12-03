@@ -97,12 +97,121 @@ apps_in() { # user folder -> app names
   return 0
 }
 
+# ---- PHP version: the one the project's composer.json asks for (require.php) ----
+PHP_ADDON=/var/lib/litepanel-addons/installed/php
+PHP_DATA=/var/lib/litepanel-addons/data/php
+PHPBIN_DIR=/var/lib/litepanel-git/php   # <user>__<domain>/php: a link to the PHP binary of the deploy
+php_constraint() { # dir -> the "php" requirement of composer.json, read as the account (empty: none)
+  ( cd "$2" && as_user "$1" python3 -I -c '
+import json
+try:
+    r = json.load(open("composer.json")).get("require") or {}
+    v = r.get("php")
+    print(v.strip() if isinstance(v, str) else "")
+except Exception:
+    print("")
+' 2>/dev/null | head -1 ) || true
+}
+php_bin() { # version -> its command-line binary ("" when not installed)
+  local v=$1
+  if [ -x "/usr/bin/php$v" ]; then echo "/usr/bin/php$v"; return; fi
+  # one PHP only (AlmaLinux, Rocky): the "php" command, when it is that version
+  local b; b=$(command -v php 2>/dev/null || true)
+  [ -n "$b" ] && [ "$("$b" -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null)" = "$v" ] && echo "$b"
+  return 0
+}
+php_full() { "$1" -r 'echo PHP_VERSION;' 2>/dev/null | head -c 40; }
+php_ok() { python3 -I "$LP_ADDON_DIR/phpreq.py" check "$1" "$2" >/dev/null 2>&1; } # constraint version
+# The php addon's settings (as LP_SETTING_* variables), so that its own scripts run as from the PHP page.
+php_settings() {
+  [ -f /var/lib/litepanel-addons/state/php.json ] || return 0
+  python3 -I -c '
+import json, sys
+s = json.load(open("/var/lib/litepanel-addons/state/php.json")).get("settings") or {}
+for k, v in s.items():
+    if isinstance(v, bool): v = int(v)
+    elif isinstance(v, float) and v == int(v): v = int(v)
+    print("LP_SETTING_%s=%s" % (k.upper(), v))
+' 2>/dev/null || true
+}
+# Moves one website to PHP version $3 with the php addon's own page script (nginx, PHP-FPM, the account PATH).
+php_switch() { # user domain version
+  local -a envs=()
+  mapfile -t envs < <(php_settings)
+  env "${envs[@]}" LP_ADDON_DIR="$PHP_ADDON" LP_DATA_DIR="$PHP_DATA" LP_FAMILY="${LP_FAMILY:-}" \
+    LP_USER="$1" LP_ROW_ID="$2" LP_DOMAINS="$2" LP_INPUT_VERSION="$3" /bin/bash "$PHP_ADDON/pages/set.sh" 2>&1
+}
+# Picks the PHP the deploy uses, writes what it did to the log (stdout). Sets PHPV and links its binary.
+# Returns 1 when the project needs a PHP that is not installed.
+choose_php() { # user domain dir
+  local u=$1 d=$2 dir=$3 con cur sys="" bin full v cand="" c best="" bestfull="" onsite=0 offered=""
+  PHPV=""
+  if [ -f "$PHP_ADDON/lib.sh" ]; then
+    sys=$(. "$PHP_ADDON/lib.sh" >/dev/null 2>&1; system_version 2>/dev/null) || sys=""
+    cur=$(awk -v d="$d" '$1 == d {print $3; exit}' "$PHP_DATA/domains" 2>/dev/null || true)
+    cur=${cur:-$sys}
+  fi
+  [ -n "$cur" ] || cur=$("$(command -v php || echo /usr/bin/php)" -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null || true)
+  [ -n "$cur" ] || { echo "== PHP: not installed"; return 0; }
+  case "$(folder_of "$u" "$d")/" in "sites/$d/"*) onsite=1 ;; esac
+  con=$(php_constraint "$u" "$dir")
+  bin=$(php_bin "$cur"); full=""; [ -n "$bin" ] && full=$(php_full "$bin")
+  if [ -z "$con" ]; then
+    PHPV=$cur
+  elif [ -n "$full" ] && php_ok "$con" "$full"; then
+    PHPV=$cur
+    echo "== PHP $cur ($full) meets $con"
+  else
+    # The lowest installed version that meets it: the server's own and the ones the php addon offers.
+    offered=$(. "$PHP_ADDON/lib.sh" >/dev/null 2>&1; LP_SETTING_PHP_VERSIONS=$(php_settings | sed -n 's/^LP_SETTING_PHP_VERSIONS=//p'); offered 2>/dev/null) || offered=""
+    for v in $(ls /usr/bin 2>/dev/null | sed -n 's/^php\([0-9]\.[0-9]\{1,2\}\)$/\1/p' | sort -V); do cand="$cand $v"; done
+    [ -n "$cand" ] || cand=" $cur"
+    for v in $cand; do
+      [ "$v" = "$cur" ] && continue
+      [ "$v" = "$sys" ] || case " $offered " in *" $v "*) ;; *) continue ;; esac
+      [ -x "/usr/sbin/php-fpm$v" ] || continue
+      c=$(php_bin "$v"); [ -n "$c" ] || continue
+      full=$(php_full "$c")
+      if php_ok "$con" "$full"; then best=$v; bestfull=$full; break; fi
+    done
+    if [ -z "$best" ]; then
+      echo "== PHP ${cur} does not meet $con, and no other installed PHP version does. Installed: $(echo $cand | tr ' ' ',' | sed 's/,/, /g'). An admin must install a PHP version that meets $con (PHP addon: add it to \"Other PHP versions\" and pick it for one website), then deploy again."
+      return 1
+    fi
+    if [ $onsite = 1 ] && [ -f "$PHP_ADDON/pages/set.sh" ]; then
+      if out=$(php_switch "$u" "$d" "$best"); then
+        echo "== PHP $cur does not meet $con: switched this website to PHP $best ($bestfull)"
+      else
+        echo "$out" | tail -3
+        echo "== PHP $cur does not meet $con, and the switch to PHP $best failed."
+        return 1
+      fi
+    else
+      echo "== PHP $cur does not meet $con: the deploy steps use PHP $best ($bestfull); the website's PHP version is unchanged"
+    fi
+    PHPV=$best
+  fi
+  bin=$(php_bin "$PHPV")
+  if [ -n "$bin" ]; then
+    install -d -m 755 "$PHPBIN_DIR/${u}__$d"
+    ln -sfn "$bin" "$PHPBIN_DIR/${u}__$d/php"
+    echo "== PHP for the deploy steps: $PHPV ($(php_full "$bin"))"
+  fi
+  return 0
+}
+
 # Fetches and moves the folder to the branch's last commit, as the account. Prints the commit.
 pull() { # user domain
   local u=$1 d=$2 dir b
   dir=$(dir_of "$u" "$d"); b=$(get "$(reg_file "$u" "$d")" branch)
-  git_as "$u" "$dir" fetch --quiet origin "$b" 2>&1 | tail -3
-  git_as "$u" "$dir" reset --quiet --hard "origin/$b" 2>&1 | tail -3
+  local out
+  # An explicit refspec: a clone made for another branch only tracks that one.
+  if ! out=$(git_as "$u" "$dir" fetch --quiet origin "+refs/heads/$b:refs/remotes/origin/$b" 2>&1); then
+    echo "$out" | tail -3; echo "Could not fetch the branch $b: $(echo "$out" | head -1)"; return 1
+  fi
+  if ! out=$(git_as "$u" "$dir" reset --quiet --hard "origin/$b" 2>&1); then
+    echo "$out" | tail -3; echo "Could not move the folder to the branch $b."; return 1
+  fi
   git_as "$u" "$dir" log -1 --format='%h %s' 2>/dev/null
 }
 
@@ -113,7 +222,7 @@ run_deploy() { # user domain [auto]
   local u=$1 d=$2 mode=${3:-} dir b uid log st rc=0 n envf="" p
   dir=$(dir_of "$u" "$d"); b=$(get "$(reg_file "$u" "$d")" branch); uid=$(id -u "$u")
   if [ "$mode" = auto ]; then
-    git_as "$u" "$dir" fetch --quiet origin "$b" >/dev/null 2>&1 || return 1
+    git_as "$u" "$dir" fetch --quiet origin "+refs/heads/$b:refs/remotes/origin/$b" >/dev/null 2>&1 || return 1
     [ "$(git_as "$u" "$dir" rev-parse HEAD 2>/dev/null)" != "$(git_as "$u" "$dir" rev-parse "origin/$b" 2>/dev/null)" ] || return 0
   fi
   install -d -m 700 "$LOGS"
@@ -121,6 +230,11 @@ run_deploy() { # user domain [auto]
   echo running > "$st"
   echo "== $(date '+%F %T') update of $d from $b" > "$log"
   pull "$u" "$d" >> "$log" 2>&1 || rc=1
+  PHPV=""
+  if [ $rc = 0 ]; then
+    rm -rf -- "${PHPBIN_DIR:?}/${u}__$d"
+    choose_php "$u" "$d" "$dir" >> "$log" 2>&1 || rc=1
+  fi
   if [ $rc = 0 ] && [ -s "$DEPLOY/${u}__$d" ] && grep -qv '^[[:space:]]*\(#.*\)\?$' "$DEPLOY/${u}__$d"; then
     install -d -m 711 /var/lib/litepanel-git "$STEPS"
     { echo '#!/bin/bash'; echo "# Managed by litePanel: deploy steps of $d."; echo 'set -eo pipefail'
@@ -133,7 +247,8 @@ run_deploy() { # user domain [auto]
       [ -f "/var/lib/litepanel-apps/env/$u-$n.env" ] && { envf="/var/lib/litepanel-apps/env/$u-$n.env"; break; }
     done
     # The account's PATH (its PHP version, Node.js, Python...), with the folder's virtual environment first.
-    p="$dir/.venv/bin:$(cat "/etc/litepanel/path/$u" 2>/dev/null || true):/usr/local/bin:/usr/bin:/bin"
+    # PHP: the version chosen above comes first, so that composer and artisan run with it.
+    p="$dir/.venv/bin:${PHPV:+$PHPBIN_DIR/${u}__$d:}$(cat "/etc/litepanel/path/$u" 2>/dev/null || true):/usr/local/bin:/usr/bin:/bin"
     systemd-run --quiet --wait --collect --uid="$u" --gid="$u" \
       -p Slice="user-$uid.slice" -p WorkingDirectory="$dir" ${envf:+-p EnvironmentFile=-"$envf"} \
       -p StandardOutput=append:"$log" -p StandardError=append:"$log" -p RuntimeMaxSec=1800 \
