@@ -96,6 +96,17 @@ apps_in() { # user folder -> app names
   done
   return 0
 }
+# PHP workers (the PHP addon) that run from this folder, the same way.
+PHPW_DATA=/var/lib/litepanel-addons/data/php/workers
+phpworkers_in() { # user folder -> worker names
+  local u=$1 rf=$2 f af
+  for f in "$PHPW_DATA/$u"/*; do
+    [ -f "$f" ] || continue
+    af=$(get "$f" folder)
+    case "$af/" in "$rf/"*) basename "$f" ;; *) case "$rf/" in "$af/"*) basename "$f" ;; esac ;; esac
+  done
+  return 0
+}
 
 # ---- PHP version: the one the project's composer.json asks for (require.php) ----
 PHP_ADDON=/var/lib/litepanel-addons/installed/php
@@ -262,6 +273,11 @@ run_deploy() { # user domain [auto]
         systemctl restart "lp-app-$u-$n" && echo "== app $n restarted" >> "$log"
       fi
     done
+    for n in $(phpworkers_in "$u" "$(folder_of "$u" "$d")"); do
+      if systemctl is-enabled -q "lp-phpworker-$u-$n" 2>/dev/null; then
+        systemctl restart "lp-phpworker-$u-$n" && echo "== worker $n restarted" >> "$log"
+      fi
+    done
     echo "== $(date '+%F %T') done" >> "$log"
     echo ok > "$st"
   else
@@ -289,7 +305,7 @@ wait_deploy() { # user domain seconds -> ok / failed / running
 deploy_word() { # user domain state
   case "$3" in
     ok) echo "Updated $2 to: $(git_as "$1" "$(dir_of "$1" "$2")" log -1 --format='%h %s' 2>/dev/null)"
-        local a; a=$(apps_in "$1" "$(folder_of "$1" "$2")" | tr '\n' ' '); [ -z "$a" ] || echo "Restarted: $a" ;;
+        local a; a=$( { apps_in "$1" "$(folder_of "$1" "$2")"; phpworkers_in "$1" "$(folder_of "$1" "$2")"; } | tr '\n' ' '); [ -z "$a" ] || echo "Restarted: $a" ;;
     failed) echo "The update of $2 failed. Deploy log shows why."; tail -8 "$LOGS/${1}__$2.log" 2>/dev/null | sed "s/\x1b\[[0-9;?]*[A-Za-z]//g" || true ;;
     *) echo "Still updating $2; the list shows when it is done. Deploy log shows the progress." ;;
   esac

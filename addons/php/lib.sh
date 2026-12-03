@@ -311,3 +311,5 @@ install_wpcli() {
 }
 
 install_cli_tools() { ensure_cli_extensions; install_composer; install_wpcli; }
+
+. "$LP_ADDON_DIR/workers.sh"

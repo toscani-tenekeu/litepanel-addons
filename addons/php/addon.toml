@@ -1,6 +1,6 @@
 id = "php"
 name = "PHP"
-version = "1.4.0"
+version = "1.5.0"
 description = "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php"
@@ -16,6 +16,7 @@ permissions = [
   "Adds the PostgreSQL, SQLite, BCMath and Redis extensions to every installed PHP version (Redis on AlmaLinux and Rocky only when EPEL or Remi offers it)",
   "Installs Composer and WP-CLI in /usr/local/bin (checked against the checksums their projects publish), and the command-line extensions Composer needs (mbstring, iconv, zip, curl) for every installed PHP version",
   "Tells the Account tools addon (when installed) when an account's PHP version changes, so the Terminal and SSH use it",
+  "Runs each background worker an account sets up (a Laravel queue, schedule:work...) as a systemd service (lp-phpworker-<account>-<name>) under the account's own user and limits, with the PHP version it picks",
   "Adds one PHP-FPM pool per account, running as that account's Linux user",
   "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf",
   "Writes each account's PHP error log to /home/<user>/logs/php-error.log",
@@ -161,12 +162,137 @@ script = "pages/ini-reset.sh"
 confirm = "Use the server's PHP settings for this website again?"
 when = "state=Custom"
 
+[[resources]]
+id = "workers"
+label = "PHP workers"
+logo = "php"
+icon = "terminal"
+description = "Keep a command running in the background for your PHP app, for example a Laravel queue worker or php artisan schedule:work. It runs as your account with the PHP version you pick, starts again when it stops, and restarts after each Git update of its folder."
+list = "pages/workers-list.sh"
+create = "pages/workers-create.sh"
+create_label = "New worker"
+delete = "pages/workers-delete.sh"
+delete_confirm = "Stop and remove this worker? Its files stay in your folder."
+columns = [
+  { key = "name", label = "Worker" },
+  { key = "folder", label = "Folder" },
+  { key = "command", label = "Command" },
+  { key = "version", label = "PHP" },
+  { key = "status", label = "Status" },
+]
+
+[[resources.fields]]
+key = "name"
+label = "Name"
+type = "name"
+required = true
+max_length = 30
+help = "Lowercase letters, digits and -."
+
+[[resources.fields]]
+key = "folder"
+label = "Folder"
+type = "text"
+required = true
+max_length = 200
+help = "In your home, for example sites/example.com/app. A folder from Git deploy works too."
+
+[[resources.fields]]
+key = "command"
+label = "Command"
+type = "text"
+max_length = 300
+default = "php artisan queue:work --sleep=3 --tries=3"
+help = "Run in the folder. php is the version you pick below."
+
+[[resources.fields]]
+key = "version"
+label = "PHP version"
+type = "select"
+options = ["Automatic", "Server default", "PHP 8.5", "PHP 8.4", "PHP 8.3", "PHP 8.2", "PHP 8.1", "PHP 8.0", "PHP 7.4"]
+default = "Automatic"
+help = "Automatic: the version of the website that uses this folder, else the server's default."
+
+[[resources.row_actions]]
+id = "restart"
+label = "Restart"
+script = "pages/workers-restart.sh"
+when = "state=running"
+
+[[resources.row_actions]]
+id = "stop"
+label = "Stop"
+script = "pages/workers-stop.sh"
+when = "state=running"
+
+[[resources.row_actions]]
+id = "start"
+label = "Start"
+script = "pages/workers-start.sh"
+when = "state=stopped"
+
+[[resources.row_actions]]
+id = "logs"
+label = "Logs"
+script = "pages/workers-logs.sh"
+
+[[resources.row_actions]]
+id = "edit"
+label = "Edit"
+script = "pages/workers-edit.sh"
+
+[[resources.row_actions.fields]]
+key = "folder"
+label = "Folder"
+type = "text"
+max_length = 200
+help = "Empty keeps the current value."
+
+[[resources.row_actions.fields]]
+key = "command"
+label = "Command"
+type = "text"
+max_length = 300
+help = "Empty keeps the current value."
+
+[[resources.row_actions.fields]]
+key = "version"
+label = "PHP version"
+type = "select"
+options = ["Keep current", "Automatic", "Server default", "PHP 8.5", "PHP 8.4", "PHP 8.3", "PHP 8.2", "PHP 8.1", "PHP 8.0", "PHP 7.4"]
+default = "Keep current"
+
 [[actions]]
 id = "info"
 label = "PHP version and pools"
 script = "actions/info.sh"
 
 [translations.fr]
+"Runs each background worker an account sets up (a Laravel queue, schedule:work...) as a systemd service (lp-phpworker-<account>-<name>) under the account's own user and limits, with the PHP version it picks" = "Fait tourner chaque worker en arrière-plan d'un compte (file Laravel, schedule:work...) comme service systemd (lp-phpworker-<compte>-<nom>), sous l'utilisateur et les limites du compte, avec la version de PHP choisie"
+"PHP workers" = "Workers PHP"
+"Keep a command running in the background for your PHP app, for example a Laravel queue worker or php artisan schedule:work. It runs as your account with the PHP version you pick, starts again when it stops, and restarts after each Git update of its folder." = "Gardez une commande active en arrière-plan pour votre app PHP, par exemple un worker de file Laravel ou php artisan schedule:work. Elle tourne sous votre compte avec la version de PHP choisie, redémarre quand elle s'arrête, et redémarre après chaque mise à jour Git de son dossier."
+"New worker" = "Nouveau worker"
+"Stop and remove this worker? Its files stay in your folder." = "Arrêter et supprimer ce worker ? Ses fichiers restent dans votre dossier."
+"Worker" = "Worker"
+"Folder" = "Dossier"
+"Command" = "Commande"
+"Status" = "Statut"
+"Name" = "Nom"
+"Lowercase letters, digits and -." = "Lettres minuscules, chiffres et -."
+"In your home, for example sites/example.com/app. A folder from Git deploy works too." = "Dans votre dossier personnel, par exemple sites/example.com/app. Un dossier de déploiement Git convient aussi."
+"Run in the folder. php is the version you pick below." = "Lancée dans le dossier. php est la version choisie ci-dessous."
+"Automatic" = "Automatique"
+"Keep current" = "Garder l'actuelle"
+"Automatic: the version of the website that uses this folder, else the server's default." = "Automatique : la version du site qui utilise ce dossier, sinon celle par défaut du serveur."
+"Empty keeps the current value." = "Vide : garde la valeur actuelle."
+"Running" = "En marche"
+"Stopped" = "Arrêtée"
+"Failed" = "En échec"
+"Restart" = "Redémarrer"
+"Stop" = "Arrêter"
+"Start" = "Démarrer"
+"Logs" = "Journaux"
+"Edit" = "Modifier"
 "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested." = "Fait tourner les sites PHP. Chaque compte a son propre pool PHP-FPM, qui ne démarre que lorsqu'une page est demandée."
 "Web" = "Web"
 "Installs PHP-FPM and common extensions (MySQL, cURL, GD, mbstring, XML, ZIP, intl)" = "Installe PHP-FPM et les extensions courantes (MySQL, cURL, GD, mbstring, XML, ZIP, intl)"
