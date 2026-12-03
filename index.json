@@ -84,8 +84,8 @@
         "nginx",
         "php"
       ],
-      "sha256": "d34931cbe4bb6fef74626c2fd7ff2bb36e4a20bfae416e9fa2fe1769d94071ab",
-      "size": 6712,
+      "sha256": "f9a591f34bb3689ca8c65ad39084856a6a7aeb91b7453a1f4a8a306237574b83",
+      "size": 6792,
       "translations": {
         "fr": {
           "Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool.": "Apache comme troisième moteur web derrière nginx. Les comptes le choisissent par site pour .htaccess et les apps qui attendent Apache. PHP tourne toujours dans le pool PHP-FPM du compte.",
@@ -98,8 +98,8 @@
           "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site": "Écrit un extrait nginx dans /etc/nginx/litepanel/app qui envoie un site vers Apache, et demande à l'addon nginx de redessiner ce site"
         }
       },
-      "url": "dist/apache-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/apache-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -859,8 +859,8 @@
       ],
       "publisher": "MariaDB Foundation",
       "requires": [],
-      "sha256": "3ef01c9075b0eda287e0b3cf1e85ccd62592487b576921e5e0d0925ec9a10bc2",
-      "size": 5004,
+      "sha256": "9752afb6d2136630521f55b4a07b8ba0b83da7a2b4f9239a03179f559ef9a1c3",
+      "size": 5002,
       "translations": {
         "fr": {
           "Creates databases and users named <account>_<name>": "Crée des bases et des utilisateurs nommés <compte>_<nom>",
@@ -870,8 +870,8 @@
           "Writes its settings to the MariaDB config folder (litepanel.cnf)": "Écrit ses réglages dans le dossier de configuration de MariaDB (litepanel.cnf)"
         }
       },
-      "url": "dist/mariadb-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/mariadb-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -960,8 +960,8 @@
       ],
       "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "ef582d182837cd9822a3a2e02ccd2dc44a4915363d3446cf67f4b4a1f264e3c6",
-      "size": 17531,
+      "sha256": "13be85f7ceeb20425eb6265b843a38cdfae96f5a48b4920c5b3babe9b00c41c6",
+      "size": 17529,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -976,8 +976,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.4.0.tar.gz",
-      "version": "1.4.0"
+      "url": "dist/nginx-1.4.1.tar.gz",
+      "version": "1.4.1"
     },
     {
       "author": "litePanel",
@@ -995,14 +995,15 @@
       "permissions": [
         "Installs Node.js (official builds from nodejs.org, checked against their SHA-256) in /opt/litepanel/node",
         "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
-        "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)"
+        "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)",
+        "On AlmaLinux and Rocky with SELinux on, turns on httpd_can_network_connect so nginx can reach the apps"
       ],
       "publisher": "OpenJS Foundation",
       "requires": [
         "nginx"
       ],
-      "sha256": "eab39a6900f07681973ea0363d3397a5d763872b61023be241e74b17c585b799",
-      "size": 14297,
+      "sha256": "823dea9fd3c4a00796b9a0e81a48b654ef3c74cfb2089f8f87c7bb0d0cda2e92",
+      "size": 14466,
       "translations": {
         "fr": {
           "Accounts run their own Node.js apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
@@ -1012,8 +1013,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/nodejs-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/nodejs-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -1037,14 +1038,16 @@
         "Adds one PHP-FPM pool per account, running as that account's Linux user",
         "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf",
         "Writes each account's PHP error log to /home/<user>/logs/php-error.log",
-        "On Ubuntu and Debian, when an account picks another PHP version, adds Ondřej Surý's PHP repository (ppa:ondrej/php or packages.sury.org) and installs that version; the server's own PHP stays the default"
+        "On Ubuntu and Debian, when an account picks another PHP version, adds Ondřej Surý's PHP repository (ppa:ondrej/php or packages.sury.org) and installs that version; the server's own PHP stays the default",
+        "On AlmaLinux and Rocky, when an account picks another PHP version, adds EPEL, CRB and Remi's repository (rpms.remirepo.net) and installs that version as a phpXY collection (with /usr/bin/php<version> and /usr/sbin/php-fpm<version> links, as on Debian); the server's own PHP stays the default",
+        "On AlmaLinux and Rocky with SELinux on, turns on httpd_can_network_connect and httpd_can_sendmail (PHP sites that call other servers or send mail)"
       ],
       "publisher": "The PHP Group",
       "requires": [
         "nginx"
       ],
-      "sha256": "131999d96d5caf1ceb2347f9949d23ceb527da41e850a6dbeee4821953c821b3",
-      "size": 15570,
+      "sha256": "966242125bc455d119d4633d7d9cebaa47c2779b8fa47d8373d3152059811778",
+      "size": 17026,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
@@ -1059,8 +1062,8 @@
           "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf": "Écrit des extraits nginx dans /etc/nginx/litepanel/php et les réglages par site dans /etc/nginx/conf.d/litepanel-php-ini.conf"
         }
       },
-      "url": "dist/php-1.5.0.tar.gz",
-      "version": "1.5.0"
+      "url": "dist/php-1.5.1.tar.gz",
+      "version": "1.5.1"
     },
     {
       "author": "litePanel",
@@ -1153,14 +1156,15 @@
         "Installs Python 3 with venv and pip from the system packages",
         "Installs other Python versions (python-build-standalone releases, checked against their SHA-256) in /opt/litepanel/python",
         "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
-        "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)"
+        "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)",
+        "On AlmaLinux and Rocky with SELinux on, turns on httpd_can_network_connect so nginx can reach the apps"
       ],
       "publisher": "Python Software Foundation",
       "requires": [
         "nginx"
       ],
-      "sha256": "bae5fd905c431aa447daa12d2acf1cda8947e41bcaafe1e286c3e8949f5f32e2",
-      "size": 15252,
+      "sha256": "456aa007bd06450006cf116c6e1cc06c979c6f85f9e06a5ca3a22bbfc5a24e1b",
+      "size": 15412,
       "translations": {
         "fr": {
           "Accounts run their own Python apps on their domains. Each app runs as the account's user, in its own virtual environment, and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte, dans son propre environnement virtuel, et nginx lui envoie les visiteurs du site.",
@@ -1171,8 +1175,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/python-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/python-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -1605,6 +1609,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796279914,
+  "generated": 1796280378,
   "version": 1
 }
