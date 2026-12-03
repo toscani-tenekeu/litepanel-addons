@@ -196,6 +196,28 @@ stdin carries JSON: `{"event": ..., "data": {...}, "settings": {...}}`. A script
 
 Hooks run one after another, in the order things happen, with a 3-minute limit each. An addon that uses the `server.*` events needs `core = ">=0.10.0"`.
 
+### Webhooks
+
+An addon that takes pushes from outside (GitHub, GitLab, Gitea...) declares one script, at the top of `addon.toml` (core 0.28.0 or newer, so `core = ">=0.28.0"`):
+
+```toml
+webhook = "webhook.sh"
+```
+
+The panel then answers `POST https://<panel-host>:<port>/hook/<addon-id>/<token>` with no sign-in. The token must be 32 to 64 hex characters. The panel rate limits each address, accepts at most 64 KB of body, answers `202` at once and runs the script in the background (60-second limit). **It does not check the token or the signature: the script does**, so keep your own tokens and secrets, compare them in constant time and refuse (exit non-zero) anything that does not match.
+
+| | |
+|---|---|
+| stdin | the request body, as it was sent (the signature is computed over these exact bytes) |
+| `LP_TOKEN` | the `<token>` of the address |
+| `LP_HOOK_SIGNATURE` | the `X-Hub-Signature-256` header (GitHub) |
+| `LP_HOOK_GITEA_SIGNATURE` | the `X-Gitea-Signature` header |
+| `LP_HOOK_GITLAB_TOKEN` | the `X-Gitlab-Token` header |
+| `LP_HOOK_EVENT` | the `X-GitHub-Event`, `X-Gitea-Event` or `X-Gitlab-Event` header |
+| `LP_PANEL_URL` | where the panel is reached, like `https://panel.example.com:8899`, to show the full address to the user |
+
+The script's output goes to the panel's log (`journalctl -u litepanel`), never to the caller. Scripts of addons that do not declare `webhook`, or that are disabled, are never run.
+
 ### Try it locally
 
 On a test server, as root:
