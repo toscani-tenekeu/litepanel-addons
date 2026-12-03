@@ -204,8 +204,14 @@ choose_php() { # user domain dir
 pull() { # user domain
   local u=$1 d=$2 dir b
   dir=$(dir_of "$u" "$d"); b=$(get "$(reg_file "$u" "$d")" branch)
-  git_as "$u" "$dir" fetch --quiet origin "$b" 2>&1 | tail -3
-  git_as "$u" "$dir" reset --quiet --hard "origin/$b" 2>&1 | tail -3
+  local out
+  # An explicit refspec: a clone made for another branch only tracks that one.
+  if ! out=$(git_as "$u" "$dir" fetch --quiet origin "+refs/heads/$b:refs/remotes/origin/$b" 2>&1); then
+    echo "$out" | tail -3; echo "Could not fetch the branch $b: $(echo "$out" | head -1)"; return 1
+  fi
+  if ! out=$(git_as "$u" "$dir" reset --quiet --hard "origin/$b" 2>&1); then
+    echo "$out" | tail -3; echo "Could not move the folder to the branch $b."; return 1
+  fi
   git_as "$u" "$dir" log -1 --format='%h %s' 2>/dev/null
 }
 
@@ -216,7 +222,7 @@ run_deploy() { # user domain [auto]
   local u=$1 d=$2 mode=${3:-} dir b uid log st rc=0 n envf="" p
   dir=$(dir_of "$u" "$d"); b=$(get "$(reg_file "$u" "$d")" branch); uid=$(id -u "$u")
   if [ "$mode" = auto ]; then
-    git_as "$u" "$dir" fetch --quiet origin "$b" >/dev/null 2>&1 || return 1
+    git_as "$u" "$dir" fetch --quiet origin "+refs/heads/$b:refs/remotes/origin/$b" >/dev/null 2>&1 || return 1
     [ "$(git_as "$u" "$dir" rev-parse HEAD 2>/dev/null)" != "$(git_as "$u" "$dir" rev-parse "origin/$b" 2>/dev/null)" ] || return 0
   fi
   install -d -m 700 "$LOGS"
