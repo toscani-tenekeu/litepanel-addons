@@ -1,7 +1,7 @@
 #!/bin/bash
 . "$LP_ADDON_DIR/lib.sh"
 if [ "$LP_FAMILY" = rhel ]; then
-  dnf install -y -q mariadb-server
+  dnf install -y -q mariadb-server >/dev/null
 else
   apt-get update -qq
   apt-get install -y -qq mariadb-server >/dev/null

@@ -1,6 +1,6 @@
 id = "nodejs"
 name = "Node.js apps"
-version = "1.1.0"
+version = "1.1.1"
 description = "Accounts run their own Node.js apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nodejs"
@@ -15,6 +15,7 @@ permissions = [
   "Installs Node.js (official builds from nodejs.org, checked against their SHA-256) in /opt/litepanel/node",
   "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits",
   "Points the app's domain at it in nginx (the site's files are no longer served while the app is there)",
+  "On AlmaLinux and Rocky with SELinux on, turns on httpd_can_network_connect so nginx can reach the apps",
 ]
 
 [scripts]

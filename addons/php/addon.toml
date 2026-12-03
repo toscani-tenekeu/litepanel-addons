@@ -21,6 +21,8 @@ permissions = [
   "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf",
   "Writes each account's PHP error log to /home/<user>/logs/php-error.log",
   "On Ubuntu and Debian, when an account picks another PHP version, adds Ondřej Surý's PHP repository (ppa:ondrej/php or packages.sury.org) and installs that version; the server's own PHP stays the default",
+  "On AlmaLinux and Rocky, when an account picks another PHP version, adds EPEL, CRB and Remi's repository (rpms.remirepo.net) and installs that version as a phpXY collection (with /usr/bin/php<version> and /usr/sbin/php-fpm<version> links, as on Debian); the server's own PHP stays the default",
+  "On AlmaLinux and Rocky with SELinux on, turns on httpd_can_network_connect and httpd_can_sendmail (PHP sites that call other servers or send mail)",
 ]
 
 [scripts]
@@ -71,7 +73,7 @@ key = "php_versions"
 label = "Other PHP versions"
 type = "text"
 default = "8.4 8.3 8.2 8.1"
-help = "Versions accounts can pick per website, besides the server's own, separated by spaces. Each one installs the first time a website picks it (Ubuntu and Debian). Empty: only the server's own."
+help = "Versions accounts can pick per website, besides the server's own, separated by spaces. Each one installs the first time a website picks it (Ondřej Surý's packages on Ubuntu and Debian, Remi's on AlmaLinux and Rocky). Empty: only the server's own."
 
 [[settings]]
 key = "cap_memory_mb"
@@ -308,7 +310,7 @@ script = "actions/info.sh"
 "Block shell functions (exec, system, passthru...)" = "Bloquer les fonctions shell (exec, system, passthru...)"
 "PHP version and pools" = "Version de PHP et pools"
 "Other PHP versions" = "Autres versions de PHP"
-"Versions accounts can pick per website, besides the server's own, separated by spaces. Each one installs the first time a website picks it (Ubuntu and Debian). Empty: only the server's own." = "Versions que les comptes peuvent choisir par site, en plus de celle du serveur, séparées par des espaces. Chacune s'installe la première fois qu'un site la choisit (Ubuntu et Debian). Vide : seulement celle du serveur."
+"Versions accounts can pick per website, besides the server's own, separated by spaces. Each one installs the first time a website picks it (Ondřej Surý's packages on Ubuntu and Debian, Remi's on AlmaLinux and Rocky). Empty: only the server's own." = "Versions que les comptes peuvent choisir par site, en plus de celle du serveur, séparées par des espaces. Chacune s'installe la première fois qu'un site la choisit (paquets d'Ondřej Surý sur Ubuntu et Debian, de Remi sur AlmaLinux et Rocky). Vide : seulement celle du serveur."
 "PHP version" = "Version de PHP"
 "The PHP version each of your websites runs. Changing it takes a few seconds the first time a version is used." = "La version de PHP de chacun de vos sites. Le changement prend quelques secondes la première fois qu'une version est utilisée."
 "Website" = "Site web"

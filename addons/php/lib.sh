@@ -27,9 +27,23 @@ detect() {
   fi
 }
 
-# ---- other PHP versions (Ubuntu and Debian) ----
+# ---- other PHP versions: Ondřej Surý's packages (Ubuntu, Debian) or Remi's phpXY collections (AlmaLinux, Rocky) ----
 offered() { local v="${LP_SETTING_PHP_VERSIONS:-8.4 8.3 8.2 8.1}"; echo "$v" | tr -cs '0-9.' ' '; }
 valid_v() { [[ "$1" =~ ^[0-9]\.[0-9]{1,2}$ ]]; }
+nodot() { echo "${1//./}"; } # 8.3 -> 83 (Remi's names)
+# Where one more version keeps its pools and sockets, and its service.
+ver_poold() { if [ "$LP_FAMILY" = rhel ]; then echo "/etc/opt/remi/php$(nodot "$1")/php-fpm.d"; else echo "/etc/php/$1/fpm/pool.d"; fi; }
+ver_sockdir() { if [ "$LP_FAMILY" = rhel ]; then echo "/var/opt/remi/php$(nodot "$1")/run/php-fpm"; else echo "/run/php"; fi; }
+ver_svc() { if [ "$LP_FAMILY" = rhel ]; then echo "php$(nodot "$1")-php-fpm"; else echo "php$1-fpm"; fi; }
+# The other versions installed (not the server's own).
+extra_versions() {
+  local sys; sys=$(system_version)
+  if [ "$LP_FAMILY" = rhel ]; then
+    ls /etc/opt/remi 2>/dev/null | sed -n 's/^php\([0-9]\)\([0-9]\{1,2\}\)$/\1.\2/p'
+  else
+    ls /etc/php 2>/dev/null
+  fi | grep -vxF "$sys" || true
+}
 
 # Adds Ondřej Surý's PHP packages (the usual source for several PHP versions).
 add_php_repo() {
@@ -47,12 +61,63 @@ add_php_repo() {
   apt-get update -qq >/dev/null 2>&1 || true
 }
 
+# AlmaLinux/Rocky: EPEL, CRB and Remi's repository (its phpXY collections install next to the system PHP
+# and never replace it; the remi-modular streams stay off).
+add_remi_repo() {
+  rpm -q remi-release >/dev/null 2>&1 && return 0
+  local m; m=$(. /etc/os-release; echo "${VERSION_ID%%.*}")
+  rpm -q epel-release >/dev/null 2>&1 || dnf install -y -q epel-release >/dev/null 2>&1 \
+    || dnf install -y -q "https://dl.fedoraproject.org/pub/epel/epel-release-latest-$m.noarch.rpm" >/dev/null 2>&1 || return 1
+  dnf install -y -q dnf-plugins-core >/dev/null 2>&1 || true
+  dnf config-manager --set-enabled crb >/dev/null 2>&1 || true
+  dnf install -y -q "https://rpms.remirepo.net/enterprise/remi-release-$m.rpm" >/dev/null 2>&1
+}
+
+# AlmaLinux/Rocky: the same command names as on Debian (php8.3, php-fpm8.3), which the Git, SSH and
+# Account tools addons look for. The server's own version points at the system PHP.
+link_versions() {
+  [ "$LP_FAMILY" = rhel ] || return 0
+  local v n sys; sys=$(system_version)
+  if [ -x /usr/bin/php ] && [ ! -e "/usr/bin/php$sys" ]; then ln -s /usr/bin/php "/usr/bin/php$sys"; fi
+  if [ -x /usr/sbin/php-fpm ] && [ ! -e "/usr/sbin/php-fpm$sys" ]; then ln -s /usr/sbin/php-fpm "/usr/sbin/php-fpm$sys"; fi
+  for v in $(extra_versions); do
+    n=$(nodot "$v")
+    [ -x "/opt/remi/php$n/root/usr/bin/php" ] && ln -sfn "/opt/remi/php$n/root/usr/bin/php" "/usr/bin/php$v"
+    [ -x "/opt/remi/php$n/root/usr/sbin/php-fpm" ] && ln -sfn "/opt/remi/php$n/root/usr/sbin/php-fpm" "/usr/sbin/php-fpm$v"
+  done
+  return 0
+}
+
+# SELinux (enforcing hosts): Remi's collections get the contexts of the system paths, so their php-fpm
+# runs like the system one.
+remi_selinux() { # 83
+  command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled || return 0
+  command -v semanage >/dev/null 2>&1 || dnf install -y -q policycoreutils-python-utils >/dev/null 2>&1 || return 0
+  semanage fcontext -a -e / "/opt/remi/php$1/root" 2>/dev/null || true
+  semanage fcontext -a -e /etc "/etc/opt/remi/php$1" 2>/dev/null || true
+  semanage fcontext -a -e /var "/var/opt/remi/php$1" 2>/dev/null || true
+  restorecon -R "/opt/remi/php$1" "/etc/opt/remi/php$1" "/var/opt/remi/php$1" 2>/dev/null || true
+}
+
 # Installs one more PHP version next to the server's own.
 install_version() { # 8.2
-  local v=$1 sys
+  local v=$1 sys n
   sys=$(system_version)
+  if [ "$LP_FAMILY" = rhel ]; then
+    n=$(nodot "$v")
+    if ! rpm -q "php$n-php-fpm" >/dev/null 2>&1; then
+      add_remi_repo || { echo "Remi's repository (other PHP versions) could not be added." >&2; return 1; }
+      dnf install -y -q "php$n-php-fpm" "php$n-php-cli" "php$n-php-mysqlnd" "php$n-php-gd" "php$n-php-mbstring" "php$n-php-xml" \
+        "php$n-php-intl" "php$n-php-opcache" "php$n-php-pdo" "php$n-php-process" >/dev/null 2>&1 || { echo "PHP $v could not be installed." >&2; return 1; }
+      dnf_try $(ext_packages "$v") || true
+    fi
+    remi_selinux "$n"
+    link_versions
+    [ -f "$(ver_poold "$v")/www.conf" ] && sed -i 's/^pm = dynamic/pm = ondemand/' "$(ver_poold "$v")/www.conf"
+    systemctl enable --now "$(ver_svc "$v")" >/dev/null 2>&1
+    return 0
+  fi
   [ -x "/usr/sbin/php-fpm$v" ] && return 0
-  [ "$LP_FAMILY" = rhel ] && { echo "Other PHP versions are offered on Ubuntu and Debian only for now." >&2; return 1; }
   add_php_repo
   DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq "php$v-fpm" "php$v-cli" "php$v-mysql" "php$v-curl" "php$v-gd" \
     "php$v-mbstring" "php$v-xml" "php$v-zip" "php$v-intl" >/dev/null 2>&1 || { echo "PHP $v could not be installed." >&2; return 1; }
@@ -102,7 +167,7 @@ map $server_name $lp_php_admin {
 write_pool() { # user [version]
   local u=$1 ver="${2:-}" mem up kids disable="" POOLD=$POOLD SOCKDIR=$SOCKDIR name=$1
   [ -f "$INIMAP" ] || write_ini_map
-  if [ -n "$ver" ]; then POOLD=/etc/php/$ver/fpm/pool.d; name="$u-$ver"; fi
+  if [ -n "$ver" ]; then POOLD=$(ver_poold "$ver"); SOCKDIR=$(ver_sockdir "$ver"); name="$u-$ver"; fi
   id "$u" >/dev/null 2>&1 || return 0
   mem=$(num "${LP_SETTING_MEMORY_LIMIT_MB:-}" 256)
   up=$(num "${LP_SETTING_UPLOAD_MB:-}" 64)
@@ -159,17 +224,16 @@ CONF
 sync_user_versions() { # user
   local u=$1 f v used
   used=" $(user_versions "$u" | tr '\n' ' ') "
-  for f in /etc/php/*/fpm/pool.d/lp-"$u".conf; do
+  for v in $(extra_versions); do
+    f="$(ver_poold "$v")/lp-$u.conf"
     [ -e "$f" ] || continue
-    v=$(echo "$f" | cut -d/ -f4)
-    [ "$v" = "$(system_version)" ] && continue
     case "$used" in *" $v "*) ;; *) rm -f -- "$f" "$SNIP/$u-$v.conf" "$SNIP/$u-$v-front.conf" ;; esac
   done
   for v in $(user_versions "$u"); do write_pool "$u" "$v"; done
 }
 
 remove_pool() { # user (every version)
-  rm -f "$POOLD/lp-$1.conf" "$SNIP/$1.conf" "$SNIP/$1-front.conf" /etc/php/*/fpm/pool.d/lp-"$1".conf "$SNIP/$1"-[0-9]*.conf
+  rm -f "$POOLD/lp-$1.conf" "$SNIP/$1.conf" "$SNIP/$1-front.conf" /etc/php/*/fpm/pool.d/lp-"$1".conf /etc/opt/remi/php*/php-fpm.d/lp-"$1".conf "$SNIP/$1"-[0-9]*.conf
 }
 
 # Checks PHP-FPM and nginx, then reloads both.
@@ -177,14 +241,11 @@ apply() {
   local out v
   if ! out=$($FPM -t 2>&1); then echo "$out" >&2; return 1; fi
   systemctl reload "$SVC" 2>/dev/null || systemctl restart "$SVC"
-  if [ "$LP_FAMILY" != rhel ]; then
-    for v in $(ls /etc/php 2>/dev/null); do
-      [ "$v" = "$(system_version)" ] && continue
-      [ -x "/usr/sbin/php-fpm$v" ] || continue
-      if ! out=$("php-fpm$v" -t 2>&1); then echo "$out" >&2; return 1; fi
-      systemctl reload "php$v-fpm" 2>/dev/null || systemctl restart "php$v-fpm"
-    done
-  fi
+  for v in $(extra_versions); do
+    [ -x "/usr/sbin/php-fpm$v" ] || continue
+    if ! out=$("/usr/sbin/php-fpm$v" -t 2>&1); then echo "$out" >&2; return 1; fi
+    systemctl reload "$(ver_svc "$v")" 2>/dev/null || systemctl restart "$(ver_svc "$v")"
+  done
   if ! out=$(nginx -t 2>&1); then echo "$out" >&2; return 1; fi
   systemctl reload nginx
 }
@@ -203,11 +264,27 @@ sync_path() { [ -x /usr/local/lib/litepanel/account-path ] && /usr/local/lib/lit
 # Extensions apps commonly need besides the basics: PostgreSQL, SQLite, BCMath (Laravel) and Redis.
 EXTRA_EXT="pgsql sqlite3 bcmath redis"
 ext_packages() { # version -> its packages for EXTRA_EXT that are not installed yet
-  local e p
+  local e p n
+  if [ "$LP_FAMILY" = rhel ]; then
+    # Remi's names; sqlite3 is part of php-pdo there.
+    n=$(nodot "$1")
+    for p in "php$n-php-pgsql" "php$n-php-bcmath" "php$n-php-pecl-redis6" "php$n-php-pecl-zip"; do
+      rpm -q "$p" >/dev/null 2>&1 || echo "$p"
+    done
+    return 0
+  fi
   for e in $EXTRA_EXT; do
     p="php$1-$e"
     dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'install ok installed' || echo "$p"
   done
+}
+# dnf install of several packages, one by one when that fails (AlmaLinux, Rocky).
+dnf_try() {
+  [ $# -gt 0 ] || return 0
+  dnf install -y -q "$@" >/dev/null 2>&1 && return 0
+  local p rc=0
+  for p in "$@"; do dnf install -y -q "$p" >/dev/null 2>&1 || { echo "Could not install $p."; rc=1; }; done
+  return $rc
 }
 # apt-get install of several packages; when that fails, one by one, so that one missing package
 # (php8.1-redis without the Ondřej Surý repository...) never keeps the others out.
@@ -235,6 +312,13 @@ ensure_cli_extensions() {
     php -m 2>/dev/null | grep -qix redis || dnf install -y -q php-pecl-redis6 >/dev/null 2>&1 || dnf install -y -q php-pecl-redis5 >/dev/null 2>&1 \
       || echo "The PHP redis extension is not offered for this PHP on this system; skipped."
     systemctl try-restart php-fpm >/dev/null 2>&1 || true
+    # Remi's other versions: the same extensions.
+    for v in $(extra_versions); do
+      # shellcheck disable=SC2046
+      dnf_try $(ext_packages "$v") >/dev/null || true
+      systemctl try-restart "$(ver_svc "$v")" >/dev/null 2>&1 || true
+    done
+    link_versions
     return 0
   fi
   for v in $(ls /etc/php 2>/dev/null); do

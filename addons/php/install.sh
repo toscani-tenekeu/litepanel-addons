@@ -11,7 +11,12 @@ if [ "$LP_FAMILY" = rhel ]; then
       fi
     done
   fi
-  dnf install -y -q php-fpm php-cli php-mysqlnd php-gd php-mbstring php-xml php-intl php-opcache php-pdo php-process php-pgsql php-bcmath
+  dnf install -y -q php-fpm php-cli php-mysqlnd php-gd php-mbstring php-xml php-intl php-opcache php-pdo php-process php-pgsql php-bcmath >/dev/null
+  # SELinux: PHP sites that call other servers (updates, APIs, SMTP) need these.
+  if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then
+    setsebool -P httpd_can_network_connect 1 2>/dev/null || true
+    setsebool -P httpd_can_sendmail 1 2>/dev/null || true
+  fi
 else
   apt-get update -qq
   apt-get install -y -qq php-fpm php-cli php-mysql php-curl php-gd php-mbstring php-xml php-zip php-intl >/dev/null
