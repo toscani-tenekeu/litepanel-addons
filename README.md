@@ -8,27 +8,27 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 
 | Addon | What it does | Systems |
 |---|---|---|
-| [nginx](addons/nginx) | A website for every domain and subdomain, with aliases, a suspended page and a "bandwidth limit reached" (509) page for accounts over their package (at once on the core's `account.bandwidth_exceeded` event). A *Websites* page picks each site's document root (`public`, `public/public` for Laravel, `public/dist` for a React or Vue build...) and a single-page app mode | Ubuntu, Debian, AlmaLinux, Rocky |
-| [PHP](addons/php) | PHP-FPM, one on-demand pool per account running as that account's user, with the pgsql, sqlite3, bcmath and redis extensions, plus Composer and WP-CLI. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Apache](addons/apache) | A third web engine behind nginx, picked per website: .htaccess, mod_rewrite, PHP in the account's own PHP-FPM pool. Listens on 127.0.0.1 only. Needs nginx and PHP | Ubuntu, Debian, AlmaLinux, Rocky (EL untested) |
-| [SSL certificates](addons/ssl) | Let's Encrypt for every site, issued when a domain is added and renewed automatically. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky |
-| [MariaDB](addons/mariadb) | Databases for every account, each with its own user. Accounts manage them on a *Databases* page | Ubuntu, Debian, AlmaLinux, Rocky |
-| [DNS server](addons/dns) | PowerDNS: a zone for every domain, and a *DNS records* page for accounts | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Mail](addons/mail) | Postfix, Dovecot and DKIM: mailboxes in each account's home, forwarders, and a *Mail DNS* page | Ubuntu 24.04, Debian 12, AlmaLinux, Rocky (Dovecot 2.3) |
-| [Webmail](addons/webmail) | SnappyMail in the browser for every mailbox. Needs nginx, PHP and Mail | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Alerts](addons/alerts) | Disk, memory, load, services and certificates; alerts by email, Telegram or webhook | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Malware scan](addons/malware) | Weekly ClamAV scan; accounts see and delete what was found | Ubuntu, Debian, AlmaLinux, Rocky |
-| [VPS (containers)](addons/vps) | Accounts run their own Ubuntu, Debian or AlmaLinux servers (Incus), with root over SSH and CPU and memory limits. Needs core 0.5.0 | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Docker](addons/docker) | Docker Engine and Compose; the admin runs Compose stacks from a page. Needs core 0.5.0 | Ubuntu, Debian, AlmaLinux, Rocky |
-| [One-click apps](addons/apps) | WordPress on any domain in one step, with its own database. Needs nginx, PHP and MariaDB | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Backups](addons/backup) | Daily backups of files and databases, optional SFTP copy, restore by the account itself | Ubuntu, Debian, AlmaLinux, Rocky |
-| [SFTP access](addons/sftp) | SFTP for accounts with a password or SSH key; no shell, no tunnels | Ubuntu, Debian, AlmaLinux, Rocky |
-| [SSH access](addons/ssh) | Real shell over SSH per package (keys only by default, no tunnels, optional bubblewrap jail), with the account's own PHP, Node.js, Python | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Node.js apps](addons/nodejs) | Run Node.js apps on a domain, each as the account's user, with versions from nodejs.org | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Python apps](addons/python) | Run Python apps on a domain, each in its own virtual environment, with several Python versions | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Ruby apps](addons/ruby) | Run Ruby apps (Rack, Sinatra, Rails) on a domain, with Bundler and several Ruby versions | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Cron jobs](addons/cron) | Scheduled commands that run as the account's own user, with its PATH (its PHP, Node.js and Python versions) | Ubuntu, Debian, AlmaLinux, Rocky |
-| [Fail2ban](addons/fail2ban) | Bans IPs that keep failing to sign in over SSH or to litePanel | Ubuntu, Debian, AlmaLinux, Rocky |
+| [nginx](addons/nginx) | A website for every domain and subdomain, with aliases, a suspended page and a "bandwidth limit reached" (509) page for accounts over their package (at once on the core's `account.bandwidth_exceeded` event). A *Websites* page picks each site's document root (`public`, `public/public` for Laravel, `public/dist` for a React or Vue build...) and a single-page app mode | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [PHP](addons/php) | PHP-FPM, one on-demand pool per account running as that account's user, with the pgsql, sqlite3, bcmath and redis extensions, plus Composer and WP-CLI. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Apache](addons/apache) | A third web engine behind nginx, picked per website: .htaccess, mod_rewrite, PHP in the account's own PHP-FPM pool. Listens on 127.0.0.1 only. Needs nginx and PHP | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream (EL untested) |
+| [SSL certificates](addons/ssl) | Let's Encrypt for every site, issued when a domain is added and renewed automatically. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [MariaDB](addons/mariadb) | Databases for every account, each with its own user. Accounts manage them on a *Databases* page | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [DNS server](addons/dns) | PowerDNS: a zone for every domain, and a *DNS records* page for accounts | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Mail](addons/mail) | Postfix, Dovecot and DKIM: mailboxes in each account's home, forwarders, and a *Mail DNS* page | Ubuntu 24.04, Debian 12, AlmaLinux, Rocky, CentOS Stream (Dovecot 2.3) |
+| [Webmail](addons/webmail) | SnappyMail in the browser for every mailbox. Needs nginx, PHP and Mail | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Alerts](addons/alerts) | Disk, memory, load, services and certificates; alerts by email, Telegram or webhook | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Malware scan](addons/malware) | Weekly ClamAV scan; accounts see and delete what was found | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [VPS (containers)](addons/vps) | Accounts run their own Ubuntu, Debian or AlmaLinux servers (Incus), with root over SSH and CPU and memory limits. Needs core 0.5.0 | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Docker](addons/docker) | Docker Engine and Compose; the admin runs Compose stacks from a page. Needs core 0.5.0 | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [One-click apps](addons/apps) | WordPress on any domain in one step, with its own database. Needs nginx, PHP and MariaDB | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Backups](addons/backup) | Daily backups of files and databases, optional SFTP copy, restore by the account itself | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [SFTP access](addons/sftp) | SFTP for accounts with a password or SSH key; no shell, no tunnels | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [SSH access](addons/ssh) | Real shell over SSH per package (keys only by default, no tunnels, optional bubblewrap jail), with the account's own PHP, Node.js, Python | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Node.js apps](addons/nodejs) | Run Node.js apps on a domain, each as the account's user, with versions from nodejs.org | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Python apps](addons/python) | Run Python apps on a domain, each in its own virtual environment, with several Python versions | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Ruby apps](addons/ruby) | Run Ruby apps (Rack, Sinatra, Rails) on a domain, with Bundler and several Ruby versions | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Cron jobs](addons/cron) | Scheduled commands that run as the account's own user, with its PATH (its PHP, Node.js and Python versions) | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [Fail2ban](addons/fail2ban) | Bans IPs that keep failing to sign in over SSH or to litePanel | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
 
 ## How the registry is trusted
 
@@ -166,7 +166,7 @@ Scripts run as root with `/bin/bash`, a clean environment and the addon folder a
 
 | Variable | |
 |---|---|
-| `LP_FAMILY` | `debian` (Ubuntu, Debian) or `rhel` (AlmaLinux, Rocky) |
+| `LP_FAMILY` | `debian` (Ubuntu, Debian) or `rhel` (AlmaLinux, Rocky, CentOS Stream) |
 | `LP_ADDON_DIR` | the installed addon folder |
 | `LP_DATA_DIR` | a folder of the addon's own that survives updates |
 | `LP_SETTING_<KEY>` | each setting; booleans are `1` or `0` |
