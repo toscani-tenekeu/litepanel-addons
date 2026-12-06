@@ -84,8 +84,8 @@
         "nginx",
         "php"
       ],
-      "sha256": "f9a591f34bb3689ca8c65ad39084856a6a7aeb91b7453a1f4a8a306237574b83",
-      "size": 6792,
+      "sha256": "17068042f1361db591ae98d1279c6d2516718ffa5d8e23bc1259e8bb96ac9b8f",
+      "size": 6890,
       "translations": {
         "fr": {
           "Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool.": "Apache comme troisième moteur web derrière nginx. Les comptes le choisissent par site pour .htaccess et les apps qui attendent Apache. PHP tourne toujours dans le pool PHP-FPM du compte.",
@@ -98,8 +98,8 @@
           "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site": "Écrit un extrait nginx dans /etc/nginx/litepanel/app qui envoie un site vers Apache, et demande à l'addon nginx de redessiner ce site"
         }
       },
-      "url": "dist/apache-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/apache-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -583,8 +583,8 @@
       ],
       "publisher": "Docker, Inc.",
       "requires": [],
-      "sha256": "a5c6d690109cfdb7d58fe594adc5f609353fac9e1a7a8583f95f2330c3463781",
-      "size": 4045,
+      "sha256": "2a32550036cd77c94479cf0f15d6b816ab7f8047d6b96edc382a71b64a5c2b23",
+      "size": 4584,
       "translations": {
         "fr": {
           "Adds Docker's official package repository and installs Docker Engine and the Compose plugin": "Ajoute le dépôt officiel de Docker et installe Docker Engine et le plugin Compose",
@@ -594,8 +594,8 @@
           "Keeps stacks in /opt/litepanel-stacks": "Garde les stacks dans /opt/litepanel-stacks"
         }
       },
-      "url": "dist/docker-1.0.4.tar.gz",
-      "version": "1.0.4"
+      "url": "dist/docker-1.0.5.tar.gz",
+      "version": "1.0.5"
     },
     {
       "author": "litePanel",
@@ -759,16 +759,16 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "b06d0422d7183aa9a0acee72c53f96e4ce8d83f1935f4d4e67002a9dc8bc6d44",
-      "size": 8783,
+      "sha256": "38f57d1e38e39ca4643d2c2682bce317c7b81e31b057046ea9261802e1ba3feb",
+      "size": 9071,
       "translations": {
         "fr": {
           "A second web engine behind nginx. Accounts pick LiteSpeed (OpenLiteSpeed) for any of their websites: it serves .htaccess rules and PHP over LSAPI, with LSCache for WordPress. nginx keeps ports 80 and 443 and the certificates.": "Un second moteur web derrière nginx. Les comptes choisissent LiteSpeed (OpenLiteSpeed) pour n'importe lequel de leurs sites : il applique les règles .htaccess et exécute PHP via LSAPI, avec LSCache pour WordPress. nginx garde les ports 80 et 443 et les certificats.",
           "LiteSpeed web server": "Serveur web LiteSpeed"
         }
       },
-      "url": "dist/litespeed-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/litespeed-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -1555,8 +1555,8 @@
       ],
       "publisher": "Linux Containers (Incus)",
       "requires": [],
-      "sha256": "b63f18389013cf4138df8ecf2ded7b2049865eb71913f77ec34905a01f1fb2e5",
-      "size": 6911,
+      "sha256": "f232536d7967a46f0c24b6bd3e3c036fbec191cbac260c005814255c24687c83",
+      "size": 7520,
       "translations": {
         "fr": {
           "Accounts run their own Linux servers as Incus system containers: Ubuntu, Debian or AlmaLinux, each with root access over SSH and its own CPU and memory limits.": "Les comptes font tourner leurs propres serveurs Linux sous forme de conteneurs système Incus : Ubuntu, Debian ou AlmaLinux, chacun avec un accès root en SSH et ses propres limites de CPU et de mémoire.",
@@ -1567,8 +1567,8 @@
           "VPS (containers)": "VPS (conteneurs)"
         }
       },
-      "url": "dist/vps-1.1.1.tar.gz",
-      "version": "1.1.1"
+      "url": "dist/vps-1.1.2.tar.gz",
+      "version": "1.1.2"
     },
     {
       "author": "litePanel",
@@ -1609,6 +1609,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796280378,
+  "generated": 1796524834,
   "version": 1
 }
