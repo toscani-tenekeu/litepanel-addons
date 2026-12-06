@@ -10,7 +10,7 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 |---|---|---|
 | [nginx](addons/nginx) | A website for every domain and subdomain, with aliases, a suspended page and a "bandwidth limit reached" (509) page for accounts over their package (at once on the core's `account.bandwidth_exceeded` event). A *Websites* page picks each site's document root (`public`, `public/public` for Laravel, `public/dist` for a React or Vue build...) and a single-page app mode | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
 | [PHP](addons/php) | PHP-FPM, one on-demand pool per account running as that account's user, with the pgsql, sqlite3, bcmath and redis extensions, plus Composer and WP-CLI. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
-| [Apache](addons/apache) | A third web engine behind nginx, picked per website: .htaccess, mod_rewrite, PHP in the account's own PHP-FPM pool. Listens on 127.0.0.1 only. Needs nginx and PHP | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream (EL untested) |
+| [Apache](addons/apache) | A third web engine behind nginx, picked per website: .htaccess, mod_rewrite, PHP in the account's own PHP-FPM pool. Listens on 127.0.0.1 only. Needs nginx and PHP | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
 | [SSL certificates](addons/ssl) | Let's Encrypt for every site, issued when a domain is added and renewed automatically. Needs nginx | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
 | [MariaDB](addons/mariadb) | Databases for every account, each with its own user. Accounts manage them on a *Databases* page | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
 | [DNS server](addons/dns) | PowerDNS: a zone for every domain, and a *DNS records* page for accounts | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
@@ -18,7 +18,7 @@ litePanel installs only what is strictly needed. Everything else, like web serve
 | [Webmail](addons/webmail) | SnappyMail in the browser for every mailbox. Needs nginx, PHP and Mail | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
 | [Alerts](addons/alerts) | Disk, memory, load, services and certificates; alerts by email, Telegram or webhook | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
 | [Malware scan](addons/malware) | Weekly ClamAV scan; accounts see and delete what was found | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
-| [VPS (containers)](addons/vps) | Accounts run their own Ubuntu, Debian or AlmaLinux servers (Incus), with root over SSH and CPU and memory limits. Needs core 0.5.0 | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
+| [VPS (containers)](addons/vps) | Accounts run their own Ubuntu, Debian or AlmaLinux servers (Incus), with root over SSH and CPU and memory limits. Needs core 0.5.0 | Ubuntu, Debian, AlmaLinux 9, Rocky 9, CentOS Stream 9 (Incus has no EL 10 package yet) |
 | [Docker](addons/docker) | Docker Engine and Compose; the admin runs Compose stacks from a page. Needs core 0.5.0 | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
 | [One-click apps](addons/apps) | WordPress on any domain in one step, with its own database. Needs nginx, PHP and MariaDB | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |
 | [Backups](addons/backup) | Daily backups of files and databases, optional SFTP copy, restore by the account itself | Ubuntu, Debian, AlmaLinux, Rocky, CentOS Stream |

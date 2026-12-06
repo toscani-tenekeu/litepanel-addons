@@ -1,6 +1,6 @@
 id = "apache"
 name = "Apache"
-version = "1.0.2"
+version = "1.0.3"
 description = "Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/apache"

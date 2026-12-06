@@ -1,6 +1,6 @@
 id = "docker"
 name = "Docker"
-version = "1.0.4"
+version = "1.0.5"
 description = "Docker Engine and Compose, with a page to run Compose stacks. For the admin only: Docker gives full control of the server."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/docker"

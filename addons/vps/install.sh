@@ -1,6 +1,10 @@
 #!/bin/bash
 . "$LP_ADDON_DIR/lib.sh"
 if [ "$LP_FAMILY" = rhel ]; then
+  . /etc/os-release
+  if [ "${VERSION_ID%%.*}" -ge 10 ]; then
+    echo "Incus is not packaged for $PRETTY_NAME yet (the neil/incus COPR and EPEL have no build for EL 10). Use AlmaLinux, Rocky or CentOS Stream 9, Ubuntu or Debian for VPS." >&2; exit 1
+  fi
   rpm -q epel-release >/dev/null 2>&1 || dnf install -y -q epel-release
   # Incus for AlmaLinux and Rocky comes from its COPR repository, as Incus's documentation says.
   dnf install -y -q dnf-plugins-core >/dev/null
@@ -33,4 +37,5 @@ systemctl restart incus 2>/dev/null || true
 if ! incus storage show default >/dev/null 2>&1; then incus admin init --minimal; fi
 install -d -m 700 "$WORK"
 incus version
+incus_docker_forward
 echo "Incus is ready. Accounts can create containers on their VPS page."
