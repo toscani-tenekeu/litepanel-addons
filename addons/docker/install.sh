@@ -17,5 +17,6 @@ else
 fi
 install -d -m 700 "$STACKS"
 systemctl enable --now docker >/dev/null 2>&1
+incus_docker_forward
 docker version --format 'Docker {{.Server.Version}}'
 docker compose version

@@ -5,6 +5,13 @@ if [ ! -x "$LS/bin/lswsctrl" ]; then
   add_repo
   pkg_install openlitespeed
 fi
+# The RPM only ships an init script (lsws): use the package's own systemd unit, under the name the addon manages.
+if [ "$LP_FAMILY" = rhel ] && [ ! -f /etc/systemd/system/lshttpd.service ] && [ -f "$LS/admin/misc/lshttpd.service" ]; then
+  systemctl stop lsws >/dev/null 2>&1 || true
+  chkconfig lsws off >/dev/null 2>&1 || true
+  install -m 644 "$LS/admin/misc/lshttpd.service" /etc/systemd/system/lshttpd.service
+  systemctl daemon-reload
+fi
 # The package starts the server with its own settings (port 80 and 7080 on every address): put ours in at once.
 systemctl stop lshttpd >/dev/null 2>&1 || true
 ensure_lsphp "$(default_php)" || echo "PHP $(default_php) for LiteSpeed could not be installed now; it is tried again when a site needs it."

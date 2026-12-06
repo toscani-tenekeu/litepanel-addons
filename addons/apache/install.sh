@@ -10,6 +10,9 @@ echo "$p" > "$LP_DATA_DIR/port"; touch "$DOMAINS"; chmod 600 "$DOMAINS"
 
 if [ "$LP_FAMILY" = rhel ]; then
   dnf install -y -q httpd >/dev/null
+  # httpd.conf listens on port 80, which nginx owns: Apache only listens where litepanel.conf says.
+  sed -i 's/^Listen 80$/# Listen 80 (litePanel: nginx keeps port 80)/' /etc/httpd/conf/httpd.conf
+  [ -f /etc/httpd/conf.d/ssl.conf ] && sed -i 's/^Listen 443 https$/# Listen 443 https (litePanel: nginx keeps port 443)/' /etc/httpd/conf.d/ssl.conf
   if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then
     command -v semanage >/dev/null 2>&1 || dnf install -y -q policycoreutils-python-utils >/dev/null 2>&1 || true
     semanage port -a -t http_port_t -p tcp "$p" 2>/dev/null || semanage port -m -t http_port_t -p tcp "$p" 2>/dev/null || true

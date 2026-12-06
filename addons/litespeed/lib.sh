@@ -36,6 +36,10 @@ add_repo() {
   if [ "$LP_FAMILY" = rhel ]; then
     local major="${VERSION_ID%%.*}" arch; arch=$(uname -m)
     dnf install -y -q epel-release >/dev/null 2>&1 || true
+    # lsphp's gd extension links to gd3php, which comes from Remi's safe repository.
+    rpm -q remi-release >/dev/null 2>&1 || dnf install -y -q "https://rpms.remirepo.net/enterprise/remi-release-$major.rpm" >/dev/null 2>&1 || true
+    # EL 10 refuses SHA-1 keys: its packages are signed with LiteSpeed's 2025 key.
+    local key=RPM-GPG-KEY-litespeed; [ "$major" -ge 10 ] && key=RPM-GPG-KEY-litespeed2025
     cat > /etc/yum.repos.d/litespeed.repo <<REPO
 $MARK
 [litespeed]
@@ -43,13 +47,13 @@ name=LiteSpeed Technologies
 baseurl=https://rpms.litespeedtech.com/centos/$major/$arch/
 enabled=1
 gpgcheck=1
-gpgkey=https://rpms.litespeedtech.com/centos/RPM-GPG-KEY-litespeed
+gpgkey=https://rpms.litespeedtech.com/centos/$key
 [litespeed-update]
 name=LiteSpeed Technologies updates
 baseurl=https://rpms.litespeedtech.com/centos/$major/update/$arch/
 enabled=1
 gpgcheck=1
-gpgkey=https://rpms.litespeedtech.com/centos/RPM-GPG-KEY-litespeed
+gpgkey=https://rpms.litespeedtech.com/centos/$key
 REPO
   else
     command -v gpg >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gnupg >/dev/null
