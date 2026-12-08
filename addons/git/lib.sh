@@ -14,7 +14,7 @@ git_as() { # user dir args...
 }
 ensure_key() { # user
   local u=$1 k; k=$(key_of "$u")
-  [ -f "$k" ] && return 0
+  runuser -u "$u" -- test -f "$k" && return 0
   runuser -u "$u" -- sh -c 'mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"' 
   runuser -u "$u" -- env HOME="/home/$u" ssh-keygen -q -t ed25519 -N '' -C "litepanel-deploy-$u@$(hostname -f 2>/dev/null || hostname)" -f "$k"
 }
@@ -49,7 +49,7 @@ set_deploy() { # user domain text ("-" or empty: none)
 
 # Guesses the steps from the repository's files, read as the account: Laravel, Composer, Node.js, Python, Ruby.
 detect_deploy() { # user dir
-  ( cd "$2" && as_user "$1" python3 -I -c '
+  ( as_user "$1" env --chdir="$2" python3 -I -c '
 import json, os, re
 out = []
 if os.path.isfile("composer.json"):
@@ -113,7 +113,7 @@ PHP_ADDON=/var/lib/litepanel-addons/installed/php
 PHP_DATA=/var/lib/litepanel-addons/data/php
 PHPBIN_DIR=/var/lib/litepanel-git/php   # <user>__<domain>/php: a link to the PHP binary of the deploy
 php_constraint() { # dir -> the "php" requirement of composer.json, read as the account (empty: none)
-  ( cd "$2" && as_user "$1" python3 -I -c '
+  ( as_user "$1" env --chdir="$2" python3 -I -c '
 import json
 try:
     r = json.load(open("composer.json")).get("require") or {}

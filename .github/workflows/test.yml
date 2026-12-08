@@ -1,0 +1,20 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Script checks and home folder safety
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax of every script
+        run: find addons tests -name '*.sh' -print0 | xargs -0 -n1 bash -n
+      - name: Root scripts do not follow links in a home
+        run: sudo LP_DISPOSABLE=1 bash tests/home-safety.sh

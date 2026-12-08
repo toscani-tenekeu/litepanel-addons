@@ -164,6 +164,12 @@ map $server_name $lp_php_admin {
   printf '%s\n' "$out" > "$INIMAP.new" && mv -f "$INIMAP.new" "$INIMAP"
 }
 
+# Folders in the home are made by the account itself, never by root (it may have put a link in their place).
+home_dir() { # user mode path
+  runuser -u "$1" -- sh -c 'cd / && mkdir -p -- "$2" && chmod "$1" -- "$2"' sh "$2" "$3" ||
+    echo "Could not prepare $3. Check what is there." >&2
+}
+
 write_pool() { # user [version]
   local u=$1 ver="${2:-}" mem up kids disable="" POOLD=$POOLD SOCKDIR=$SOCKDIR name=$1
   [ -f "$INIMAP" ] || write_ini_map
@@ -173,7 +179,7 @@ write_pool() { # user [version]
   up=$(num "${LP_SETTING_UPLOAD_MB:-}" 64)
   kids=$(num "${LP_SETTING_MAX_CHILDREN:-}" 5)
   [ "${LP_SETTING_BLOCK_SHELL:-1}" = "1" ] && disable="exec,passthru,shell_exec,system,proc_open,popen,pcntl_exec"
-  install -d -m 700 -o "$u" -g "$u" "/home/$u/tmp"
+  home_dir "$u" 700 "/home/$u/tmp"
   cat > "$POOLD/lp-$u.conf" <<CONF
 ; Managed by litePanel (PHP addon). Changes here are overwritten.
 [lp-$u]
@@ -200,7 +206,7 @@ php_admin_flag[expose_php] = off
 php_admin_flag[log_errors] = on
 php_admin_value[error_log] = /home/$u/logs/php-error.log
 CONF
-  install -d -m 755 -o "$u" -g "$u" "/home/$u/logs"
+  home_dir "$u" 755 "/home/$u/logs"
   cat > "$SNIP/$name.conf" <<CONF
 # Managed by litePanel (PHP addon).
 # Also /index.php/some/path (PATH_INFO), which apps like Nextcloud and Joomla use.

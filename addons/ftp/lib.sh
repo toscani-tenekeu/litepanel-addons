@@ -50,7 +50,7 @@ configure() {
     rm -f $c/CertFile
     echo no > $c/PAMAuthentication; echo no > $c/UnixAuthentication
     echo 8 > $c/MaxClientsPerIP
-    echo 1 > $c/CreateHomeDir; echo 133 022 > $c/Umask
+    rm -f $c/CreateHomeDir; echo 133 022 > $c/Umask
     [ -n "${LP_SETTING_PUBLIC_IP:-}" ] && echo "$LP_SETTING_PUBLIC_IP" > $c/ForcePassiveIP || rm -f $c/ForcePassiveIP
     ln -sf ../conf/PureDB /etc/pure-ftpd/auth/40PureDB
     rm -f /etc/pure-ftpd/auth/65unix /etc/pure-ftpd/auth/70pam
@@ -60,7 +60,7 @@ configure() {
     set_opt() { if grep -qE "^#?\s*$1\s" "$f"; then sed -i -E "s|^#?\s*$1\s.*|$1 $2|" "$f"; else echo "$1 $2" >> "$f"; fi; }
     set_opt PureDB "$PDB"; set_opt ChrootEveryone yes; set_opt NoAnonymous yes; set_opt DontResolve yes
     set_opt MinUID 1000; set_opt TLS 1; set_opt PassivePortRange "$lo $hi"; set_opt PAMAuthentication no
-    set_opt UnixAuthentication no; set_opt CreateHomeDir yes; set_opt Umask "133:022"; set_opt CertFile "$PEM"
+    set_opt UnixAuthentication no; set_opt CreateHomeDir no; set_opt Umask "133:022"; set_opt CertFile "$PEM"
     set_opt MaxClientsPerIP 8
   fi
   systemctl enable "$(svc)" >/dev/null 2>&1 || true

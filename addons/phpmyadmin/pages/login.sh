@@ -8,7 +8,7 @@ q() { mariadb --protocol=socket -uroot -N -B -e "$1"; }
 [ -n "$(q "SELECT 1 FROM information_schema.SCHEMATA WHERE SCHEMA_NAME='$db'")" ] || { echo "Database not found." >&2; exit 1; }
 rnd() { head -c 64 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | cut -c1-"$1"; }
 u="lpsso_$(rnd 10 | tr 'A-Z' 'a-z')"; pw=$(rnd 32); tok=$(rnd 40)
-q "CREATE USER '$u'@'localhost' IDENTIFIED BY '$pw'; GRANT ALL PRIVILEGES ON \`$db\`.* TO '$u'@'localhost';"
+q "CREATE USER '$u'@'localhost' IDENTIFIED BY '$pw'; GRANT ALL PRIVILEGES ON \`${db//_/\\_}\`.* TO '$u'@'localhost';"
 systemd-run --quiet --collect --on-active=8h --unit="lp-pmasso-$u" \
   /usr/bin/mariadb --protocol=socket -uroot -e "DROP USER IF EXISTS '$u'@'localhost'" >/dev/null 2>&1 || true
 install -d -m 770 -o root -g "$PUSER" "$SSOD"

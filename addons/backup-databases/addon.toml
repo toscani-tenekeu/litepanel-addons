@@ -1,6 +1,6 @@
 id = "backup-databases"
 name = "Backup: databases"
-version = "1.0.0"
+version = "1.0.1"
 description = "Backs up an account's MariaDB, PostgreSQL and MongoDB databases with their users and passwords, and restores all of them or one database."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/backup-databases"

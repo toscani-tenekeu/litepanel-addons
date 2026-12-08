@@ -17,6 +17,9 @@ if [ -d "$dir/databases/mariadb" ] && command -v mariadb >/dev/null; then
     grep -E "^(CREATE USER IF NOT EXISTS|GRANT) " "$dir/databases/mariadb/users.sql" | grep -E "[\`']${u}_[a-z0-9_]*[\`']@" | mariadb || true
   fi
   mariadb -e "FLUSH PRIVILEGES" || true
+  # Backups made before 1.0.1 can hold grants on a name pattern.
+  ma=/var/lib/litepanel-addons/installed/mariadb
+  [ ! -f "$ma/lib.sh" ] || ( . "$ma/lib.sh"; ! declare -F narrow_grants >/dev/null || narrow_grants ) || true
 fi
 if [ -d "$dir/databases/postgresql" ] && command -v psql >/dev/null; then
   pg() { runuser -u postgres -- psql -X -q -t -A -d postgres -c "$1"; }

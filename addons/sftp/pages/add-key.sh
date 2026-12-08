@@ -12,6 +12,6 @@ fp=$(ssh-keygen -l -f "$tmp" 2>/dev/null | awk '{print $2}') || true
 # Written as the account's own user, in its own .ssh folder.
 h="/home/$LP_USER"
 runuser -u "$LP_USER" -- sh -c 'umask 077; mkdir -p "$1/.ssh" && touch "$1/.ssh/authorized_keys" && chmod 700 "$1/.ssh" && chmod 600 "$1/.ssh/authorized_keys"' sh "$h"
-if grep -qF -- "$k" "/home/$LP_USER/.ssh/authorized_keys"; then echo "This key is already added."; exit 0; fi
+if runuser -u "$LP_USER" -- grep -qF -- "$k" "$h/.ssh/authorized_keys"; then echo "This key is already added."; exit 0; fi
 printf '%s\n' "$k" | runuser -u "$LP_USER" -- sh -c 'cat >> "$1/.ssh/authorized_keys"' sh "$h"
 echo "Key added ($fp)."

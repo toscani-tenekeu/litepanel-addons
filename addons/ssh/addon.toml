@@ -1,6 +1,6 @@
 id = "ssh"
 name = "SSH access"
-version = "1.0.2"
+version = "1.0.3"
 description = "Real shell access over SSH for hosting accounts, per package: git, PHP, Node.js, Python, Ruby, Composer and WP-CLI with the account's own versions. Keys only by default, no tunnels, and an optional jail. Everything is on by default: turn it off per package or per account."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ssh"

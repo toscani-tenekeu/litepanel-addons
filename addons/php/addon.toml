@@ -1,6 +1,6 @@
 id = "php"
 name = "PHP"
-version = "1.5.1"
+version = "1.5.2"
 description = "Runs PHP sites. Each account gets its own PHP-FPM pool that starts only when a page is requested."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/php"

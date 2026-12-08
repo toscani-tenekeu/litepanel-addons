@@ -11,7 +11,7 @@ if [ -z "$pass" ]; then pass=$(genpass); shown=1; else shown=0; fi
 if ! check_pass "$pass"; then echo "The password can use letters, digits and !#%+,.:=?@^_~- (8 to 64 characters)." >&2; exit 1; fi
 sql "CREATE DATABASE \`$name\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
      CREATE USER '$name'@'localhost' IDENTIFIED BY '$pass';
-     GRANT ALL PRIVILEGES ON \`$name\`.* TO '$name'@'localhost';"
+     GRANT ALL PRIVILEGES ON \`${name//_/\\_}\`.* TO '$name'@'localhost';"
 echo "Database $name is ready."
 echo "Host: localhost   User: $name"
 if [ "$shown" = 1 ]; then echo "Password: $pass   (shown only once)"; fi

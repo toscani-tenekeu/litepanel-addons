@@ -3,12 +3,12 @@
 U="$LP_USER"; d="$LP_INPUT_DOMAIN"; app="$LP_INPUT_APP"
 case " $APPS_LIST " in *" $app "*) ;; *) echo "Unknown app." >&2; exit 1 ;; esac
 root="/home/$U/sites/$d/public"
-[ -d "$root" ] || { echo "$d has no website folder. Pick a domain or subdomain (not an alias), with the nginx addon on." >&2; exit 1; }
+as_user test -d "$root" || { echo "$d has no website folder. Pick a domain or subdomain (not an alias), with the nginx addon on." >&2; exit 1; }
 [ ! -f "$(reg_file "$U" "$d")" ] || { echo "An app is already installed on $d." >&2; exit 1; }
 [ ! -f "/etc/nginx/litepanel/app/$d.conf" ] || { echo "$d runs a Node.js or Python app. Pick another domain." >&2; exit 1; }
 # Only an empty folder, or the "is ready" placeholder.
-others=$(find "$root" -mindepth 1 -maxdepth 1 ! -name index.html | head -1)
-if [ -n "$others" ] || { [ -f "$root/index.html" ] && ! grep -q 'is ready' "$root/index.html"; }; then
+others=$(as_user find "$root" -mindepth 1 -maxdepth 1 ! -name index.html | head -1)
+if [ -n "$others" ] || { as_user test -f "$root/index.html" && ! as_user grep -q 'is ready' "$root/index.html"; }; then
   echo "The folder sites/$d/public isn't empty. Move or delete its files first." >&2; exit 1
 fi
 email="$LP_INPUT_ADMIN_EMAIL"
@@ -20,7 +20,7 @@ apass="${LP_INPUT_ADMIN_PASSWORD:-}"; shown=0
 if [ -z "$apass" ]; then apass="$(genpass 16)Aa1"; shown=1; fi
 [ ${#apass} -ge 12 ] || { echo "Use an admin password of at least 12 characters." >&2; exit 1; }
 scheme=$(site_scheme "$d")
-if [ -f "$root/index.html" ]; then runuser -u "$U" -- rm -f -- "$root/index.html"; fi
+as_user rm -f -- "$root/index.html"
 DB=""; ADMIN_PATH=""; VERSION=""; EXTRA=""; done_ok=0
 # Whatever stops the install (an error, a full disk), nothing half-installed stays behind.
 cleanup() {

@@ -1,6 +1,6 @@
 id = "sqlite"
 name = "SQLite"
-version = "1.0.2"
+version = "1.0.3"
 description = "SQLite: databases that are single files in an account's folder, with nothing running. Installs the sqlite3 tool and the PHP SQLite driver."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sqlite"

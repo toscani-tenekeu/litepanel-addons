@@ -2,7 +2,7 @@
 . "$LP_ADDON_DIR/lib.sh"
 u="$LP_USER"; f="/home/$u/.ssh/authorized_keys"
 rows=()
-if [ -f "$f" ]; then
+if runuser -u "$u" -- test -f "$f"; then
   while IFS= read -r line; do
     [[ "$line" =~ ^(ssh-|ecdsa-|sk-) ]] || continue
     id=$(printf '%s' "$line" | sha1sum | cut -c1-12)

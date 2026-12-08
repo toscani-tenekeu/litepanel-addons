@@ -25,7 +25,9 @@ setv() { # file key value
   { grep -v "^$k=" "$f" || true; printf '%s=%s\n' "$k" "$v"; } > "$tmp"
   chmod 600 "$tmp"; mv -f "$tmp" "$f"
 }
-as_user() { runuser -u "$1" -- env HOME="/home/$1" "${@:2}"; }
+# AS_DIR, when set, is the folder the command starts in, entered by the account itself.
+AS_DIR=""
+as_user() { runuser -u "$1" -- env ${AS_DIR:+"--chdir=$AS_DIR"} HOME="/home/$1" "${@:2}"; }
 apps_of() { local f; for f in "$APPS/$1"/*; do [ -f "$f" ] && basename "$f"; done; return 0; }
 valid_folder() { [[ "$1" =~ ^[A-Za-z0-9._/-]{1,200}$ ]] && [[ "/$1/" != *"/../"* ]] && [[ "/$1/" != *"/./"* ]]; }
 # "apps/x/" or "/apps/x" -> "apps/x"
@@ -152,7 +154,7 @@ free_port() {
 
 # Guesses the start command, build command and static folder from the app's files, read as the account.
 detect() { # user dir -> start<US>build<US>static (\x1f between)
-  ( cd "$2" 2>/dev/null && detect_app "$1" ) || true
+  ( AS_DIR="$2"; detect_app "$1" ) 2>/dev/null || true
 }
 
 # Writes the install and build steps run as the account (a script the account can read, not change).
