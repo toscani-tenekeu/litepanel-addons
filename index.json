@@ -77,15 +77,16 @@
         "Writes Apache settings in /etc/apache2/litepanel (/etc/httpd/litepanel on AlmaLinux and Rocky) and one virtual host per website that uses Apache",
         "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site",
         "Runs PHP through the account's PHP-FPM pool (proxy_fcgi), so files run as the account",
-        "Reads the visitor's address from nginx (mod_remoteip) so logs and apps see the real client address"
+        "Reads the visitor's address from nginx (mod_remoteip) so logs and apps see the real client address",
+        "Turns off Apache modules that websites do not need and that .htaccess rules could reach (other proxies, Lua, status and info pages)"
       ],
       "publisher": "The Apache Software Foundation",
       "requires": [
         "nginx",
         "php"
       ],
-      "sha256": "17068042f1361db591ae98d1279c6d2516718ffa5d8e23bc1259e8bb96ac9b8f",
-      "size": 6890,
+      "sha256": "653d42edfecfe877885fd40b2a4f2dc94eaccea05967bd044e40ff7f168c7473",
+      "size": 8122,
       "translations": {
         "fr": {
           "Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool.": "Apache comme troisième moteur web derrière nginx. Les comptes le choisissent par site pour .htaccess et les apps qui attendent Apache. PHP tourne toujours dans le pool PHP-FPM du compte.",
@@ -93,13 +94,14 @@
           "Installs Apache (apache2 on Ubuntu and Debian, httpd on AlmaLinux and Rocky) with mod_rewrite, mod_remoteip and proxy_fcgi": "Installe Apache (apache2 sur Ubuntu et Debian, httpd sur AlmaLinux et Rocky) avec mod_rewrite, mod_remoteip et proxy_fcgi",
           "Reads the visitor's address from nginx (mod_remoteip) so logs and apps see the real client address": "Lit l'adresse du visiteur transmise par nginx (mod_remoteip) pour que les journaux et les apps voient la vraie adresse du client",
           "Runs PHP through the account's PHP-FPM pool (proxy_fcgi), so files run as the account": "Fait tourner PHP dans le pool PHP-FPM du compte (proxy_fcgi), donc les fichiers tournent avec le compte",
+          "Turns off Apache modules that websites do not need and that .htaccess rules could reach (other proxies, Lua, status and info pages)": "Désactive les modules Apache dont les sites n'ont pas besoin et que des règles .htaccess pourraient atteindre (autres proxys, Lua, pages status et info)",
           "Web": "Web",
           "Writes Apache settings in /etc/apache2/litepanel (/etc/httpd/litepanel on AlmaLinux and Rocky) and one virtual host per website that uses Apache": "Écrit les réglages d'Apache dans /etc/apache2/litepanel (/etc/httpd/litepanel sur AlmaLinux et Rocky) et un hôte virtuel par site qui utilise Apache",
           "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site": "Écrit un extrait nginx dans /etc/nginx/litepanel/app qui envoie un site vers Apache, et demande à l'addon nginx de redessiner ce site"
         }
       },
-      "url": "dist/apache-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/apache-1.0.5.tar.gz",
+      "version": "1.0.5"
     },
     {
       "author": "litePanel",
@@ -544,15 +546,15 @@
       "permissions": [
         "Installs PowerDNS with a SQLite database (from EPEL on AlmaLinux and Rocky)",
         "Replaces the PowerDNS config file (the original is kept as .orig)",
-        "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page"
+        "Answers DNS on port 53 of this server's own addresses and opens it in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow TCP and UDP 53 yourself"
       ],
       "publisher": "PowerDNS",
       "requires": [],
-      "sha256": "977488c1a47017a7075a50f4aa12a8bf6242dd99c778f6da4ccc69405bd892ab",
-      "size": 7644,
+      "sha256": "3c9fe9731833be6ef000a72fbc32ca4ad4d76dab2593d2d757e5c7cb61a0183f",
+      "size": 7745,
       "translations": {
         "fr": {
-          "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page": "Répond au DNS sur le port 53 des adresses de ce serveur : autorisez TCP et UDP 53 sur la page Pare-feu",
+          "Answers DNS on port 53 of this server's own addresses and opens it in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow TCP and UDP 53 yourself": "Répond au DNS sur le port 53 des adresses de ce serveur et l'ouvre dans ufw ou firewalld (litePanel 0.30 ou plus récent) ; sur la page Pare-feu de litePanel, autorisez vous-même TCP et UDP 53",
           "DNS server": "Serveur DNS",
           "Hosts the DNS for your domains with PowerDNS. Zones are made when a domain is added, and accounts edit their own records.": "Héberge le DNS de vos domaines avec PowerDNS. Les zones sont créées à l'ajout d'un domaine, et les comptes gèrent leurs propres enregistrements.",
           "Installs PowerDNS with a SQLite database (from EPEL on AlmaLinux and Rocky)": "Installe PowerDNS avec une base SQLite (depuis EPEL sur AlmaLinux et Rocky)",
@@ -560,8 +562,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/dns-1.0.6.tar.gz",
-      "version": "1.0.6"
+      "url": "dist/dns-1.0.7.tar.gz",
+      "version": "1.0.7"
     },
     {
       "author": "litePanel",
@@ -677,20 +679,20 @@
       "permissions": [
         "Installs Pure-FTPd (from EPEL on AlmaLinux and Rocky) with its own user list: Linux passwords cannot sign in to FTP",
         "Uses the panel's certificate for TLS (a self-signed one until the panel has HTTPS)",
-        "Listens on port 21 and a passive port range: open them on the Firewall page"
+        "Listens on port 21 and a passive port range, opened in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, open them yourself"
       ],
       "publisher": "Pure-FTPd",
       "requires": [],
-      "sha256": "a00ab75b43e4d07a78009207581f3a6abae082b68d752ff4fbd3424108ef65e5",
-      "size": 5466,
+      "sha256": "8bcbd9bbbbabfeb5ab12a6dc14efd5c1b876d675778809b19df043d2a9e3631a",
+      "size": 5532,
       "translations": {
         "fr": {
           "FTP accounts": "Comptes FTP",
           "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice.": "Des comptes FTP pour les comptes d'hébergement (Pure-FTPd) : chacun ouvre un dossier choisi du compte, chiffré avec TLS. Pour les personnes et outils qui ont besoin de FTP ; SFTP reste le choix le plus sûr."
         }
       },
-      "url": "dist/ftp-1.1.1.tar.gz",
-      "version": "1.1.1"
+      "url": "dist/ftp-1.1.2.tar.gz",
+      "version": "1.1.2"
     },
     {
       "author": "litePanel",
@@ -759,16 +761,16 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "a77ded6872dd565b4433310b35e2de4fb9d9b58a0e1584bfcd714b549c603937",
-      "size": 9207,
+      "sha256": "1aadc9b505ab7d144b0a10667811f5d4be17576067841cebb604c9f27c56177e",
+      "size": 9814,
       "translations": {
         "fr": {
           "A second web engine behind nginx. Accounts pick LiteSpeed (OpenLiteSpeed) for any of their websites: it serves .htaccess rules and PHP over LSAPI, with LSCache for WordPress. nginx keeps ports 80 and 443 and the certificates.": "Un second moteur web derrière nginx. Les comptes choisissent LiteSpeed (OpenLiteSpeed) pour n'importe lequel de leurs sites : il applique les règles .htaccess et exécute PHP via LSAPI, avec LSCache pour WordPress. nginx garde les ports 80 et 443 et les certificats.",
           "LiteSpeed web server": "Serveur web LiteSpeed"
         }
       },
-      "url": "dist/litespeed-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/litespeed-1.0.5.tar.gz",
+      "version": "1.0.5"
     },
     {
       "author": "litePanel",
@@ -786,25 +788,25 @@
       "permissions": [
         "Installs Postfix, Dovecot and OpenDKIM (on AlmaLinux and Rocky from EPEL, with the CRB repository turned on) and replaces their main settings",
         "Stores mail in /home/<user>/mail, owned by each account",
-        "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page",
+        "Opens ports 25, 465, 587, 993 and 995 in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow them yourself",
         "When nginx is installed, answers for autoconfig.<domain> and autodiscover.<domain> of each mail domain (file /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)"
       ],
       "publisher": "Postfix, Dovecot",
       "requires": [],
-      "sha256": "5cd2917806e29deaff94c1374d99e57b4f5349b7645aa2621e8ff4cb0bfd8acf",
-      "size": 18123,
+      "sha256": "c5b0a7677fca74904a7b7a18bc4e3fb6b1734d737f5d25b08d7b166e22d03247",
+      "size": 18192,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
           "Installs Postfix, Dovecot and OpenDKIM (on AlmaLinux and Rocky from EPEL, with the CRB repository turned on) and replaces their main settings": "Installe Postfix, Dovecot et OpenDKIM (depuis EPEL sur AlmaLinux et Rocky, avec le dépôt CRB activé) et remplace leurs réglages principaux",
           "Mail": "Messagerie",
-          "Needs ports 25, 465, 587, 993 and 995 open on the Firewall page": "Nécessite les ports 25, 465, 587, 993 et 995 ouverts sur la page Pare-feu",
+          "Opens ports 25, 465, 587, 993 and 995 in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow them yourself": "Ouvre les ports 25, 465, 587, 993 et 995 dans ufw ou firewalld (litePanel 0.30 ou plus récent) ; sur la page Pare-feu de litePanel, autorisez-les vous-même",
           "Stores mail in /home/<user>/mail, owned by each account": "Stocke le courrier dans /home/<utilisateur>/mail, appartenant à chaque compte",
           "When nginx is installed, answers for autoconfig.<domain> and autodiscover.<domain> of each mail domain (file /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)": "Si nginx est installé, répond pour autoconfig.<domaine> et autodiscover.<domaine> de chaque domaine de messagerie (fichier /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)"
         }
       },
-      "url": "dist/mail-1.3.1.tar.gz",
-      "version": "1.3.1"
+      "url": "dist/mail-1.3.2.tar.gz",
+      "version": "1.3.2"
     },
     {
       "author": "litePanel",
@@ -956,19 +958,19 @@
         "Lets each account serve a website from another folder of its home (like public/public for Laravel or public/dist for a React or Vue app), and send unknown paths to index.html for single-page apps",
         "Installs the sqlite3 tool and a timer (litepanel-nginx-bandwidth.timer, every 10 minutes) that reads the panel's traffic records, read-only",
         "Serves a \"bandwidth limit reached\" page (HTTP 509) for the websites of an account that used up its package's bandwidth for the month",
-        "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page"
+        "Opens ports 80 and 443 in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow them yourself"
       ],
       "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "f97fcb82e200eb07ff7f82361fe3060eca1847ce0b289b026118589116e37b65",
-      "size": 17798,
+      "sha256": "2a40a5fbd45dbdb52f398e1d197ef258de6f1a97d65687e032b64bd80fce287b",
+      "size": 17952,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
           "Installs nginx": "Installe nginx",
           "Installs the sqlite3 tool and a timer (litepanel-nginx-bandwidth.timer, every 10 minutes) that reads the panel's traffic records, read-only": "Installe l'outil sqlite3 et un minuteur (litepanel-nginx-bandwidth.timer, toutes les 10 minutes) qui lit les relevés de trafic du panneau, en lecture seule",
           "Lets each account serve a website from another folder of its home (like public/public for Laravel or public/dist for a React or Vue app), and send unknown paths to index.html for single-page apps": "Permet à chaque compte de servir un site depuis un autre dossier de son répertoire (comme public/public pour Laravel ou public/dist pour une app React ou Vue), et d'envoyer les chemins inconnus vers index.html pour les applications monopages",
-          "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page": "N'ouvre rien dans le pare-feu : autorisez les ports 80 et 443 sur la page Pare-feu",
+          "Opens ports 80 and 443 in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow them yourself": "Ouvre les ports 80 et 443 dans ufw ou firewalld (litePanel 0.30 ou plus récent) ; sur la page Pare-feu de litePanel, autorisez-les vous-même",
           "Serves a \"bandwidth limit reached\" page (HTTP 509) for the websites of an account that used up its package's bandwidth for the month": "Affiche une page « limite de bande passante atteinte » (HTTP 509) pour les sites d'un compte qui a épuisé la bande passante de son forfait du mois",
           "Serves a website for every domain and subdomain you add. Needed by PHP and SSL.": "Sert un site web pour chaque domaine et sous-domaine ajouté. Nécessaire pour PHP et SSL.",
           "Web": "Web",
@@ -976,8 +978,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.4.2.tar.gz",
-      "version": "1.4.2"
+      "url": "dist/nginx-1.4.4.tar.gz",
+      "version": "1.4.4"
     },
     {
       "author": "litePanel",
@@ -1609,6 +1611,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796693638,
+  "generated": 1796715781,
   "version": 1
 }
