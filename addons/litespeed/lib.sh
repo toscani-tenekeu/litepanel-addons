@@ -117,15 +117,22 @@ write_main() { # (reads the registry)
   local d u names maps="" vh="" wu; wu=$(web_user)
   for d in $(domains); do
     u=$(owner_of "$d"); id "$u" >/dev/null 2>&1 || continue
+    site_safe "$u" "$d" || continue
     names=$(names_of "$d"); names=${names// /, }
+    # Links are followed only when they and their target have the same owner (OpenLiteSpeed also
+    # refuses a website folder that is such a link when it loads), and only files of the account
+    # (or root's, outside the folders denied below) are served, even if the folder is swapped later.
     vh="$vh
 virtualHost lp-$d {
   vhRoot                  /home/$u/sites/$d/
   configFile              \$SERVER_ROOT/conf/vhosts/lp-$d/vhconf.conf
-  allowSymbolLink         1
+  allowSymbolLink         2
+  forceStrictOwnership    1
   enableScript            1
   restrained              1
   setUIDMode              2
+  user                    $u
+  group                   $u
 }
 "
     maps="$maps  map                     lp-$d $names
@@ -189,17 +196,25 @@ tuning {
   quicEnable              0
 }
 
+# Checked against the real path of every file served (checkSymbolLink 1).
 accessDenyDir {
   dir                     /
   dir                     /etc/*
   dir                     /dev/*
+  dir                     /proc/*
+  dir                     /sys/*
+  dir                     /root/*
+  dir                     /run/*
+  dir                     /var/*
+  dir                     /tmp/*
+  dir                     /boot/*
   dir                     conf/*
   dir                     admin/conf/*
 }
 
 fileAccessControl {
   followSymbolLink        2
-  checkSymbolLink         0
+  checkSymbolLink         1
   requiredPermissionMask  000
   restrictedPermissionMask 000
 }
@@ -338,6 +353,29 @@ phpIniOverride {
   php_admin_flag expose_php off
 }
 EOF
+}
+
+# The website folder must be a real folder of the account: every part of its path below the home is
+# the account's own, and a link there must point to the account's own folder inside its home.
+site_safe() { # user domain
+  local u=$1 d=$2 home="/home/$1" p rel part cur r
+  p="$home/sites/$d/$(doc_root "$u" "$d")"
+  r=$(realpath -e -- "$p" 2>/dev/null) || return 0   # not there (yet): OpenLiteSpeed only skips it
+  case "$r" in "$home"/?*) ;; *) echo "The website folder of $d leads outside the home of $u; $d is left out of LiteSpeed until it is fixed." >&2; return 1 ;; esac
+  rel=${p#"$home"/}; cur=$home
+  local IFS=/
+  for part in $rel; do
+    [ -n "$part" ] || continue
+    cur="$cur/$part"
+    if [ -L "$cur" ]; then
+      if [ "$(stat -c %U -- "$cur")" != "$u" ] || [ "$(stat -L -c %U -- "$cur" 2>/dev/null)" != "$u" ]; then
+        echo "The website folder of $d goes through a link to files that are not $u's; $d is left out of LiteSpeed until it is fixed." >&2; return 1
+      fi
+    elif [ -e "$cur" ] && [ "$(stat -c %U -- "$cur")" != "$u" ]; then
+      echo "Part of the website folder of $d ($cur) does not belong to $u; $d is left out of LiteSpeed until it is fixed." >&2; return 1
+    fi
+  done
+  return 0
 }
 
 # Writes the whole configuration from the registry and reloads OpenLiteSpeed.
