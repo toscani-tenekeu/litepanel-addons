@@ -262,6 +262,6 @@ How the panel treats your source:
 - Your addons are marked with your source's name, and the install dialog warns that litePanel did not review them.
 - An addon updates only from the source it was installed from.
 
+## License
 
-
-[AGPL-3.0](LICENSE), like litePanel.
+litePanel addons are free software under the [GNU AGPL-3.0](LICENSE).
