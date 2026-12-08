@@ -93,7 +93,8 @@ $MARK Changes here are overwritten.
     CustomLog $LOGD/lp-$d.access.log litepanel
     <Directory $root>
         Options -Indexes +SymLinksIfOwnerMatch
-        AllowOverride All
+        # .htaccess may set everything except following other owners' links.
+        AllowOverride AuthConfig FileInfo Indexes Limit Options=Indexes,MultiViews,ExecCGI,IncludesNOEXEC,SymLinksIfOwnerMatch
         Require all granted
     </Directory>
     <FilesMatch "\.php\$">

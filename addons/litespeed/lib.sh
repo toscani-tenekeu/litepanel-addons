@@ -198,7 +198,7 @@ accessDenyDir {
 }
 
 fileAccessControl {
-  followSymbolLink        1
+  followSymbolLink        2
   checkSymbolLink         0
   requiredPermissionMask  000
   restrictedPermissionMask 000
