@@ -761,16 +761,16 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "1aadc9b505ab7d144b0a10667811f5d4be17576067841cebb604c9f27c56177e",
-      "size": 9814,
+      "sha256": "a27b5d4f30878efa42bfd61bb1d0bc877e6bbc13f3429819dba43a79c774930f",
+      "size": 13143,
       "translations": {
         "fr": {
           "A second web engine behind nginx. Accounts pick LiteSpeed (OpenLiteSpeed) for any of their websites: it serves .htaccess rules and PHP over LSAPI, with LSCache for WordPress. nginx keeps ports 80 and 443 and the certificates.": "Un second moteur web derrière nginx. Les comptes choisissent LiteSpeed (OpenLiteSpeed) pour n'importe lequel de leurs sites : il applique les règles .htaccess et exécute PHP via LSAPI, avec LSCache pour WordPress. nginx garde les ports 80 et 443 et les certificats.",
           "LiteSpeed web server": "Serveur web LiteSpeed"
         }
       },
-      "url": "dist/litespeed-1.0.5.tar.gz",
-      "version": "1.0.5"
+      "url": "dist/litespeed-1.0.6.tar.gz",
+      "version": "1.0.6"
     },
     {
       "author": "litePanel",
@@ -962,8 +962,8 @@
       ],
       "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "2a40a5fbd45dbdb52f398e1d197ef258de6f1a97d65687e032b64bd80fce287b",
-      "size": 17952,
+      "sha256": "4a85453824024e1833a48d2b8273043403471df5d8fc02fda3c8fe2284c305ee",
+      "size": 18184,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -978,8 +978,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.4.4.tar.gz",
-      "version": "1.4.4"
+      "url": "dist/nginx-1.4.5.tar.gz",
+      "version": "1.4.5"
     },
     {
       "author": "litePanel",
@@ -1611,6 +1611,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796715781,
+  "generated": 1796721624,
   "version": 1
 }
