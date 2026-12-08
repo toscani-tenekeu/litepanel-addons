@@ -1,6 +1,6 @@
 id = "apache"
 name = "Apache"
-version = "1.0.4"
+version = "1.0.5"
 description = "Apache as a third web engine behind nginx. Accounts pick it per website for .htaccess and apps that expect Apache. PHP still runs in the account's own PHP-FPM pool."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/apache"
@@ -18,6 +18,7 @@ permissions = [
   "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site",
   "Runs PHP through the account's PHP-FPM pool (proxy_fcgi), so files run as the account",
   "Reads the visitor's address from nginx (mod_remoteip) so logs and apps see the real client address",
+  "Turns off Apache modules that websites do not need and that .htaccess rules could reach (other proxies, Lua, status and info pages)",
 ]
 
 [scripts]
@@ -42,7 +43,7 @@ id = "apache"
 label = "Apache"
 logo = "apache"
 icon = "server"
-description = "Pick the web engine of each of your websites. Apache reads .htaccess files (AllowOverride All) and has mod_rewrite. nginx stays in front for HTTPS, and PHP runs in your own PHP-FPM pool."
+description = "Pick the web engine of each of your websites. Apache reads .htaccess files (rewrites, redirects, headers, access rules, caching; other lines are skipped) and has mod_rewrite. nginx stays in front for HTTPS, and PHP runs in your own PHP-FPM pool."
 list = "pages/list.sh"
 columns = [
   { key = "domain", label = "Website" },
@@ -72,9 +73,10 @@ confirm = "The website is served by nginx again. Your .htaccess files stop apply
 "Writes an nginx snippet in /etc/nginx/litepanel/app that sends a website to Apache, and asks the nginx addon to redraw that site" = "Écrit un extrait nginx dans /etc/nginx/litepanel/app qui envoie un site vers Apache, et demande à l'addon nginx de redessiner ce site"
 "Runs PHP through the account's PHP-FPM pool (proxy_fcgi), so files run as the account" = "Fait tourner PHP dans le pool PHP-FPM du compte (proxy_fcgi), donc les fichiers tournent avec le compte"
 "Reads the visitor's address from nginx (mod_remoteip) so logs and apps see the real client address" = "Lit l'adresse du visiteur transmise par nginx (mod_remoteip) pour que les journaux et les apps voient la vraie adresse du client"
+"Turns off Apache modules that websites do not need and that .htaccess rules could reach (other proxies, Lua, status and info pages)" = "Désactive les modules Apache dont les sites n'ont pas besoin et que des règles .htaccess pourraient atteindre (autres proxys, Lua, pages status et info)"
 "Local port" = "Port local"
 "The port Apache listens on, on 127.0.0.1 only. It is read when the addon is installed; to change it, reinstall the addon." = "Le port d'écoute d'Apache, sur 127.0.0.1 uniquement. Il est lu à l'installation de l'addon ; pour le changer, réinstallez l'addon."
-"Pick the web engine of each of your websites. Apache reads .htaccess files (AllowOverride All) and has mod_rewrite. nginx stays in front for HTTPS, and PHP runs in your own PHP-FPM pool." = "Choisissez le moteur web de chacun de vos sites. Apache lit les fichiers .htaccess (AllowOverride All) et a mod_rewrite. nginx reste devant pour le HTTPS, et PHP tourne dans votre propre pool PHP-FPM."
+"Pick the web engine of each of your websites. Apache reads .htaccess files (rewrites, redirects, headers, access rules, caching; other lines are skipped) and has mod_rewrite. nginx stays in front for HTTPS, and PHP runs in your own PHP-FPM pool." = "Choisissez le moteur web de chacun de vos sites. Apache lit les fichiers .htaccess (réécritures, redirections, en-têtes, règles d'accès, cache ; les autres lignes sont ignorées) et a mod_rewrite. nginx reste devant pour le HTTPS, et PHP tourne dans votre propre pool PHP-FPM."
 "Website" = "Site web"
 "Web engine" = "Moteur web"
 "Use Apache" = "Utiliser Apache"

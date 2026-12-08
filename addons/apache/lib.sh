@@ -78,6 +78,9 @@ site_root() { # user domain
   if [[ "$r" =~ ^/[A-Za-z0-9._/-]+$ ]] && [[ "$r" == "/home/$1/"* ]] && [[ "$r" != *..* ]]; then echo "$r"; else echo "/home/$1/sites/$2/public"; fi
 }
 
+# What .htaccess files may set besides AuthConfig, Indexes (with mod_expires) and Limit.
+HTACCESS_LIST="RewriteEngine RewriteBase RewriteCond RewriteRule RewriteOptions Redirect RedirectMatch RedirectPermanent RedirectTemp ErrorDocument Header RequestHeader SetEnvIf SetEnvIfNoCase SetEnvIfExpr BrowserMatch BrowserMatchNoCase SetEnv UnsetEnv AddType AddCharset AddEncoding AddLanguage AddDefaultCharset DefaultLanguage AddOutputFilterByType FileETag"
+
 write_vhost() { # domain user
   local d=$1 u=$2 names root sock p
   names=$(site_names "$d"); root=$(site_root "$u" "$d"); sock=$(fpm_socket "$u" "$d"); p=$(active_port)
@@ -92,14 +95,22 @@ $MARK Changes here are overwritten.
     ErrorLog $LOGD/lp-$d.error.log
     CustomLog $LOGD/lp-$d.access.log litepanel
     <Directory $root>
-        Options -Indexes +SymLinksIfOwnerMatch
-        # .htaccess may set everything except following other owners' links.
-        AllowOverride AuthConfig FileInfo Indexes Limit Options=Indexes,MultiViews,ExecCGI,IncludesNOEXEC,SymLinksIfOwnerMatch
+        # A link is only followed when it and what it points to have the same owner.
+        Options -Indexes -FollowSymLinks +SymLinksIfOwnerMatch
+        # .htaccess files get the directives websites use (rewrites, redirects, headers, access
+        # rules, caching); anything else in them (Options, SetHandler, php_value...) is skipped with
+        # a line in the error log instead of breaking the whole website.
+        AllowOverride AuthConfig Indexes Limit Nonfatal=All
+        AllowOverrideList $HTACCESS_LIST
         Require all granted
     </Directory>
     <FilesMatch "\.php\$">
         SetHandler "proxy:unix:$sock|fcgi://localhost"
     </FilesMatch>
+    # PHP only ever runs in this account's own pool, with the pool's own settings.
+    ProxyFCGISetEnvIf "%{HANDLER} != 'proxy:unix:$sock|fcgi://localhost'" SCRIPT_FILENAME "/nonexistent"
+    ProxyFCGISetEnvIf "true" !PHP_VALUE
+    ProxyFCGISetEnvIf "true" !PHP_ADMIN_VALUE
 </VirtualHost>
 VH
   mv -f "$SITES/$d.conf.new" "$SITES/$d.conf"
@@ -111,6 +122,16 @@ drop_files() { # domain: removes its snippet (only ours) and vhost
   local d=${1:?}
   if [ "$(snippet_owner "$d")" = apache ]; then rm -f -- "${SNIPAPP:?}/${d:?}.conf"; fi
   rm -f -- "${SITES:?}/${d:?}.conf"
+}
+
+# Draws every website on Apache again (after an upgrade of the addon, or a new port).
+redraw_all() {
+  local d u
+  [ -f "$DOMAINS" ] || return 0
+  while read -r d u; do
+    [ -n "$d" ] && [ -n "$u" ] || continue
+    if id "$u" >/dev/null 2>&1 && [ -f "$NGINX_DATA/sites/$d" ]; then write_vhost "$d" "$u"; fi
+  done < "$DOMAINS"
 }
 
 # Puts a domain back on nginx (the vhost goes, nginx draws the site again).
@@ -161,8 +182,15 @@ LogFormat "%a %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" litepan
 SetEnvIf X-Forwarded-Proto "^https\$" HTTPS=on
 
 <Directory />
+    Options SymLinksIfOwnerMatch
     AllowOverride None
     Require all denied
+</Directory>
+# Account homes: a link is followed only when it and what it points to have the same owner, so a
+# website can never show another account's files (nor be a link to another account's folder).
+<Directory /home>
+    Options SymLinksIfOwnerMatch
+    AllowOverride None
 </Directory>
 <DirectoryMatch "/\.(git|svn|hg)">
     Require all denied
