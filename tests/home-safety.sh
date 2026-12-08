@@ -17,7 +17,7 @@ mkdir -p "$t/bin" "$t/data" "$t/out"
 fails=0
 ok() { echo "ok   $1"; }
 bad() { echo "FAIL $1"; fails=$((fails + 1)); }
-check() { local name=$1; shift; if "$@" >/dev/null 2>&1; then ok "$name"; else bad "$name"; fi; }
+check() { local name=$1; shift; if "$@" >/dev/null 2>&1; then ok "$name"; else bad "$name"; echo "     $*"; fi; }
 
 # A folder that stands for a system directory: root's, readable by all, writable by root only.
 victim="$t/victim"

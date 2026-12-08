@@ -64,7 +64,7 @@ make_site_dir() { # domain user [kind]
     umask 022
     d=$1 u=$2 kind=$3 base=/home/$2/sites
     mkdir -p -- "$base/$d/public" && chmod 711 -- "$base" && chmod 755 -- "$base/$d" "$base/$d/public" || exit 1
-    if [ -z "$(ls -A "$base/$d/public")" ]; then cat > "$base/$d/public/index.html" || exit 1; fi
+    if [ -z "$(ls -A "$base/$d/public")" ]; then cat > "$base/$d/public/index.html" && chmod 644 -- "$base/$d/public/index.html" || exit 1; fi
     if [ "$kind" = domain ] && [ ! -e "/home/$u/public_html" ] && [ ! -L "/home/$u/public_html" ]; then
       ln -s "sites/$d/public" "/home/$u/public_html" 2>/dev/null || true
     fi
