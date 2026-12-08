@@ -5,12 +5,13 @@ for d in $(domains); do
   [ "$(owner_of "$d")" = "$u" ] || continue
   release "$d"; n=1
 done
-if [ $n = 1 ]; then rebuild || true; fi
-# The account's home may already be gone by now. If it isn't, the holds above kept its website
-# folders from being removed when the account itself was deleted: finish that, now that the
-# holds are released (rebuild() above let go of them once OpenLiteSpeed restarted without them).
-if [ -d "/home/$u" ]; then
-  find "/home/$u/sites" -depth -type d -empty -delete 2>/dev/null || true
-  rmdir "/home/$u" 2>/dev/null || true
+# userdel runs before this hook and stops at the folders still held, leaving part of the home
+# behind (a new account could get the same uid and own it): let the holds go, then remove the rest.
+if [ $n = 1 ]; then
+  rebuild || true
+  release_pins || true
+  if [[ "$u" =~ ^[a-z][a-z0-9_-]*$ ]] && ! id "$u" >/dev/null 2>&1 && [ -d "/home/$u" ] && [ ! -L "/home/$u" ]; then
+    rm -rf --one-file-system -- "/home/${u:?}" || true
+  fi
 fi
 exit 0
