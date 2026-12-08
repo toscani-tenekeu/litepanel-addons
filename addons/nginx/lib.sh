@@ -221,6 +221,9 @@ server {
     listen [::]:80;
     server_name $names;
     root $root;
+    # A link is only followed when it and what it points to have the same owner, so a site
+    # cannot publish another account's files.
+    disable_symlinks if_not_owner;
     index index.php index.html index.htm;
     access_log /var/log/nginx/litepanel/$d.access.log;
     error_log /var/log/nginx/litepanel/$d.error.log warn;
