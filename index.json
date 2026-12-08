@@ -124,8 +124,8 @@
         "php",
         "mariadb"
       ],
-      "sha256": "48df022b6bbcde2e629ca2a0438452a7bd8a0dc8e5bbe4098e58a2b3b3e3df60",
-      "size": 8111,
+      "sha256": "cace9bb5b8f6b6ef92aadb7e34d3e721a35b8e3832b34f74eb23342e83651305",
+      "size": 8228,
       "translations": {
         "fr": {
           "Creates a database for each install, named like the account's other databases": "Crée une base de données pour chaque installation, nommée comme les autres bases du compte",
@@ -135,8 +135,8 @@
           "Web": "Web"
         }
       },
-      "url": "dist/apps-1.1.1.tar.gz",
-      "version": "1.1.1"
+      "url": "dist/apps-1.1.2.tar.gz",
+      "version": "1.1.2"
     },
     {
       "author": "litePanel",
@@ -275,16 +275,16 @@
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "c9d2cb08cfeb279a000ec623eb5b6d08a552fc851e7855ff0489523517a4c385",
-      "size": 2751,
+      "sha256": "7578ffa8bef3b03f735ff38840980623ae60cd78467d62da2607082e593a0460",
+      "size": 2847,
       "translations": {
         "fr": {
           "Backs up an account's MariaDB, PostgreSQL and MongoDB databases with their users and passwords, and restores all of them or one database.": "Sauvegarde les bases MariaDB, PostgreSQL et MongoDB d'un compte avec leurs utilisateurs et mots de passe, et les restaure toutes ou une seule.",
           "Backup: databases": "Sauvegarde : bases de données"
         }
       },
-      "url": "dist/backup-databases-1.0.0.tar.gz",
-      "version": "1.0.0"
+      "url": "dist/backup-databases-1.0.1.tar.gz",
+      "version": "1.0.1"
     },
     {
       "author": "litePanel",
@@ -424,16 +424,16 @@
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "2f630f312fcbdb162dad4c5d9e8255a57812b0a8aa2d4225a22ec9ceb9ffe63c",
-      "size": 11225,
+      "sha256": "adce027252fed7d192120c52e1c29cd35c00e4ac7bffbd8c263d19c6ac54ee23",
+      "size": 11228,
       "translations": {
         "fr": {
           "Backups": "Sauvegardes",
           "Backups that accounts choose themselves (website files, databases, email, DNS: each part is its own addon), on a schedule or on demand, and restores of everything or of one folder, database or mailbox. Admins back up and restore a whole account, a reseller with its accounts, or the whole panel, here or on another server.": "Des sauvegardes que les comptes choisissent eux-mêmes (fichiers des sites, bases de données, email, DNS : chaque partie est son propre addon), planifiées ou à la demande, et la restauration de tout ou d'un dossier, d'une base ou d'une boîte mail. Les admins sauvegardent et restaurent un compte entier, un revendeur avec ses comptes, ou tout le panneau, ici ou sur un autre serveur."
         }
       },
-      "url": "dist/backups-2.0.2.tar.gz",
-      "version": "2.0.2"
+      "url": "dist/backups-2.0.3.tar.gz",
+      "version": "2.0.3"
     },
     {
       "author": "litePanel",
@@ -681,16 +681,16 @@
       ],
       "publisher": "Pure-FTPd",
       "requires": [],
-      "sha256": "a064e8e79a7e9140a2f122eae190f4943989999415437526c4c34da97ef3e41f",
-      "size": 5468,
+      "sha256": "a00ab75b43e4d07a78009207581f3a6abae082b68d752ff4fbd3424108ef65e5",
+      "size": 5466,
       "translations": {
         "fr": {
           "FTP accounts": "Comptes FTP",
           "FTP accounts for hosting accounts (Pure-FTPd): each one opens a chosen folder of the account, encrypted with TLS. For people and tools that need FTP; SFTP stays the safer choice.": "Des comptes FTP pour les comptes d'hébergement (Pure-FTPd) : chacun ouvre un dossier choisi du compte, chiffré avec TLS. Pour les personnes et outils qui ont besoin de FTP ; SFTP reste le choix le plus sûr."
         }
       },
-      "url": "dist/ftp-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/ftp-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -717,8 +717,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "efa68375eecb275b1fc970ab11fd70c968054084ce1fcff9b4b3ce9260ab5526",
-      "size": 15738,
+      "sha256": "d2481a29f2a5be4eed4446dcea433c5bb59e0a4b3d136a0f8fcc38891d018e65",
+      "size": 15765,
       "translations": {
         "fr": {
           "Accepts push notifications (webhooks) from GitHub, GitLab and Gitea at the panel's address, each repository with its own secret address and signature": "Accepte les notifications de push (webhooks) de GitHub, GitLab et Gitea à l'adresse du panneau, chaque dépôt avec sa propre adresse secrète et sa signature",
@@ -731,8 +731,8 @@
           "When a project's composer.json asks for a PHP version (require.php) that its website does not run, switches that website to the lowest installed PHP version that meets it, through the PHP addon, and runs Composer with it; the deploy fails when none is installed": "Quand le composer.json d'un projet demande une version de PHP (require.php) que son site n'utilise pas, passe ce site à la plus basse version de PHP installée qui convient, via l'addon PHP, et lance Composer avec elle ; le déploiement échoue si aucune n'est installée"
         }
       },
-      "url": "dist/git-1.4.2.tar.gz",
-      "version": "1.4.2"
+      "url": "dist/git-1.4.3.tar.gz",
+      "version": "1.4.3"
     },
     {
       "author": "litePanel",
@@ -759,16 +759,16 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "38f57d1e38e39ca4643d2c2682bce317c7b81e31b057046ea9261802e1ba3feb",
-      "size": 9071,
+      "sha256": "a77ded6872dd565b4433310b35e2de4fb9d9b58a0e1584bfcd714b549c603937",
+      "size": 9207,
       "translations": {
         "fr": {
           "A second web engine behind nginx. Accounts pick LiteSpeed (OpenLiteSpeed) for any of their websites: it serves .htaccess rules and PHP over LSAPI, with LSCache for WordPress. nginx keeps ports 80 and 443 and the certificates.": "Un second moteur web derrière nginx. Les comptes choisissent LiteSpeed (OpenLiteSpeed) pour n'importe lequel de leurs sites : il applique les règles .htaccess et exécute PHP via LSAPI, avec LSCache pour WordPress. nginx garde les ports 80 et 443 et les certificats.",
           "LiteSpeed web server": "Serveur web LiteSpeed"
         }
       },
-      "url": "dist/litespeed-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/litespeed-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -791,8 +791,8 @@
       ],
       "publisher": "Postfix, Dovecot",
       "requires": [],
-      "sha256": "7e905fcd53996a1a5a1ee19a51d30e0217f40c0874bfbc9585f2842743e6ba8d",
-      "size": 18106,
+      "sha256": "5cd2917806e29deaff94c1374d99e57b4f5349b7645aa2621e8ff4cb0bfd8acf",
+      "size": 18123,
       "translations": {
         "fr": {
           "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home.": "L'e-mail de vos domaines : boîtes aux lettres IMAP, POP3 et SMTP, redirections et signature DKIM. Le courrier est stocké dans le dossier de chaque compte.",
@@ -803,8 +803,8 @@
           "When nginx is installed, answers for autoconfig.<domain> and autodiscover.<domain> of each mail domain (file /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)": "Si nginx est installé, répond pour autoconfig.<domaine> et autodiscover.<domaine> de chaque domaine de messagerie (fichier /etc/nginx/conf.d/litepanel-mail-autoconfig.conf)"
         }
       },
-      "url": "dist/mail-1.3.0.tar.gz",
-      "version": "1.3.0"
+      "url": "dist/mail-1.3.1.tar.gz",
+      "version": "1.3.1"
     },
     {
       "author": "litePanel",
@@ -825,8 +825,8 @@
       ],
       "publisher": "ClamAV",
       "requires": [],
-      "sha256": "3989e48ff44c34a86dca562844234831cb5e8330c4a214c7b3638c330e1facbd",
-      "size": 4521,
+      "sha256": "661ef6833928df87fbfc08ac04c06f1e6418d629f09dd8ff8c972bcdd16e3e4f",
+      "size": 4536,
       "translations": {
         "fr": {
           "Adds a weekly scan timer (litepanel-malware.timer); a scan uses about 1 GB of memory while it runs, at low priority": "Ajoute un minuteur d'analyse hebdomadaire (litepanel-malware.timer) ; une analyse utilise environ 1 Go de mémoire pendant qu'elle tourne, en basse priorité",
@@ -836,8 +836,8 @@
           "Security": "Sécurité"
         }
       },
-      "url": "dist/malware-1.0.3.tar.gz",
-      "version": "1.0.3"
+      "url": "dist/malware-1.0.4.tar.gz",
+      "version": "1.0.4"
     },
     {
       "author": "litePanel",
@@ -859,8 +859,8 @@
       ],
       "publisher": "MariaDB Foundation",
       "requires": [],
-      "sha256": "9752afb6d2136630521f55b4a07b8ba0b83da7a2b4f9239a03179f559ef9a1c3",
-      "size": 5002,
+      "sha256": "227793c33e747d7bf89845eff4aa1ba329f0e1e0af192fa0309c2715751d97eb",
+      "size": 5194,
       "translations": {
         "fr": {
           "Creates databases and users named <account>_<name>": "Crée des bases et des utilisateurs nommés <compte>_<nom>",
@@ -870,8 +870,8 @@
           "Writes its settings to the MariaDB config folder (litepanel.cnf)": "Écrit ses réglages dans le dossier de configuration de MariaDB (litepanel.cnf)"
         }
       },
-      "url": "dist/mariadb-1.1.1.tar.gz",
-      "version": "1.1.1"
+      "url": "dist/mariadb-1.1.2.tar.gz",
+      "version": "1.1.2"
     },
     {
       "author": "litePanel",
@@ -960,8 +960,8 @@
       ],
       "publisher": "F5 / NGINX",
       "requires": [],
-      "sha256": "13be85f7ceeb20425eb6265b843a38cdfae96f5a48b4920c5b3babe9b00c41c6",
-      "size": 17529,
+      "sha256": "f97fcb82e200eb07ff7f82361fe3060eca1847ce0b289b026118589116e37b65",
+      "size": 17798,
       "translations": {
         "fr": {
           "Creates each site's folder at /home/<user>/sites/<domain>/public": "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public",
@@ -976,8 +976,8 @@
           "nginx web server": "Serveur web nginx"
         }
       },
-      "url": "dist/nginx-1.4.1.tar.gz",
-      "version": "1.4.1"
+      "url": "dist/nginx-1.4.2.tar.gz",
+      "version": "1.4.2"
     },
     {
       "author": "litePanel",
@@ -1002,8 +1002,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "823dea9fd3c4a00796b9a0e81a48b654ef3c74cfb2089f8f87c7bb0d0cda2e92",
-      "size": 14466,
+      "sha256": "d80f68fccd1f4eae32388b5c41336f29ef937839e8ae2969b6514ac02f4da566",
+      "size": 14518,
       "translations": {
         "fr": {
           "Accounts run their own Node.js apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Node.js sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
@@ -1013,8 +1013,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/nodejs-1.1.1.tar.gz",
-      "version": "1.1.1"
+      "url": "dist/nodejs-1.1.2.tar.gz",
+      "version": "1.1.2"
     },
     {
       "author": "litePanel",
@@ -1046,8 +1046,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "966242125bc455d119d4633d7d9cebaa47c2779b8fa47d8373d3152059811778",
-      "size": 17026,
+      "sha256": "2f7d16c15ccef1d0561200402cd15799ac855ceacaf96d1cb05cc87ed67568dd",
+      "size": 17165,
       "translations": {
         "fr": {
           "Adds one PHP-FPM pool per account, running as that account's Linux user": "Ajoute un pool PHP-FPM par compte, qui tourne avec l'utilisateur Linux du compte",
@@ -1062,8 +1062,8 @@
           "Writes nginx snippets to /etc/nginx/litepanel/php and the per-website settings to /etc/nginx/conf.d/litepanel-php-ini.conf": "Écrit des extraits nginx dans /etc/nginx/litepanel/php et les réglages par site dans /etc/nginx/conf.d/litepanel-php-ini.conf"
         }
       },
-      "url": "dist/php-1.5.1.tar.gz",
-      "version": "1.5.1"
+      "url": "dist/php-1.5.2.tar.gz",
+      "version": "1.5.2"
     },
     {
       "author": "litePanel",
@@ -1090,8 +1090,8 @@
         "php",
         "mariadb"
       ],
-      "sha256": "fc60e75a5e1925d4e8c014f21de9c20ba1091016d535635adbc8081837dcb5ae",
-      "size": 6357,
+      "sha256": "c19462a97c575a0912dc3aaaa314978f2e6eae286ed9204b152562f9d3d36d70",
+      "size": 6365,
       "translations": {
         "fr": {
           "Databases": "Bases de données",
@@ -1102,8 +1102,8 @@
           "Signing in as the MariaDB root user is not allowed": "La connexion avec l'utilisateur root de MariaDB est interdite"
         }
       },
-      "url": "dist/phpmyadmin-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/phpmyadmin-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -1163,8 +1163,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "456aa007bd06450006cf116c6e1cc06c979c6f85f9e06a5ca3a22bbfc5a24e1b",
-      "size": 15412,
+      "sha256": "32d121c6e314eab19ba7fa21eb1cb536c79eaea45870ad4ccc78adbc2cfb61fb",
+      "size": 15459,
       "translations": {
         "fr": {
           "Accounts run their own Python apps on their domains. Each app runs as the account's user, in its own virtual environment, and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Python sur leurs domaines. Chaque application tourne avec l'utilisateur du compte, dans son propre environnement virtuel, et nginx lui envoie les visiteurs du site.",
@@ -1175,8 +1175,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/python-1.1.1.tar.gz",
-      "version": "1.1.1"
+      "url": "dist/python-1.1.2.tar.gz",
+      "version": "1.1.2"
     },
     {
       "author": "litePanel",
@@ -1234,8 +1234,8 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "f9ce309abb9d7c4055b255ea7aca519b4435873f8d513d9209ec5fc5ee6dbea7",
-      "size": 15584,
+      "sha256": "4b33ca07a385bf8c1dd959c99f957574b7359f87558a4a4b0e41cc9e4e03d7cd",
+      "size": 15643,
       "translations": {
         "fr": {
           "Accounts run their own Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it.": "Les comptes font tourner leurs propres applications Ruby sur leurs domaines. Chaque application tourne avec l'utilisateur du compte et nginx lui envoie les visiteurs du site.",
@@ -1245,8 +1245,8 @@
           "Runs each app as a systemd service (lp-app-<account>-<name>) under the account's own user and limits": "Fait tourner chaque application comme un service systemd (lp-app-<compte>-<nom>) avec l'utilisateur et les limites du compte"
         }
       },
-      "url": "dist/ruby-1.1.0.tar.gz",
-      "version": "1.1.0"
+      "url": "dist/ruby-1.1.1.tar.gz",
+      "version": "1.1.1"
     },
     {
       "author": "litePanel",
@@ -1326,8 +1326,8 @@
       ],
       "publisher": null,
       "requires": [],
-      "sha256": "9a63c5aad4a506463e62d44ccc29c468c04188c55e1edcfa107ae72551b09be0",
-      "size": 3663,
+      "sha256": "b108e5398b4a71f6c53669741f1fdde737cfa8ed5b1a1f363577f1e8bcede2d3",
+      "size": 3652,
       "translations": {
         "fr": {
           "Adds /etc/ssh/sshd_config.d/40-litepanel-sftp.conf: hosting accounts get SFTP only (no shell, no tunnels)": "Ajoute /etc/ssh/sshd_config.d/40-litepanel-sftp.conf : les comptes d'hébergement n'ont que le SFTP (pas de shell, pas de tunnels)",
@@ -1337,8 +1337,8 @@
           "Sets account passwords and SSH keys when the account owner asks": "Définit les mots de passe et clés SSH des comptes à la demande de leur titulaire"
         }
       },
-      "url": "dist/sftp-1.0.4.tar.gz",
-      "version": "1.0.4"
+      "url": "dist/sftp-1.0.5.tar.gz",
+      "version": "1.0.5"
     },
     {
       "author": "litePanel",
@@ -1358,8 +1358,8 @@
       ],
       "publisher": "SQLite",
       "requires": [],
-      "sha256": "3e3ccbe1320e8643f9e977177977acfd99a1594f3dc9cac7c62281e13e26a3b6",
-      "size": 2517,
+      "sha256": "6bf795e0a8c383548007f048581d7ffe0dda4d71956172b2228075c2f1eb0085",
+      "size": 2526,
       "translations": {
         "fr": {
           "Databases": "Bases de données",
@@ -1367,8 +1367,8 @@
           "SQLite: databases that are single files in an account's folder, with nothing running. Installs the sqlite3 tool and the PHP SQLite driver.": "SQLite : des bases qui sont de simples fichiers dans le dossier d'un compte, sans rien qui tourne. Installe l'outil sqlite3 et le pilote SQLite de PHP."
         }
       },
-      "url": "dist/sqlite-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/sqlite-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -1392,8 +1392,8 @@
       ],
       "publisher": "OpenBSD Project",
       "requires": [],
-      "sha256": "0ec8dc1c732b0b72386f92a1a84b27cb366abcf345426a860aab7bb0b4c3e598",
-      "size": 8339,
+      "sha256": "00362a72174297c66d207e37777790f2b6de070b26bcdaad22181d4d785d788c",
+      "size": 8343,
       "translations": {
         "fr": {
           "Installs git (Composer and WP-CLI come from the PHP addon); with the jail setting, bubblewrap (and an AppArmor profile for it on Ubuntu)": "Installe git (Composer et WP-CLI viennent de l'addon PHP) ; avec l'option de prison, bubblewrap (et un profil AppArmor pour lui sur Ubuntu)",
@@ -1402,8 +1402,8 @@
           "Server": "Serveur"
         }
       },
-      "url": "dist/ssh-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "dist/ssh-1.0.3.tar.gz",
+      "version": "1.0.3"
     },
     {
       "author": "litePanel",
@@ -1466,16 +1466,16 @@
       "requires": [
         "nginx"
       ],
-      "sha256": "3fa019971687246fb36c1cdd6cbd787d5ab6c23a3bd21e8c545ca93b453e199b",
-      "size": 3992,
+      "sha256": "0dddcb9fcf3ef2afab0ae261061494a48824fd04ffe4b2c5891811c521b2ca2a",
+      "size": 4079,
       "translations": {
         "fr": {
           "Visitor statistics": "Statistiques de visites",
           "Visitors, page views and data used by each website, from its web server logs (last 30 days), plus a full GoAccess report on request. Nothing is added to the websites and no visitor data leaves the server.": "Visiteurs, pages vues et données de chaque site, depuis les journaux du serveur web (30 derniers jours), plus un rapport GoAccess complet à la demande. Rien n'est ajouté aux sites et aucune donnée de visiteur ne quitte le serveur."
         }
       },
-      "url": "dist/stats-1.0.1.tar.gz",
-      "version": "1.0.1"
+      "url": "dist/stats-1.0.2.tar.gz",
+      "version": "1.0.2"
     },
     {
       "author": "litePanel",
@@ -1609,6 +1609,6 @@
       "version": "1.0.6"
     }
   ],
-  "generated": 1796524834,
+  "generated": 1796693638,
   "version": 1
 }
