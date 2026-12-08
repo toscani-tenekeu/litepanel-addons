@@ -29,6 +29,7 @@ apply
 # Its files go only when asked (the panel's "Also delete the site files").
 u="$LP_EVENT_USERNAME"; dir="/home/$u/sites/$d"
 if [ "${LP_EVENT_DELETE_FILES:-0}" = 1 ] && [ "$LP_EVENT_KIND" != alias ] && [ -d "$dir" ] && [ ! -L "$dir" ] && id "$u" >/dev/null 2>&1; then
+  release_litespeed_hold "$u" "$d"
   runuser -u "$u" -- sh -c 'cd / && rm -rf -- "$1"' sh "$dir"
   # public_html pointed at it: drop the dangling link.
   runuser -u "$u" -- sh -c 'cd / && if [ -L "$1" ] && [ ! -e "$1" ]; then rm -f -- "$1"; fi' sh "/home/$u/public_html" || true

@@ -14,6 +14,19 @@ SPA="$LP_DATA_DIR/spa"          # spa/<domain>: unknown paths get /index.html (s
 
 web_user() { if [ "$LP_FAMILY" = rhel ]; then echo nginx; else echo www-data; fi; }
 
+# A site's files are about to be deleted: if the LiteSpeed addon is installed and holding this
+# website's folder in place (so it cannot be swapped while served), let go of that hold first,
+# or the deletion is refused ("Device or resource busy").
+LITESPEED_DIR=/var/lib/litepanel-addons/installed/litespeed
+LITESPEED_DATA=/var/lib/litepanel-addons/data/litespeed
+release_litespeed_hold() { # user domain
+  [ -x "$LITESPEED_DIR/lib.sh" ] || return 0
+  [ -f "$LITESPEED_DATA/sites/$2" ] || return 0
+  ( export LP_ADDON_DIR="$LITESPEED_DIR" LP_DATA_DIR="$LITESPEED_DATA"
+    . "$LITESPEED_DIR/lib.sh"
+    release_domain_pins "$1" "$2" ) || true
+}
+
 ensure_dirs() {
   install -d -m 755 "$SNIP" "$SITES" "$SNIP/php" "$SNIP/ssl" "$SNIP/app" "$SNIP/extra" /var/log/nginx/litepanel "$ACME"
   install -d -m 700 "$REG" "$ALIASES" "$SUSP" "$DOCROOT" "$SPA"
