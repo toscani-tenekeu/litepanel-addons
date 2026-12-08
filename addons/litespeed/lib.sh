@@ -9,6 +9,7 @@ NGINX_DIR=/var/lib/litepanel-addons/installed/nginx
 NGINX_DATA=/var/lib/litepanel-addons/data/nginx
 PHP_DATA=/var/lib/litepanel-addons/data/php
 MARK="# Managed by litePanel (LiteSpeed addon)."
+PINS="$LP_ADDON_DIR/pins.py"                   # holds a website folder's path in place while OpenLiteSpeed serves it
 
 # Settings arrive as LP_SETTING_* when the panel runs a script. They are kept in a file so that
 # runs from other addons (the PHP addon after a version change) use the same values.
@@ -355,25 +356,78 @@ phpIniOverride {
 EOF
 }
 
-# The website folder must be a real folder of the account: every part of its path below the home is
-# the account's own, and a link there must point to the account's own folder inside its home.
+# Every folder pins.py holds for a website: /home/<user>/sites, sites/<domain>, and each folder
+# down to the one it serves (doc_root() can return "public" or "public/public").
+site_pin_paths() { # user domain doc_root
+  local u=$1 d=$2 dr=$3 acc="/home/$u/sites" part
+  echo "$acc"
+  acc="$acc/$d"; echo "$acc"
+  if [ "$dr" != . ] && [ -n "$dr" ]; then
+    local IFS=/
+    for part in $dr; do acc="$acc/$part"; echo "$acc"; done
+  fi
+}
+
+# Holds every folder on the website's path in place (bind mounts via pins.py, opened without
+# following links), so it cannot be swapped for another account's folder while OpenLiteSpeed
+# trusts the owner it read at load time. A link anywhere on that path is refused, not followed.
+pin_site() { # user domain
+  local u=$1 d=$2 dr rel
+  dr=$(doc_root "$u" "$d")
+  rel="sites/$d"
+  [ "$dr" = . ] || [ -z "$dr" ] || rel="$rel/$dr"
+  "$PINS" pin "$u" "$rel"
+}
+
+# The website folder must be a real folder of the account, with no link on its path: pin_site()
+# both checks this (as root, opening each folder without following links) and holds it in place.
 site_safe() { # user domain
-  local u=$1 d=$2 home="/home/$1" p rel part cur r
-  p="$home/sites/$d/$(doc_root "$u" "$d")"
-  r=$(realpath -e -- "$p" 2>/dev/null) || return 0   # not there (yet): OpenLiteSpeed only skips it
-  case "$r" in "$home"/?*) ;; *) echo "The website folder of $d leads outside the home of $u; $d is left out of LiteSpeed until it is fixed." >&2; return 1 ;; esac
-  rel=${p#"$home"/}; cur=$home
-  local IFS=/
-  for part in $rel; do
-    [ -n "$part" ] || continue
-    cur="$cur/$part"
-    if [ -L "$cur" ]; then
-      if [ "$(stat -c %U -- "$cur")" != "$u" ] || [ "$(stat -L -c %U -- "$cur" 2>/dev/null)" != "$u" ]; then
-        echo "The website folder of $d goes through a link to files that are not $u's; $d is left out of LiteSpeed until it is fixed." >&2; return 1
-      fi
-    elif [ -e "$cur" ] && [ "$(stat -c %U -- "$cur")" != "$u" ]; then
-      echo "Part of the website folder of $d ($cur) does not belong to $u; $d is left out of LiteSpeed until it is fixed." >&2; return 1
-    fi
+  local u=$1 d=$2 out
+  if ! out=$(pin_site "$u" "$d" 2>&1); then
+    echo "The website folder of $d could not be held safely for LiteSpeed ($out); $d is left out of LiteSpeed until it is fixed." >&2
+    return 1
+  fi
+  return 0
+}
+
+# Lets go of every hold this addon made that no website kept on LiteSpeed still needs
+# (the panel runs this only after OpenLiteSpeed has restarted with the new configuration).
+release_pins() {
+  local d u dr
+  local -a want=()
+  for d in $(domains); do
+    u=$(owner_of "$d"); id "$u" >/dev/null 2>&1 || continue
+    [ -f "$NGINX_DATA/sites/$d" ] || continue
+    dr=$(doc_root "$u" "$d")
+    while IFS= read -r p; do want+=("$p"); done < <(site_pin_paths "$u" "$d" "$dr")
+  done
+  "$PINS" keep "${want[@]}"
+}
+
+# Lets go of the holds of one website only, keeping every other hold: used by the nginx addon
+# right before it deletes a site's files, so the removal is not refused.
+release_domain_pins() { # user domain
+  local u=$1 d=$2 dr p x skip
+  dr=$(doc_root "$u" "$d")
+  local -a drop=()
+  while IFS= read -r p; do drop+=("$p"); done < <(site_pin_paths "$u" "$d" "$dr")
+  local -a keep_list=()
+  while IFS= read -r p; do
+    skip=0
+    for x in "${drop[@]}"; do [ "$p" = "$x" ] && { skip=1; break; }; done
+    [ $skip = 1 ] || keep_list+=("$p")
+  done < <("$PINS" list)
+  "$PINS" keep "${keep_list[@]}"
+}
+
+# Re-makes every hold before OpenLiteSpeed starts (systemd ExecStartPre): mounts never survive
+# a reboot on their own.
+pin_all() {
+  local d u
+  for d in $(domains); do
+    u=$(owner_of "$d"); id "$u" >/dev/null 2>&1 || continue
+    [ -f "$NGINX_DATA/sites/$d" ] || continue
+    pin_site "$u" "$d" || echo "Could not re-hold the website folder of $d after boot; it is left out of LiteSpeed until it is fixed." >&2
   done
   return 0
 }
@@ -414,6 +468,7 @@ rebuild() {
     return 1
   fi
   rm -f -- "${prev:?}"
+  release_pins || true
 }
 
 # WebAdmin (port 7080) only on this computer.

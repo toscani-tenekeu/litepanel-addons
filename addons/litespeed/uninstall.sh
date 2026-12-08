@@ -6,7 +6,11 @@ for d in $(domains); do
   if [ -f "$NGINX_DATA/sites/$d" ]; then nginx_render "$d" >/dev/null 2>&1 || true; fi
 done
 systemctl disable --now lshttpd >/dev/null 2>&1 || true
-if [ "$LP_FAMILY" = rhel ] && grep -q 'lshttpd' /etc/systemd/system/lshttpd.service 2>/dev/null; then rm -f /etc/systemd/system/lshttpd.service; systemctl daemon-reload; fi
+# Every hold this addon ever made: none of these website folders are served by LiteSpeed any more.
+"$PINS" keep || true
+rm -rf /etc/systemd/system/lshttpd.service.d
+if [ "$LP_FAMILY" = rhel ] && grep -q 'lshttpd' /etc/systemd/system/lshttpd.service 2>/dev/null; then rm -f /etc/systemd/system/lshttpd.service; fi
+systemctl daemon-reload
 pkill -x litespeed 2>/dev/null || true
 if [ "$LP_FAMILY" = rhel ]; then
   dnf remove -y -q openlitespeed 'lsphp*' >/dev/null 2>&1 || true
