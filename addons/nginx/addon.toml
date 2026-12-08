@@ -1,6 +1,6 @@
 id = "nginx"
 name = "nginx web server"
-version = "1.4.3"
+version = "1.4.4"
 description = "Serves a website for every domain and subdomain you add. Needed by PHP and SSL."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nginx"
@@ -11,6 +11,8 @@ core = ">=0.26.3"
 families = ["debian", "rhel"]
 order = 10
 services = ["nginx.service"]
+ports = ["80/tcp", "443/tcp"]
+port_owners = ["nginx"]
 permissions = [
   "Installs nginx",
   "Writes site configs to /etc/nginx/litepanel and /etc/nginx/conf.d/litepanel.conf",
@@ -18,7 +20,7 @@ permissions = [
   "Lets each account serve a website from another folder of its home (like public/public for Laravel or public/dist for a React or Vue app), and send unknown paths to index.html for single-page apps",
   "Installs the sqlite3 tool and a timer (litepanel-nginx-bandwidth.timer, every 10 minutes) that reads the panel's traffic records, read-only",
   "Serves a \"bandwidth limit reached\" page (HTTP 509) for the websites of an account that used up its package's bandwidth for the month",
-  "Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page",
+  "Opens ports 80 and 443 in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow them yourself",
 ]
 
 [scripts]
@@ -301,7 +303,7 @@ help = "Optional, for example 500 or a file name."
 "Installs nginx" = "Installe nginx"
 "Writes site configs to /etc/nginx/litepanel and /etc/nginx/conf.d/litepanel.conf" = "Écrit la configuration des sites dans /etc/nginx/litepanel et /etc/nginx/conf.d/litepanel.conf"
 "Creates each site's folder at /home/<user>/sites/<domain>/public" = "Crée le dossier de chaque site dans /home/<utilisateur>/sites/<domaine>/public"
-"Opens nothing in the firewall: allow ports 80 and 443 on the Firewall page" = "N'ouvre rien dans le pare-feu : autorisez les ports 80 et 443 sur la page Pare-feu"
+"Opens ports 80 and 443 in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow them yourself" = "Ouvre les ports 80 et 443 dans ufw ou firewalld (litePanel 0.30 ou plus récent) ; sur la page Pare-feu de litePanel, autorisez-les vous-même"
 "Largest upload (MB)" = "Plus gros envoi (Mo)"
 "nginx's client_max_body_size. PHP has its own limit in the PHP addon." = "Le client_max_body_size de nginx. PHP a sa propre limite dans l'addon PHP."
 "List sites" = "Lister les sites"

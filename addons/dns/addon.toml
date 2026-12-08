@@ -1,6 +1,6 @@
 id = "dns"
 name = "DNS server"
-version = "1.0.6"
+version = "1.0.7"
 description = "Hosts the DNS for your domains with PowerDNS. Zones are made when a domain is added, and accounts edit their own records."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/dns"
@@ -10,10 +10,12 @@ core = ">=0.10.0"
 families = ["debian", "rhel"]
 order = 12
 services = ["pdns.service"]
+ports = ["53/tcp", "53/udp"]
+port_owners = ["pdns_server"]
 permissions = [
   "Installs PowerDNS with a SQLite database (from EPEL on AlmaLinux and Rocky)",
   "Replaces the PowerDNS config file (the original is kept as .orig)",
-  "Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page",
+  "Answers DNS on port 53 of this server's own addresses and opens it in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow TCP and UDP 53 yourself",
 ]
 
 [scripts]
@@ -129,7 +131,7 @@ max = 86400
 "Web" = "Web"
 "Installs PowerDNS with a SQLite database (from EPEL on AlmaLinux and Rocky)" = "Installe PowerDNS avec une base SQLite (depuis EPEL sur AlmaLinux et Rocky)"
 "Replaces the PowerDNS config file (the original is kept as .orig)" = "Remplace le fichier de configuration de PowerDNS (l'original est gardé en .orig)"
-"Answers DNS on port 53 of this server's own addresses: allow TCP and UDP 53 on the Firewall page" = "Répond au DNS sur le port 53 des adresses de ce serveur : autorisez TCP et UDP 53 sur la page Pare-feu"
+"Answers DNS on port 53 of this server's own addresses and opens it in ufw or firewalld (litePanel 0.30 or newer); on the litePanel Firewall page, allow TCP and UDP 53 yourself" = "Répond au DNS sur le port 53 des adresses de ce serveur et l'ouvre dans ufw ou firewalld (litePanel 0.30 ou plus récent) ; sur la page Pare-feu de litePanel, autorisez vous-même TCP et UDP 53"
 "Server IPv4 address" = "Adresse IPv4 du serveur"
 "The address new records point to. Leave empty to detect it." = "L'adresse vers laquelle pointent les nouveaux enregistrements. Laissez vide pour la détecter."
 "Server IPv6 address" = "Adresse IPv6 du serveur"
