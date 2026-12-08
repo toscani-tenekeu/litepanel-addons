@@ -1,6 +1,6 @@
 id = "git"
 name = "Git deploy"
-version = "1.4.2"
+version = "1.4.3"
 description = "Accounts put a Git repository on one of their domains or in an app folder, update it with one click or every 10 minutes, and run deploy steps after each pull (Composer, npm, pip...). Apps running from the folder restart. Private repositories work with a deploy key."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/git"

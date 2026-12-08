@@ -1,6 +1,6 @@
 id = "litespeed"
 name = "LiteSpeed web server"
-version = "1.0.2"
+version = "1.0.3"
 description = "A second web engine behind nginx. Accounts pick LiteSpeed (OpenLiteSpeed) for any of their websites: it serves .htaccess rules and PHP over LSAPI, with LSCache for WordPress. nginx keeps ports 80 and 443 and the certificates."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/litespeed"

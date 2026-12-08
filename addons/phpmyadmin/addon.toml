@@ -1,6 +1,6 @@
 id = "phpmyadmin"
 name = "phpMyAdmin"
-version = "1.1.0"
+version = "1.1.1"
 description = "Manage MariaDB databases in the browser. Accounts sign in with a database user and its password."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/phpmyadmin"

@@ -59,7 +59,7 @@ deps_steps() { # user name
   local f="$APPS/$1/$2" dir cmd py
   dir="/home/$1/$(get "$f" folder)"; cmd=$(get "$f" command); py=$(python_bin "$(get "$f" runtime)")
   echo "[ -x .venv/bin/python ] || $py -m venv .venv"
-  [ -f "$dir/requirements.txt" ] && echo ".venv/bin/pip install -q -r requirements.txt"
+  as_user "$1" test -f "$dir/requirements.txt" && echo ".venv/bin/pip install -q -r requirements.txt"
   # The server the start command names, when requirements.txt does not bring it.
   case "$cmd" in
     gunicorn*) echo ".venv/bin/python -c 'import gunicorn' 2>/dev/null || .venv/bin/pip install -q gunicorn" ;;

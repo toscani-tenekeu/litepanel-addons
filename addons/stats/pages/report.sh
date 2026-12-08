@@ -17,7 +17,8 @@ done > "$tmp/all.log"
 [ -s "$tmp/all.log" ] || { echo "No visits recorded for $d yet." >&2; exit 1; }
 goaccess "$tmp/all.log" --log-format=COMBINED --ignore-crawlers --no-progress --html-report-title="$d" -o "$tmp/report.html" >/dev/null 2>&1 \
   || { echo "The report could not be made." >&2; exit 1; }
-runuser -u "$u" -- mkdir -p "/home/$u/stats"
-install -o "$u" -g "$u" -m 600 "$tmp/report.html" "/home/$u/stats/$d.html"
+# Written by the account itself; root only hands it the report.
+runuser -u "$u" -- sh -c 'cd / && umask 077 && mkdir -p -- "$1" && rm -f -- "$1/$2.html" && cat > "$1/$2.html"' sh "/home/$u/stats" "$d" < "$tmp/report.html" \
+  || { echo "The report could not be saved in your stats folder." >&2; exit 1; }
 echo "Report saved in stats/$d.html (last 30 days)."
 echo "Open it from Files: download it and open it in your browser."

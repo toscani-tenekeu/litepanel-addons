@@ -254,6 +254,12 @@ doc_root() { # user domain
   if [[ "$r" =~ ^/[A-Za-z0-9._/-]+$ ]] && [[ "$r" == "$base"?* ]] && [[ "$r" != *..* ]]; then echo "${r#"$base"}"; else echo public; fi
 }
 
+# Folders in the home are made by the account itself, never by root (it may have put a link in their place).
+home_dir() { # user mode path
+  runuser -u "$1" -- sh -c 'cd / && mkdir -p -- "$2" && chmod "$1" -- "$2"' sh "$2" "$3" ||
+    echo "Could not prepare $3. Check what is there." >&2
+}
+
 write_vhost() { # domain
   local d=$1 u v mem up kids disable="" dir dr
   u=$(owner_of "$d"); v=$(php_for "$d" "$u"); dr=$(doc_root "$u" "$d")
@@ -261,7 +267,7 @@ write_vhost() { # domain
   [ "${LP_SETTING_BLOCK_SHELL:-1}" = 1 ] && disable="exec,passthru,shell_exec,system,proc_open,popen,pcntl_exec"
   dir="$LS/conf/vhosts/lp-$d"
   install -d -m 755 "$dir"
-  install -d -m 700 -o "$u" -g "$u" "/home/$u/tmp" 2>/dev/null || true
+  home_dir "$u" 700 "/home/$u/tmp"
   cat > "$dir/vhconf.conf" <<EOF
 $MARK
 docRoot                   \$VH_ROOT/$dr/

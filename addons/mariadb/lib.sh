@@ -28,5 +28,14 @@ check_pass() { [[ "$1" =~ ^[A-Za-z0-9!#%+,.:=?@^_~-]{8,64}$ ]]; }
 # Every database (and user) of an account starts with "<user>_".
 own() { [[ "$1" =~ ^${LP_USER}_[a-z0-9_]{1,32}$ ]]; }
 
+# Older versions granted on a name pattern ("_" means any character): narrow each to its exact database.
+narrow_grants() {
+  local usr db
+  sql "SELECT User, Db FROM mysql.db WHERE Host='localhost' AND Db = User AND INSTR(Db, '_') > 0" | while read -r usr db; do
+    [[ "$db" =~ ^[a-z][a-z0-9]{2,15}_[a-z0-9_]{1,32}$ ]] || continue
+    sql "GRANT ALL PRIVILEGES ON \`${db//_/\\_}\`.* TO '$usr'@'localhost'; REVOKE ALL PRIVILEGES ON \`$db\`.* FROM '$usr'@'localhost';"
+  done
+}
+
 users_of() { sql "SELECT User FROM mysql.user WHERE User LIKE '$(printf '%s' "$1" | sed 's/_/\\_/g')\\_%' AND Host='localhost'"; }
 dbs_of() { sql "SELECT SCHEMA_NAME FROM information_schema.SCHEMATA WHERE SCHEMA_NAME LIKE '$(printf '%s' "$1" | sed 's/_/\\_/g')\\_%'"; }

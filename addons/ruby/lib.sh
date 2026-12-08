@@ -98,7 +98,7 @@ unit_env_args() { echo "-E RACK_ENV=production -E RAILS_ENV=production$( [ -n "$
 # Shell lines that install the app's gems in vendor/bundle (run as the account in its folder).
 deps_steps() { # user name
   local dir; dir="/home/$1/$(get "$APPS/$1/$2" folder)"
-  [ -f "$dir/Gemfile" ] || return 0
+  as_user "$1" test -f "$dir/Gemfile" || return 0
   echo "bundle config set --local path vendor/bundle"
   echo "bundle install --quiet"
 }

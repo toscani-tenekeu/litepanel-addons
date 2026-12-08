@@ -1,6 +1,6 @@
 id = "nodejs"
 name = "Node.js apps"
-version = "1.1.1"
+version = "1.1.2"
 description = "Accounts run their own Node.js apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/nodejs"

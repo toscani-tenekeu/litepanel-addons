@@ -53,26 +53,33 @@ include /etc/nginx/litepanel/sites/*.conf;
 CONF
 }
 
-# Creates the site folder with a placeholder page, owned by the account.
+# Creates the site folder with a placeholder page. Everything inside the home is done as the account's own
+# user, never as root: a link the account put there can only lead where it may already write.
 make_site_dir() { # domain user [kind]
   local d=$1 u=$2 kind=${3:-domain} base="/home/$2/sites"
   id "$u" >/dev/null 2>&1 || return 0
-  install -d -m 711 -o "$u" -g "$u" "$base"
-  install -d -m 755 -o "$u" -g "$u" "$base/$d" "$base/$d/public"
-  if [ -z "$(ls -A "$base/$d/public")" ]; then
-    cat > "$base/$d/public/index.html" <<HTML
+  # The last part makes public_html, like other panels: a link in the home to the first website's folder.
+  if ! runuser -u "$u" -- sh -c '
+    cd / || exit 1
+    umask 022
+    d=$1 u=$2 kind=$3 base=/home/$2/sites
+    mkdir -p -- "$base/$d/public" && chmod 711 -- "$base" && chmod 755 -- "$base/$d" "$base/$d/public" || exit 1
+    if [ -z "$(ls -A "$base/$d/public")" ]; then cat > "$base/$d/public/index.html" || exit 1; fi
+    if [ "$kind" = domain ] && [ ! -e "/home/$u/public_html" ] && [ ! -L "/home/$u/public_html" ]; then
+      ln -s "sites/$d/public" "/home/$u/public_html" 2>/dev/null || true
+    fi
+  ' sh "$d" "$u" "$kind" <<HTML
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>$d</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f6f7f9;color:#15181d}main{text-align:center;padding:24px}h1{font-size:24px;margin:0 0 8px}p{color:#68707c;margin:0}</style>
 </head><body><main><h1>$d is ready</h1><p>Upload your website to replace this page.</p></main></body></html>
 HTML
-    chown "$u:$u" "$base/$d/public/index.html"
-  fi
-  # public_html, like other panels: a link in the home folder to the first website's folder.
-  if [ "$kind" = domain ] && [ ! -e "/home/$u/public_html" ] && [ ! -L "/home/$u/public_html" ]; then
-    runuser -u "$u" -- ln -s "sites/$d/public" "/home/$u/public_html" 2>/dev/null || true
+  then
+    # One account's folders must not stop the work for the others.
+    echo "Could not prepare the website folder of $d in the home of $u. Check what is at sites/$d there." >&2
+    return 0
   fi
   if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then
-    chcon -R -t httpd_sys_rw_content_t "$base" 2>/dev/null || true
+    runuser -u "$u" -- chcon -R -t httpd_sys_rw_content_t "$base" 2>/dev/null || true
   fi
 }
 

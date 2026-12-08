@@ -1,6 +1,6 @@
 id = "sftp"
 name = "SFTP access"
-version = "1.0.4"
+version = "1.0.5"
 description = "Lets accounts upload files with any SFTP client (FileZilla, WinSCP, Cyberduck) using a password or an SSH key. No shell access."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/sftp"

@@ -1,6 +1,6 @@
 id = "mail"
 name = "Mail"
-version = "1.3.0"
+version = "1.3.1"
 description = "Email for your domains: mailboxes with IMAP, POP3 and SMTP, forwarders, and DKIM signing. Mail is stored in each account's own home."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/mail"

@@ -1,6 +1,6 @@
 id = "ruby"
 name = "Ruby apps"
-version = "1.1.0"
+version = "1.1.1"
 description = "Accounts run their own Ruby apps on their domains. Each app runs as the account's user and nginx sends the site's visitors to it."
 author = "litePanel"
 homepage = "https://github.com/toscani-tenekeu/litepanel-addons/tree/main/addons/ruby"

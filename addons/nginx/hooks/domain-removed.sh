@@ -31,7 +31,7 @@ u="$LP_EVENT_USERNAME"; dir="/home/$u/sites/$d"
 if [ "${LP_EVENT_DELETE_FILES:-0}" = 1 ] && [ "$LP_EVENT_KIND" != alias ] && [ -d "$dir" ] && [ ! -L "$dir" ] && id "$u" >/dev/null 2>&1; then
   runuser -u "$u" -- sh -c 'cd / && rm -rf -- "$1"' sh "$dir"
   # public_html pointed at it: drop the dangling link.
-  [ -L "/home/$u/public_html" ] && [ ! -e "/home/$u/public_html" ] && rm -f "/home/$u/public_html"
+  runuser -u "$u" -- sh -c 'cd / && if [ -L "$1" ] && [ ! -e "$1" ]; then rm -f -- "$1"; fi' sh "/home/$u/public_html" || true
   echo "Site removed for $d, with its files"
 else
   echo "Site removed for $d (its files in /home were kept)"

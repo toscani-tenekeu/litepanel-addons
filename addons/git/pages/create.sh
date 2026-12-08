@@ -14,7 +14,7 @@ for f in "$REG/${u}__"*; do
 done
 dir="/home/$u/$folder"
 if [ "$folder" = "sites/$d/public" ]; then
-  [ -d "$dir" ] || { echo "$d has no website folder." >&2; exit 1; }
+  as_user "$u" test -d "$dir" || { echo "$d has no website folder." >&2; exit 1; }
 else
   as_user "$u" mkdir -p "$dir" || { echo "Could not create the folder $folder." >&2; exit 1; }
 fi
@@ -33,7 +33,7 @@ else
   if ! out=$(git_as "$u" "$dir" clone --quiet --branch "$b" --depth 50 -- "$url" . 2>&1) &&
      ! { [[ "$out" == *shallow* ]] && as_user "$u" find "$dir" -mindepth 1 -delete 2>/dev/null && out=$(git_as "$u" "$dir" clone --quiet --branch "$b" -- "$url" . 2>&1); }; then
     echo "Could not clone: $(printf '%s' "$out" | tail -2)" >&2
-    case "$url" in *@*:*) echo "For a private repository, add this deploy key to it first: $(cat "$(key_of "$u").pub")" >&2 ;; esac
+    case "$url" in *@*:*) echo "For a private repository, add this deploy key to it first: $(as_user "$u" cat "$(key_of "$u").pub")" >&2 ;; esac
     as_user "$u" find "$dir" -mindepth 1 -delete 2>/dev/null || true
     exit 1
   fi

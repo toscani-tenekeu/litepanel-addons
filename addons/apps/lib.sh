@@ -13,13 +13,14 @@ APPS_LIST="WordPress Joomla Nextcloud phpBB Grav"
 slug() { echo "$1" | tr 'A-Z' 'a-z'; }
 
 as_user() { runuser -u "$U" -- env HOME="/home/$U" "$@"; }
-php_user() { as_user php -d memory_limit=1024M -d max_execution_time=0 "$@"; }
+# PHP as the account, started in the website folder ($root).
+php_user() { as_user env --chdir="$root" php -d memory_limit=1024M -d max_execution_time=0 "$@"; }
 
 # A database named like the account's others (<user>_<prefix><hex>), so it shows on the Databases page.
 new_db() { # prefix  -> sets DB and DBPASS
   DB="${U}_$1$(head -c 4 /dev/urandom | od -An -tx1 | tr -d ' \n')"
   DBPASS=$(genpass 24)
-  mariadb -e "CREATE DATABASE \`$DB\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER '$DB'@'localhost' IDENTIFIED BY '$DBPASS'; GRANT ALL PRIVILEGES ON \`$DB\`.* TO '$DB'@'localhost';"
+  mariadb -e "CREATE DATABASE \`$DB\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER '$DB'@'localhost' IDENTIFIED BY '$DBPASS'; GRANT ALL PRIVILEGES ON \`${DB//_/\\_}\`.* TO '$DB'@'localhost';"
 }
 drop_db() { # name
   [[ "$1" =~ ^${U}_[a-z]+[0-9a-f]{8}$ ]] || return 0
@@ -56,8 +57,8 @@ gh_asset() { # repo regex  -> prints "url sha256"
 
 # A root-only cached download, copied where the account can read it. Prints the copy's path.
 user_copy() { # file
-  local c; c=$(runuser -u "$U" -- mktemp "/home/$U/tmp/dl.XXXXXX")
-  cat "$1" > "$c"; echo "$c"
+  # One step as the account: it creates the file and writes it, root only supplies the content.
+  runuser -u "$U" -- sh -c 'cd / && f=$(mktemp "$1/dl.XXXXXX") && cat > "$f" && echo "$f"' sh "/home/$U/tmp" < "$1"
 }
 
 # True when the account is at its disk limit.

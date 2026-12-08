@@ -4,7 +4,7 @@ read -r url sum < <(gh_asset joomla/joomla-cms '^Joomla_[0-9.]+-Stable-Full_Pack
 file=$(fetch_checked "$url" "$sum" joomla-latest.tar.gz) || fail "Could not download Joomla."
 new_db jm
 as_user tar -xzf - -C "$root" < "$file"
-out=$(cd "$root" && php_user installation/joomla.php install -n --site-name="$title" --admin-user="$auser" --admin-username="$auser" \
+out=$(php_user installation/joomla.php install -n --site-name="$title" --admin-user="$auser" --admin-username="$auser" \
     --admin-password="$apass" --admin-email="$email" --db-type=mysqli --db-host=localhost --db-user="$DB" --db-pass="$DBPASS" \
     --db-name="$DB" --db-prefix="jm$(genpass 4 | tr 'A-Z' 'a-z')_" --db-encryption=0 2>&1) || { fail "Joomla's installer didn't finish. $(printf '%s' "$out" | grep -v '^\s*$' | tail -4)"; }
 runuser -u "$U" -- rm -rf -- "$root/installation"

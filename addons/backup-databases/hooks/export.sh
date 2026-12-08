@@ -13,8 +13,8 @@ if command -v mariadb >/dev/null && mariadb -N -e "SELECT 1" >/dev/null 2>&1; th
   : > "$dir/databases/mariadb/users.sql"
   for usr in $(mariadb -N -B -e "SELECT DISTINCT User FROM mysql.user WHERE User LIKE '${u}\\_%'"); do
     for host in $(mariadb -N -B -e "SELECT Host FROM mysql.user WHERE User='$usr'"); do
-      mariadb -N -B -e "SHOW CREATE USER '$usr'@'$host'" | sed 's/^CREATE USER /CREATE USER IF NOT EXISTS /; s/$/;/' >> "$dir/databases/mariadb/users.sql"
-      mariadb -N -B -e "SHOW GRANTS FOR '$usr'@'$host'" | sed 's/$/;/' >> "$dir/databases/mariadb/users.sql"
+      mariadb -N -B -r -e "SHOW CREATE USER '$usr'@'$host'" | sed 's/^CREATE USER /CREATE USER IF NOT EXISTS /; s/$/;/' >> "$dir/databases/mariadb/users.sql"
+      mariadb -N -B -r -e "SHOW GRANTS FOR '$usr'@'$host'" | sed 's/$/;/' >> "$dir/databases/mariadb/users.sql"
     done
   done
 fi

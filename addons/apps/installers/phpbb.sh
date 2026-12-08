@@ -41,8 +41,8 @@ installer:
     server_port: $port
     script_path: /
 YML
-out=$(cd "$root" && php_user install/phpbbcli.php install "$cfg" 2>&1) || { rm -f "$cfg"; fail "phpBB's installer didn't finish. $(printf '%s' "$out" | grep -v '^\s*$' | tail -4)"; }
-rm -f "$cfg"
+out=$(php_user install/phpbbcli.php install "$cfg" 2>&1) || { as_user rm -f -- "$cfg"; fail "phpBB's installer didn't finish. $(printf '%s' "$out" | grep -v '^\s*$' | tail -4)"; }
+as_user rm -f -- "$cfg"
 runuser -u "$U" -- rm -rf -- "$root/install"
 VERSION=$v
 ADMIN_PATH="adm/"

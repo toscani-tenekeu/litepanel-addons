@@ -50,8 +50,8 @@ unit_env_args() { :; }
 # Shell lines that install the app's packages (run as the account in its folder).
 deps_steps() { # user name
   local dir; dir="/home/$1/$(get "$APPS/$1/$2" folder)"
-  [ -f "$dir/package.json" ] || return 0
-  if [ -f "$dir/package-lock.json" ]; then echo "npm ci --no-audit --no-fund"; else echo "npm install --no-audit --no-fund"; fi
+  as_user "$1" test -f "$dir/package.json" || return 0
+  if as_user "$1" test -f "$dir/package-lock.json"; then echo "npm ci --no-audit --no-fund"; else echo "npm install --no-audit --no-fund"; fi
 }
 
 # Next.js: build + npm start; a "build" script: npm run build; start: the "start" script, else main/server.js/app.js/index.js.
